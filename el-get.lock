@@ -115,7 +115,7 @@
         (magit-popup :checksum
                      "d8585fa39f88956963d877b921322530257ba9f5")
         (keypression :checksum
-                     "e85e3fd9ce216a370be221cf9de1503777ef0088")
+                     "1d64772099c604e56f3ffc2f6f8c789bd035a793")
         (noflet :checksum "7ae84dc3257637af7334101456dafe1759c6b68a")
         (emacs-kibela :checksum
                       "b986bb9ec1be9dbefa9d1a6670903ecbfbe0c8d9")
