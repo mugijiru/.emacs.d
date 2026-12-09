@@ -10,7 +10,8 @@ draft = false
 
 ## インストール {#インストール}
 
-el-get 本体にはレシピがないので自前で用意している。なお依存している [shell-maker](https://github.com/xenodium/shell-maker) などのレシピは [chatgpt-shell の設定ページ]({{< relref "chatgpt-shell" >}}) に置いてある
+el-get 本体にはレシピがないので自前で用意している。
+なお依存している [shell-maker](https://github.com/xenodium/shell-maker) などのレシピは [chatgpt-shell の設定ページ]({{< relref "chatgpt-shell" >}}) に置いてある
 
 ```emacs-lisp
 (:name copilot-chat
@@ -43,7 +44,9 @@ el-get 本体にはレシピがないので自前で用意している。なお�
 とりあえず `M-x copilot-chat-display` で起動する。
 
 最初の起動の時は適当なメッセージを `C-c C-c` で送信すると
-GitHub Copilot Chat を有効にするための認証コードとメッセージが minibuffer に表示されるのでその認証コードをコピーして Enter を叩いたら Web ブラウザに認証コードを入れる画面が表示されるのであとは画面に従って動かしましょう
+GitHub Copilot Chat を有効にするための認証コードとメッセージが minibuffer に表示されるので
+その認証コードをコピーして Enter を叩いたら Web ブラウザに認証コードを入れる画面が表示されるので
+あとは画面に従って動かしましょう
 
 
 ## 設定 {#設定}
@@ -54,10 +57,19 @@ GitHub Copilot Chat を有効にするための認証コードとメッセージ
 (setopt gh-copilot-chat-frontend 'org)
 ```
 
-また出力は日本語の方が日本人には嬉しいのでひとまず `copilot-chat-org-prompt` 及び `copilot-chat-markdown-prompt` の末尾に日本語を出力するように指定している。またコミットメッセージの生成もカスタマイズしている。
+そしてコミットメッセージの生成モデルも指定している
+
+```emacs-lisp
+(setopt gh-copilot-chat-commit-model "claude-haiku-5.5")
+```
+
+また出力は日本語の方が日本人には嬉しいので
+ひとまず `copilot-chat-org-prompt` 及び `copilot-chat-markdown-prompt` の末尾に日本語を出力するように指定している。
+またコミットメッセージの生成もカスタマイズしている。
 
 その際 `copilot-chat-common` の読み込み後に設定しないと変数がないというエラーになるので
-`with-eval-after-load` の中に閉じ込めている。まあこのエラーになる問題は 2025/03 の本体のリファクタで解消しているかもしれないけど。
+`with-eval-after-load` の中に閉じ込めている。
+まあこのエラーになる問題は 2025/03 の本体のリファクタで解消しているかもしれないけど。
 
 ```emacs-lisp
 (with-eval-after-load 'copilot-chat-prompts
@@ -74,7 +86,8 @@ GitHub Copilot Chat を有効にするための認証コードとメッセージ
 
 ## キーバインド {#キーバインド}
 
-色々な起動コマンドがあるので `pretty-hydra` を使って Hydra の定義をしてる。使うのは偏るかもしれないけど、とりあえずこれで行ってみる
+色々な起動コマンドがあるので `pretty-hydra` を使って Hydra の定義をしてる。
+使うのは偏るかもしれないけど、とりあえずこれで行ってみる
 
 ```emacs-lisp
 (with-eval-after-load 'pretty-hydra
@@ -97,7 +110,8 @@ GitHub Copilot Chat を有効にするための認証コードとメッセージ
      (("I" gh-copilot-chat-insert-commit-message "Insert")))))
 ```
 
-transient も標準で定義されているのでそれを各 prompt-mode で [major-mode-hydra]({{< relref "init.md#major-mode-hydra-のインストール" >}}) 経由で起動できるようにしている。
+transient も標準で定義されているので
+それを各 prompt-mode で [major-mode-hydra]({{< relref "init.md#major-mode-hydra-のインストール" >}}) 経由で起動できるようにしている。
 
 ```emacs-lisp
 (with-eval-after-load 'major-mode-hydra
@@ -112,4 +126,5 @@ transient も標準で定義されているのでそれを各 prompt-mode で [m
      (("m" gh-copilot-chat-transient "Menu")))))
 ```
 
-まあ pretty-hydra で定義されているやつを移植したりしても良さそうだけど一旦ミニマムに対応。頑張るのも面倒なので。
+まあ pretty-hydra で定義されているやつを移植したりしても良さそうだけど
+一旦ミニマムに対応。頑張るのも面倒なので。

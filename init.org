@@ -2022,6 +2022,12 @@ GitHub Copilot Chat を有効にするための認証コードとメッセージ
 (setopt gh-copilot-chat-frontend 'org)
 #+end_src
 
+そしてコミットメッセージの生成モデルも指定している
+
+#+begin_src emacs-lisp :tangle inits/30-copilot.el
+(setopt gh-copilot-chat-commit-model "claude-haiku-5.5")
+#+end_src
+
 また出力は日本語の方が日本人には嬉しいので
 ひとまず ~copilot-chat-org-prompt~ 及び ~copilot-chat-markdown-prompt~ の末尾に日本語を出力するように指定している。
 またコミットメッセージの生成もカスタマイズしている。
