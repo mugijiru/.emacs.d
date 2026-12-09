@@ -21,6 +21,8 @@
 
 (setopt gh-copilot-chat-frontend 'org)
 
+(setopt gh-copilot-chat-commit-model "claude-haiku-5.5")
+
 (with-eval-after-load 'copilot-chat-prompts
   (setq my/gh-copilot-chat-org-prompt-original gh-copilot-chat-org-prompt)
   (setopt gh-copilot-chat-org-prompt (concat my/gh-copilot-chat-org-prompt-original "\n出力には日本語を用います"))
