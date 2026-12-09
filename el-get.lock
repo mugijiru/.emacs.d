@@ -288,7 +288,7 @@
         (markdown-mode :checksum
                        "6a3ba88f18e0b3d4a736e2490d795a9b03967d85")
         (memoize :checksum "51b075935ca7070f62fae1d69fe0ff7d8fa56fdd")
-        (migemo :checksum "c0d84b4092ddade01110ba875559bfd454862ac2")
+        (migemo :checksum "25afd8272b8807ff67d6e0932c3034f130bd3b84")
         (multiple-cursors :checksum
                           "a2babbea61afecb00db118c79d4afec5b0ead44d")
         (ob-async :checksum "9aac486073f5c356ada20e716571be33a350a982")
