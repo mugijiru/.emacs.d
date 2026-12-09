@@ -4,8 +4,8 @@
         (go-mode :checksum "3a71d28ab47df685e54ca6046a7a3dd3e28b682c")
         (inheritenv :checksum
                     "b9e67cc20c069539698a9ac54d0e6cc11e616c6f")
-        (cond-let :checksum "09292a77001434f59ab55c775dec2b98cb18d028")
-        (mcp :checksum "2d172809cbdb2a40d86b28ad73bd65547cefe0e1")
+        (cond-let :checksum "b992b54d3958c1f76abb05ecd6f60c645aefd647")
+        (mcp :checksum "8ecabce10c587df514da08a5082e66d3dbcb2856")
         (gcmh :checksum "0089f9c3a6d4e9a310d0791cf6fa8f35642ecfd9")
         (vterm :checksum "6d715a93fa0e5182bc137d4db09f376e06938aa5")
         (ox-nippou :checksum
@@ -15,15 +15,15 @@
         (emacs-eat :checksum
                    "c8d54d649872bfe7b2b9f49ae5c2addbf12d3b99")
         (aidermacs :checksum
-                   "b9a2512e54d8366a0b0472c418d1d2610c98c3ae")
+                   "e362cb00219f9813df589c663861111824833832")
         (embark :checksum "87e53827cf6659dcc4ac4e54be9af34aeca44f6e")
-        (polymode :checksum "8cb72fa5dcc0d98746c680043dc121edc7621e3a")
+        (polymode :checksum "b313feab15a83e2ab8dfa2be92b3f0481af192ad")
         (svelte-mode :checksum
-                     "ac8fba901dc790976f9893e338c8ad1241b897c6")
+                     "3002fc9839f4c28aa233d0bbbdb45157274fa0b8")
         (llama :checksum "6850d0c91b629da14fdff2300c222289d1a0029a")
         (leaf-keywords :checksum
-                       "36efb8c94071c0fd98b6534866297f2238b78630")
-        (leaf :checksum "1e363fe114310a6af5f3f770be795657307ad3d1")
+                       "7c9982be626618155341675d211c74438c15c453")
+        (leaf :checksum "064fe1b078e7171ca096f7e57295a000db3e0b38")
         (yaml-pro :checksum "9b9509188e5b88bb933e98ab36ab992519b9554b")
         (lsp-tailwindcss :checksum
                          "c90c3fece5eaf8725fa957ada8aafae9c461ad2b")
@@ -33,25 +33,25 @@
                    "d8f2188d993e64a9c7e0432445e63294a2f48788")
         (eask :checksum "c9dd19aed2276d80a7d6ff79cb5a7489b78a3cd5")
         (shell-maker :checksum
-                     "dcc05a8cf24eb62f2f611fd2d009a161fada5f6e")
+                     "6745635b4f5e62c3fe07a0f09b8dd4d92b79839d")
         (copilot-chat :checksum
-                      "28432c50878843a45337538ea6fe8a710526ce51")
+                      "620a2a7f4284f534426a7f8b5185737ac99d1a1d")
         (chatgpt-shell :checksum
                        "ed3bd8104c0e476b6cdf5787ba72b5e5dd1d39b0")
         (sqlformat :checksum
                    "0387e61b693f137a8df0dd7b5237f47cad5fa0b6")
         (reformatter :checksum
-                     "2bd8818f3f2119a3876e574a437495214c87bc81")
+                     "284a5e6df7d700082f96eac83a6cab9c2677dfa3")
         (emacs-oauth2-auto :checksum
                            "1f046222a51a1650f48895437996c8f83940bc31")
-        (docker :checksum "08b9ae67f01431b3b07e7181388a08f3faba6824")
+        (docker :checksum "5c2f3ab6c95a7570c34847868f44d85e1f595930")
         (emacs-aio :checksum
                    "a20c99aafef021b77b0a00735659142d4cf49682")
         (bundler :checksum "43efb6be4ed118b06d787ce7fbcffd68a31732a7")
         (dmacro :checksum "c714fcdbac3ae57fcc8ff3db94b0e5aededc7468")
         (ruby-refactor :checksum
                        "e6b7125878a08518bffec6942df0c606f748e9ee")
-        (pg :checksum "17e82d7557cc8d86abdf0679c6a54be3bc25cf5f")
+        (pg :checksum "cda2e1ff5eecd90730e88c8b2ce1597367e85309")
         (nerd-icons-dired :checksum
                           "104acd8879528b8115589f35f1bbcbe231ad732f")
         (rails-i18n :checksum
@@ -62,14 +62,14 @@
                       "c8be2611786d1d8d666b7b4f73582de1093f25ac")
         (engine-mode :checksum
                      "e7f317f1b284853b6df4dfd37ab7715b248e0ebd")
-        (mistty :checksum "71150a3b4bdffef5e11821f0edb57e0e0299f487")
+        (mistty :checksum "53e5b96ecc8d87151887dc2484d7986de4190295")
         (key-chord :checksum
                    "cb646e815c61f253ad9fdfbe058049dda4e2b32b")
         (minimap :checksum "8bc9a65825925a7c58b83ad389f07a93f22d60f3")
         (org-protocol-capture-html :checksum
                                    "08a2aed1bbeb935ef62b2ebc06037202fd8ddcb1")
         (blamer :checksum "aa9b22d4e847d15a5c4659c0407aa8bf4242cc94")
-        (rg :checksum "7d4839686031754ff86e4ad3ab76da108777edb3")
+        (rg :checksum "1c689d53de9e47dfcf3bcf48e01b11f836e19b68")
         (wgrep :checksum "49f09ab9b706d2312cab1199e1eeb1bcd3f27f6f")
         (moccur-edit :checksum
                      "026f5dd4159bd1b68c430ab385757157ba01a361")
@@ -83,7 +83,7 @@
                    "f8a453725586c8225e47afca4c8cbc2c5585bf33")
         (ob-graphql :checksum
                     "7c35419f9eec5dc44967cbcfa13c7135b9a96bfc")
-        (corfu :checksum "b468efac023dda39332acc943edc9895c80b5a6f")
+        (corfu :checksum "af957ae36f7cc9726aa7fe51d37e5d4643e8854a")
         (treesit-auto :checksum
                       "3106c739c2a84bec2cb671997fe074e5dd5dd967")
         (org-mode :checksum "d1f528e830e32185a4b270100cf77961fe6025a2")
@@ -102,7 +102,7 @@
         (company-posframe :checksum
                           "18d6641bba72cba3c00018cee737ea8b454f64a8")
         (nerd-icons :checksum
-                    "63e76023274e9d4806f3d84f8f3b69b7b63bbfb9")
+                    "760ea462e5edd431ec530e4d3a6abb7a4e05f95b")
         (copilot :checksum "56c043ae5078c4f8e13538c45f2a4227c9c1eb00")
         (editorconfig :checksum
                       "b18fcf7fdea1ce84b7fdc60360ad8016b5c00d79")
@@ -115,16 +115,16 @@
         (magit-popup :checksum
                      "d8585fa39f88956963d877b921322530257ba9f5")
         (keypression :checksum
-                     "e85e3fd9ce216a370be221cf9de1503777ef0088")
+                     "1d64772099c604e56f3ffc2f6f8c789bd035a793")
         (noflet :checksum "7ae84dc3257637af7334101456dafe1759c6b68a")
         (emacs-kibela :checksum
                       "b986bb9ec1be9dbefa9d1a6670903ecbfbe0c8d9")
         (which-key :checksum
                    "38d4308d1143b61e4004b6e7a940686784e51500")
         (company-quickhelp :checksum
-                           "5bda859577582cc42d16fc0eaf5f7c8bedfd9e69")
+                           "0b438f27d1e2cce8cfe11e507364113eb7075c16")
         (graphql-mode :checksum
-                      "96bddee439e1409fc31a79e7e28c9ba79de443b2")
+                      "64b8ba6faf85d0581c500fcd8c6042064e76c935")
         (json-mode :checksum
                    "466d5b563721bbeffac3f610aefaac15a39d90a9")
         (json-snatcher :checksum
@@ -163,7 +163,7 @@
         (web-mode :checksum "ce24723eb900c455b488d224910519bd36af580a")
         (dap-mode :checksum "7372c429031ad37adb88b42e4a2f4cfff246ce55")
         (lsp-treemacs :checksum
-                      "3519ac907ea391e18d9599375b116aeeb6f8a38a")
+                      "a3d1596fdf054b89bdbb12941b2bea6b31bb8686")
         (treemacs :checksum "2ab5a3c89fa01bbbd99de9b8986908b2bc5a7b49")
         (pfuture :checksum "19b53aebbc0f2da31de6326c495038901bffb73c")
         (bui :checksum "4319e1bf3ff94ff0568eed280ac1f980a4b68679")
@@ -184,7 +184,7 @@
         (sticky-control :checksum
                         "25e15e41174725600626b8dc13852aced691bd3b")
         (org-pomodoro :checksum
-                      "3f5bcfb80d61556d35fc29e5ddb09750df962cc6")
+                      "1dacdcda7587866417a9b31ab5607b18d6c6f3c4")
         (org-ql :checksum "4b8330a683c43bb4a2c64ccce8cd5a90c8b174ca")
         (org-super-agenda :checksum
                           "fb20ad9c8a9705aa05d40751682beae2d094e0fe")
@@ -200,11 +200,11 @@
         (ivy-posframe :checksum
                       "ede7b2121f176ab543ce6b73fd96e3eafd6d1505")
         (dumb-jump :checksum
-                   "cf06b4ccdce6a39346c32f05139f9ee8b77ee229")
+                   "899181fedb73c08e88fc95aee8804265e714c756")
         (ember-mode :checksum
                     "38145ad189000c58860594c05523e42bacb3d246")
         (emacs-hide-mode-line :checksum
-                              "ddd154f1e04d666cd004bf8212ead8684429350d")
+                              "2325a2caf51b0978569add201b3e84815b5b7973")
         (highlight-indent-guides :checksum
                                  "08a0859d4af2d0ce95be2a1e9aa5d1fd5ac42792")
         (scratch-log :checksum
@@ -226,9 +226,9 @@
                        "4778632b29c8c8d2b7cd9ce69535d0be01d846f9")
         (alert :checksum "31fc56855289d0846e73d7ca9b84b628aeac16a0")
         (calfw :checksum "24fa167af96a6e677aea7c6b9385f669b550ee2f")
-        (closql :checksum "48955ae02cfc7dad93b6bdc9ffd8d4b760dfb62b")
+        (closql :checksum "5e34a2300e149cefcba65cd683ca4294b57cdae6")
         (company-mode :checksum
-                      "276b5b44a467d072904cefa28779b89fb469319a")
+                      "c3acb31650ad00777bbe98edbcd54d2a6b7f8980")
         (counsel-projectile :checksum
                             "283352a5bd6d7df9f69974000323123845f894bb")
         (dash :checksum "d746dd9edcb67a108818beb0cdc78dc1cb466832")
@@ -237,13 +237,13 @@
                            "d14265d231634c46a1a79dd5d2d3ecfb4aec5e27")
         (deferred :checksum "2239671d94b38d92e9b28d4e12fd79814cfb9c16")
         (doom-modeline :checksum
-                       "c46dba3358010ecc025774fbae0db9695299cbf2")
+                       "ef6a1e608b6ed98ec0ca29bc1a05b78301b64051")
         (el-get-lock :checksum
                      "df8cfe55441695865a64b97946750b6413a40425")
         (eldoc-eval :checksum
                     "e91800503c90cb75dc70abe42f1d6ae499346cc1")
         (emacs-async :checksum
-                     "4fdcb061a166e0d6ccc27d3829a28e04415ae825")
+                     "93be69563f6f25ee48977878110de3912b1d6d72")
         (emacsql :checksum "7a4c607912c8fdd1fca4def4915d68f43b12d4da")
         (emojify :checksum "1b726412f19896abf5e4857d4c32220e33400b55")
         (enh-ruby-mode :checksum
@@ -254,11 +254,11 @@
         (exec-path-from-shell :checksum
                               "6146fdc16e9882df270be7e58ae8d628032d6bc4")
         (f :checksum "931b6d0667fe03e7bf1c6c282d6d8d7006143c52")
-        (flycheck :checksum "9076d01a8a685bb0f03302e7bf3feaf41e6c34dc")
+        (flycheck :checksum "246857406d3f1b95fe96b8822928599b0295acca")
         (forge :checksum "03a764463ec231ce799a87e6f17848b26a09a803")
         (fringe-helper :checksum
                        "ef4a9c023bae18ec1ddd7265f1f2d6d2e775efdd")
-        (ghub :checksum "01e2bc064ab4965d332efa11fafeda2a43f338d1")
+        (ghub :checksum "70dd359e81fdf242eada02f8f7ba976165b5e70b")
         (git-gutter :checksum
                     "101b1e29ec4f4609b29a17877990f95993452188")
         (git-gutter-fringe :checksum
@@ -280,28 +280,28 @@
                            "b96c1b2e390a37a9abd00df7b8d5af5dae7c041c")
         (js2-mode :checksum "41d0e7f5ef51109c682016baa6fc6846e03e8517")
         (jump :checksum "55caa66a7cc6e0b1a76143fd40eff38416928941")
-        (lsp-mode :checksum "a6c47c7867955fea450f833ba4f38b93411d7ea5")
+        (lsp-mode :checksum "0670e5531bb8caaafd58dc2c2aa228ea36b5a78d")
         (lsp-ui :checksum "176eca71d1c5498ed6258b5b27d73293ff7cd7ed")
         (major-mode-hydra.el :checksum
                              "d0a5dadee97c3752fcdef113cf2ba1923972a480")
-        (magit :checksum "f8962486cd0089aa51fc1a2138aab11336d64422")
+        (magit :checksum "9829b14d4c138cdf5f804a9fccdc329994cdd37e")
         (markdown-mode :checksum
-                       "1d22840d588be29aa57eca36f28a32bede331550")
+                       "6a3ba88f18e0b3d4a736e2490d795a9b03967d85")
         (memoize :checksum "51b075935ca7070f62fae1d69fe0ff7d8fa56fdd")
-        (migemo :checksum "c0d84b4092ddade01110ba875559bfd454862ac2")
+        (migemo :checksum "25afd8272b8807ff67d6e0932c3034f130bd3b84")
         (multiple-cursors :checksum
-                          "6086e34e86cc9c305c693f440e648588335669c9")
+                          "a2babbea61afecb00db118c79d4afec5b0ead44d")
         (ob-async :checksum "9aac486073f5c356ada20e716571be33a350a982")
         (org-gcal :checksum "0f46c08f60355729526e970e370defe624e84956")
         (pkg-info :checksum "76ba7415480687d05a4353b27fea2ae02b8d9d61")
         (plantuml-mode :checksum
                        "a4a63efa4a3980bfbd825bfb3a263c6664401e79")
         (popup :checksum "3afe431e9aa2e271aaf0412cbb50c733387e8ea4")
-        (posframe :checksum "45450ee132d060d297550b7c43f3d72ba77df3c7")
+        (posframe :checksum "1a6a25c58559ef43821a071c43b23de5cbc3cc3a")
         (prescient.el :checksum
-                      "ae52777d6b6b856b54c85441c7a713949f1720de")
+                      "a380704dbdd9e18844432561214654d844186d8f")
         (projectile :checksum
-                    "4d2be8680fe445c4ca88177f0ed838051cadfe58")
+                    "00eec4c06afd6fef0eabc3c2b48d8fecb079f609")
         (projectile-rails :checksum
                           "701784df7befe17b861f1b53fe9cbc59d0b94b9f")
         (rake :checksum "452ea0caca33376487103c64177c295ed2960cca")
@@ -314,14 +314,14 @@
         (spinner :checksum "d4647ae87fb0cd24bc9081a3d287c860ff061c21")
         (swiper :checksum "7b267e29cd47b2036eafbc212683a721bd2b7dd0")
         (transient :checksum
-                   "c886106bd506c4629ece352732f735657605cddb")
+                   "c2f20c45e7c2aee97d7279f287e8a6ad798a2cfd")
         (treepy :checksum "806c000bd40153d17dfa5709c6d19546d507a416")
         (twittering-mode :checksum
                          "114891e8fdb4f06b1326a6cf795e49c205cf9e29")
         (wakatime-mode :checksum
                        "14c6e5f9e45be9276c1deaaac8f375fb1472408f")
         (with-editor :checksum
-                     "3c390146741be401ff2e78e337707efd4bdec506")
+                     "af3162ee9a996f415db10bf2ce8f79a1cd42f022")
         (yaml-mode :checksum
                    "93dba98c050e9abfc623ec66aa499dbbb46b2fe1")
         (yascroll :checksum "b6d7c792a01411401a34ca61c82ebfb4d9fc1d04")
@@ -341,7 +341,7 @@
                           "bd5eecd6580481fc37ed41c32d3c18cb49f4af57")
         (org-trello :checksum
                     "fc63ed580101e6160edfb6f43215fb3200ce1ea7")
-        (undo-fu :checksum "5684ef2aef5f60176472916b21869cf221e018cc")
+        (undo-fu :checksum "005ce713932d46f305cfe36e8ae7aaa96aa63e66")
         (emacs-todoist :checksum
                        "8b66f0cd6661898beb6ea92e795d7eada39fe771")))
 (setq el-get-lock-locked-packages 'nil)
