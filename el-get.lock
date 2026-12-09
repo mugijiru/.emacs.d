@@ -122,7 +122,7 @@
         (which-key :checksum
                    "38d4308d1143b61e4004b6e7a940686784e51500")
         (company-quickhelp :checksum
-                           "5bda859577582cc42d16fc0eaf5f7c8bedfd9e69")
+                           "0b438f27d1e2cce8cfe11e507364113eb7075c16")
         (graphql-mode :checksum
                       "96bddee439e1409fc31a79e7e28c9ba79de443b2")
         (json-mode :checksum
