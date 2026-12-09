@@ -41,7 +41,7 @@
         (sqlformat :checksum
                    "0387e61b693f137a8df0dd7b5237f47cad5fa0b6")
         (reformatter :checksum
-                     "2bd8818f3f2119a3876e574a437495214c87bc81")
+                     "284a5e6df7d700082f96eac83a6cab9c2677dfa3")
         (emacs-oauth2-auto :checksum
                            "1f046222a51a1650f48895437996c8f83940bc31")
         (docker :checksum "08b9ae67f01431b3b07e7181388a08f3faba6824")
