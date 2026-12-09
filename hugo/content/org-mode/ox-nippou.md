@@ -35,6 +35,7 @@ draft = false
 -   対象タスクがない時の表示
 -   TODO state と日報との対応
 -   gcal ファイルの指定
+-   journal のファイル名形式指定
 
 をカスタム変数で設定している
 
@@ -45,4 +46,5 @@ draft = false
                                        ("doing" . ("DOING" "WAIT"))
                                        ("done" . ("DONE"))))
 (setopt ox-nippou-gcal-file (expand-file-name "~/Documents/org/gcals/mugijiru.org"))
+(setopt ox-nippou-journal-file-format "%Y%m%d.org.gpg")
 ```
