@@ -1,0 +1,6 @@
+( :name acp
+  :website "https://github.com/xenodium/acp.el"
+  :description "An ACP (Agent Client Protocol) implementation"
+  :type github
+  :pkgname "xenodium/acp.el"
+  :branch "main")

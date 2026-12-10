@@ -1,0 +1,7 @@
+( :name agent-shell
+  :website "https://github.com/xenodium/agent-shell"
+  :description "Native agentic integrations for Claude Code, Gemini CLI, etc"
+  :type github
+  :pkgname "xenodium/agent-shell"
+  :depends (acp shell-maker)
+  :branch "main")
