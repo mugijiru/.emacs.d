@@ -7978,6 +7978,7 @@ yaml-ts-mode はインデント周りの挙動が気に入らないので
 
 ここでは外部のサービスや外部コマンド連携するようなやつをまとめています
 
+- [[id:0b07adda-911c-4ad2-a36e-cb3fde2f4920][agent-shell]] :: Emacs上でAI Agentを動かすためのパッケージ
 - [[id:f4971222-a485-42ab-9035-26c5724a64ff][aidermacs]] :: AI とのペアプロをするためのツールと連携するやつ
 - [[id:448067b2-3791-4cf7-b3bc-016efb494569][blamer.el]] :: 最後のコミット情報を表示してくれる便利なやつ
 - [[id:3bede284-b3db-45ad-9f49-ce31ec47ce6f][calibredb]] :: 電子書籍管理ツール [[https://calibre-ebook.com/][Calibre]] のデータを Emacs から操作するためのパッケージ
@@ -8003,6 +8004,49 @@ yaml-ts-mode はインデント周りの挙動が気に入らないので
 - [[id:642d7e7c-a353-4233-b62a-2ee4d7d91127][vterm]] :: Emacs 上で libvterm を動かすためのパッケージ
 - [[id:9c9bff02-7627-44ae-9868-e1310ff19294][wakatime-mode]] :: Emacs と WakaTime を連携してどのプロジェクトの作業をどのぐらいしてたかを計測するパッケージ
 - [[id:0b6e71ab-1fa2-4566-90b1-949842726f22][ブラウザ設定]] :: ブラウザ連携周りの設定
+** agent-shell
+:PROPERTIES:
+:EXPORT_FILE_NAME: agent-shell
+:ID:       0b07adda-911c-4ad2-a36e-cb3fde2f4920
+:END:
+*** 概要
+[[https://github.com/xenodium/agent-shell][agent-shell]] は Emacs の上で様々な AI Agent を動かすためのパッケージ。
+自身はひとまず Codex を使うために導入している。
+*** インストール
+el-get のレシピは自前で用意している。
+
+#+begin_src emacs-lisp :tangle recipes/agent-shell.rcp
+( :name agent-shell
+  :website "https://github.com/xenodium/agent-shell"
+  :description "Native agentic integrations for Claude Code, Gemini CLI, etc"
+  :type github
+  :pkgname "xenodium/agent-shell"
+  :depends (acp shell-maker)
+  :branch "main")
+#+end_src
+
+[[https://github.com/xenodium/acp.el][acp.el]] も依存関係に含まれるのでそのレシピも用意している
+
+#+begin_src emacs-lisp :tangle recipes/acp.rcp
+( :name acp
+  :website "https://github.com/xenodium/acp.el"
+  :description "An ACP (Agent Client Protocol) implementation"
+  :type github
+  :pkgname "xenodium/acp.el"
+  :branch "main")
+#+end_src
+
+これを ~el-get-bundle~ でインストールしている
+
+#+begin_src emacs-lisp :tangle inits/50-agent-shell.el
+(el-get-bundle agent-shell)
+#+end_src
+*** 設定
+Codex でいつも read-only で動かしているので、その設定だけ入れている
+#+begin_src emacs-lisp :tangle inits/50-agent-shell.el
+(setopt agent-shell-openai-codex-environment '("INITIAL_AGENT_MODE=read-only"))
+(setopt agent-shell-openai-default-session-mode-id "read-only")
+#+end_src
 ** aidermacs
 :PROPERTIES:
 :ID:       f4971222-a485-42ab-9035-26c5724a64ff
