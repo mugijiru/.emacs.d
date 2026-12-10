@@ -1,0 +1,59 @@
+(el-get-bundle gptel)
+
+(defconst my/gptel-local-models
+  '((qwen3.5-4b
+     :description "軽量・定型作業向け"
+     :context-window 16.384
+     :capabilities (tool-use)
+     :input-cost 0
+     :output-cost 0)
+
+    (qwen3.5-9b
+     :description "日常的な対話・コーディング"
+     :context-window 16.384
+     :capabilities (tool-use)
+     :input-cost 0
+     :output-cost 0)
+
+    (qwen3.8-27b
+     :description "高度な推論・夜間処理"
+     :context-window 8.192
+     :capabilities (tool-use)
+     :input-cost 0
+     :output-cost 0)))
+
+(gptel-make-openai "Local Fast"
+  :host "localhost:58080"
+  :protocol "http"
+  :endpoint "/v1/chat/completions"
+  :key nil
+  :stream t
+  :models my/gptel-local-models
+  :request-params '(:chat_template_kwargs
+                    (:enable_thinking :json-false)
+                    :temperature 0.7
+                    :top_p 0.8
+                    :top_k 20
+                    :min_p 0.0
+                    :presence_penalty 1.5
+                    :repeat_penalty 1.0))
+
+(gptel-make-openai "Local Thinking"
+  :host "127.0.0.1:58080"
+  :protocol "http"
+  :key nil
+  :stream t
+  :models my/gptel-local-models
+  :request-params '(:chat_template_kwargs
+                    (:enable_thinking t)
+                    :thinking_budget_token 2048
+                    :temperature 0.6
+                    :top_p 0.95
+                    :top_k 20
+                    :min_p 0.0
+                    :presence_penalty 0.0
+                    :repeat_penalty 1.0))
+
+(setopt gptel-model 'qwen3.5-9b)
+(setopt gptel-default-mode 'org-mode)
+(setopt gptel-backend (gptel-get-backend "Local Fast"))
