@@ -1,0 +1,7 @@
+( :name web-server
+  :website "https://github.com/eschulte/emacs-web-server"
+  :description "Emacs Web Server"
+  :type github
+  :pkgname "eschulte/emacs-web-server"
+  :depends (cl-lib)
+  :branch "master")
