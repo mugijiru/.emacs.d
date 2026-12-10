@@ -299,7 +299,7 @@
         (popup :checksum "3afe431e9aa2e271aaf0412cbb50c733387e8ea4")
         (posframe :checksum "1a6a25c58559ef43821a071c43b23de5cbc3cc3a")
         (prescient.el :checksum
-                      "a380704dbdd9e18844432561214654d844186d8f")
+                      "03d0fa4bf1a98fc4c11775e25637ee6ae0c858bd")
         (projectile :checksum
                     "00eec4c06afd6fef0eabc3c2b48d8fecb079f609")
         (projectile-rails :checksum
