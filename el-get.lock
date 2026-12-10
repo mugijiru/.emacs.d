@@ -283,7 +283,7 @@
         (lsp-mode :checksum "0670e5531bb8caaafd58dc2c2aa228ea36b5a78d")
         (lsp-ui :checksum "176eca71d1c5498ed6258b5b27d73293ff7cd7ed")
         (major-mode-hydra.el :checksum
-                             "d0a5dadee97c3752fcdef113cf2ba1923972a480")
+                             "2494d71e24b61c1f5ef2dc17885e2f65bf98b3b2")
         (magit :checksum "9829b14d4c138cdf5f804a9fccdc329994cdd37e")
         (markdown-mode :checksum
                        "6a3ba88f18e0b3d4a736e2490d795a9b03967d85")
