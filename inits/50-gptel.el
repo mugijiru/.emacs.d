@@ -54,6 +54,8 @@
                     :presence_penalty 0.0
                     :repeat_penalty 1.0))
 
-(setopt gptel-model 'qwen3.5-9b)
-(setopt gptel-default-mode 'org-mode)
 (setopt gptel-backend (gptel-get-backend "Local Fast"))
+
+(setopt gptel-model 'qwen3.5-9b)
+
+(setopt gptel-default-mode 'org-mode)

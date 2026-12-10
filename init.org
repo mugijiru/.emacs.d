@@ -7992,6 +7992,7 @@ yaml-ts-mode はインデント周りの挙動が気に入らないので
 - [[id:ce83e9b8-ef96-4a27-bcfb-a2b437ca5a28][git-messenger]] :: 現在の行の最終コミットの情報を表示してくれるパッケージ
 - [[id:ce8bc262-0fd2-4a0f-aa19-da7ad3f15894][google-this]] :: Google 検索機能を提供してくれるパッケージ
 - [[id:0416ccf6-f302-4713-8465-6bed9c38b839][google-translate]] :: Emacs から Google 翻訳するためのパッケージ
+- [[id:4cb079fc-d03e-4cbc-95cf-9c5120618710][gptel]] :: Emacs 上で動く LLM クライアント
 - [[id:8e0d3e97-c1b6-4e23-bd9d-9bc5c1c9b99c][magit]] :: Emacs 上で Git の操作をするのにとても便利なパッケージ
 - [[id:4ae25e08-de4a-42c0-90e6-f39cc7cd0cb2][mistty]] :: Emacs 上で動く terminal の一種
 - [[id:fb57863f-227d-4c8a-86d9-9547ec92ca17][mu4e]] :: Emacs 上で動くメーラー
@@ -8851,6 +8852,115 @@ popup.el に依存しているのでそれが読まれた後に require しな�
 *** キーバインド
 [[*google-this][google-this]] と同じく Google 連係機能なので
 [[*Google 連携][キーバインド > Google 連携]] でまとめて Hydra を定義している
+** gptel
+:PROPERTIES:
+:EXPORT_FILE_NAME: gptel
+:ID:       4cb079fc-d03e-4cbc-95cf-9c5120618710
+:END:
+*** 概要
+[[https://github.com/karthink/gptel][gptel]] は Emacs 上で動く LLM クライアント。
+自分のマシン上で LLM を動かしてそれを Emacs から触るために導入した。
+*** インストール
+el-get 本体にもレシピはあるけどちょっと古そうなので自前で用意している
+
+#+begin_src emacs-lisp :tangle recipes/gptel.rcp
+( :name gptel
+  :website "https://github.com/karthink/gptel"
+  :description "A simple ChatGPT client"
+  :type github
+  :pkgname "karthink/gptel"
+  :depends (compat transient)
+  :minimum-emacs-version "27.1"
+  :branch "master")
+#+end_src
+
+そして ~el-get-bundle~ でインストールしている
+
+#+begin_src emacs-lisp :tangle inits/50-gptel.el
+(el-get-bundle gptel)
+#+end_src
+*** 設定
+ひとまず Qwen を動かしているのでそれらの定義を入れている。
+
+#+begin_src emacs-lisp :tangle inits/50-gptel.el
+(defconst my/gptel-local-models
+  '((qwen3.5-4b
+     :description "軽量・定型作業向け"
+     :context-window 16.384
+     :capabilities (tool-use)
+     :input-cost 0
+     :output-cost 0)
+
+    (qwen3.5-9b
+     :description "日常的な対話・コーディング"
+     :context-window 16.384
+     :capabilities (tool-use)
+     :input-cost 0
+     :output-cost 0)
+
+    (qwen3.8-27b
+     :description "高度な推論・夜間処理"
+     :context-window 8.192
+     :capabilities (tool-use)
+     :input-cost 0
+     :output-cost 0)))
+#+end_src
+
+そしてそれらを使って ~gptel-make-openai~ で
+Thinking 有/無 の両方を backend として登録している
+
+#+begin_src emacs-lisp :tangle inits/50-gptel.el
+(gptel-make-openai "Local Fast"
+  :host "localhost:58080"
+  :protocol "http"
+  :endpoint "/v1/chat/completions"
+  :key nil
+  :stream t
+  :models my/gptel-local-models
+  :request-params '(:chat_template_kwargs
+                    (:enable_thinking :json-false)
+                    :temperature 0.7
+                    :top_p 0.8
+                    :top_k 20
+                    :min_p 0.0
+                    :presence_penalty 1.5
+                    :repeat_penalty 1.0))
+
+(gptel-make-openai "Local Thinking"
+  :host "127.0.0.1:58080"
+  :protocol "http"
+  :key nil
+  :stream t
+  :models my/gptel-local-models
+  :request-params '(:chat_template_kwargs
+                    (:enable_thinking t)
+                    :thinking_budget_token 2048
+                    :temperature 0.6
+                    :top_p 0.95
+                    :top_k 20
+                    :min_p 0.0
+                    :presence_penalty 0.0
+                    :repeat_penalty 1.0))
+#+end_src
+
+そして Fast の方をデフォルトのバックエンドとして登録している
+
+#+begin_src emacs-lisp :tangle inits/50-gptel.el
+(setopt gptel-backend (gptel-get-backend "Local Fast"))
+#+end_src
+
+あとはとりあえず model として ~qwen3.5-9b~ を指定したり
+
+#+begin_src emacs-lisp :tangle inits/50-gptel.el
+(setopt gptel-model 'qwen3.5-9b)
+#+end_src
+
+会話時に org-mode 形式になるようにしている
+
+#+begin_src emacs-lisp :tangle inits/50-gptel.el
+(setopt gptel-default-mode 'org-mode)
+#+end_src
+
 ** magit
 :PROPERTIES:
 :EXPORT_FILE_NAME: magit
