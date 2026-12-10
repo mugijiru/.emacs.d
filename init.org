@@ -1990,10 +1990,10 @@ el-get 本体にはレシピがないので自前で用意している。
        :description "This plugin allows you to chat with github copilot."
        :type github
        :pkgname "chep/copilot-chat.el"
-       :depends (request markdown-mode magit transient org-mode polymode shell-maker mcp))
+       :depends (request markdown-mode magit transient org-mode polymode shell-maker mcp web-server))
 #+end_src
 
-依存関係にある mcp.el のレシピも追加している
+依存関係にある mcp.el, web-server のレシピも追加している
 
 #+begin_src emacs-lisp :tangle recipes/mcp.rcp
 (:name mcp
@@ -2001,6 +2001,16 @@ el-get 本体にはレシピがないので自前で用意している。
        :description "Model Context Protocol for Emacs"
        :type github
        :pkgname "lizqwerscott/mcp.el")
+#+end_src
+
+#+begin_src emacs-lisp :tangle recipes/web-server.rcp
+( :name web-server
+  :website "https://github.com/eschulte/emacs-web-server"
+  :description "Emacs Web Server"
+  :type github
+  :pkgname "eschulte/emacs-web-server"
+  :depends (cl-lib)
+  :branch "master")
 #+end_src
 
 そして ~el-get-bundle~ でインストールしている
