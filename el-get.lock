@@ -1,5 +1,9 @@
 (setq el-get-lock-package-versions
-      '((protobuf-mode :checksum
+      '((agent-shell :checksum
+                     "e985589579cbe7851b9183caa6c285c2a9dc720b")
+        (acp :checksum "041470ecff003630e03f061584d41071c36f0124")
+        (gptel :checksum "9fdb9024906797dc650abe00d13305a2bf9bd88d")
+        (protobuf-mode :checksum
                        "2438c835d265ae81f23e96e2d14b56995890bbd4")
         (go-mode :checksum "3a71d28ab47df685e54ca6046a7a3dd3e28b682c")
         (inheritenv :checksum

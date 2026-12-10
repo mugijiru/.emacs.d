@@ -7974,10 +7974,15 @@ yaml-ts-mode はインデント周りの挙動が気に入らないので
 :EXPORT_HUGO_SECTION: external-tool
 :ID:       68f0c0e7-0502-4b5e-8237-32a42afb9637
 :END:
-外部連携ツール設定
+** 外部連携ツール設定
+:PROPERTIES:
+:EXPORT_FILE_NAME: _index
+:EXPORT_HUGO_CUSTOM_FRONT_MATTER: :pre "<b>7. </b>" :weight 7 :disableToc true
+:END:
 
 ここでは外部のサービスや外部コマンド連携するようなやつをまとめています
 
+- [[id:0b07adda-911c-4ad2-a36e-cb3fde2f4920][agent-shell]] :: Emacs上でAI Agentを動かすためのパッケージ
 - [[id:f4971222-a485-42ab-9035-26c5724a64ff][aidermacs]] :: AI とのペアプロをするためのツールと連携するやつ
 - [[id:448067b2-3791-4cf7-b3bc-016efb494569][blamer.el]] :: 最後のコミット情報を表示してくれる便利なやつ
 - [[id:3bede284-b3db-45ad-9f49-ce31ec47ce6f][calibredb]] :: 電子書籍管理ツール [[https://calibre-ebook.com/][Calibre]] のデータを Emacs から操作するためのパッケージ
@@ -7991,6 +7996,7 @@ yaml-ts-mode はインデント周りの挙動が気に入らないので
 - [[id:ce83e9b8-ef96-4a27-bcfb-a2b437ca5a28][git-messenger]] :: 現在の行の最終コミットの情報を表示してくれるパッケージ
 - [[id:ce8bc262-0fd2-4a0f-aa19-da7ad3f15894][google-this]] :: Google 検索機能を提供してくれるパッケージ
 - [[id:0416ccf6-f302-4713-8465-6bed9c38b839][google-translate]] :: Emacs から Google 翻訳するためのパッケージ
+- [[id:4cb079fc-d03e-4cbc-95cf-9c5120618710][gptel]] :: Emacs 上で動く LLM クライアント
 - [[id:8e0d3e97-c1b6-4e23-bd9d-9bc5c1c9b99c][magit]] :: Emacs 上で Git の操作をするのにとても便利なパッケージ
 - [[id:4ae25e08-de4a-42c0-90e6-f39cc7cd0cb2][mistty]] :: Emacs 上で動く terminal の一種
 - [[id:fb57863f-227d-4c8a-86d9-9547ec92ca17][mu4e]] :: Emacs 上で動くメーラー
@@ -8003,6 +8009,49 @@ yaml-ts-mode はインデント周りの挙動が気に入らないので
 - [[id:642d7e7c-a353-4233-b62a-2ee4d7d91127][vterm]] :: Emacs 上で libvterm を動かすためのパッケージ
 - [[id:9c9bff02-7627-44ae-9868-e1310ff19294][wakatime-mode]] :: Emacs と WakaTime を連携してどのプロジェクトの作業をどのぐらいしてたかを計測するパッケージ
 - [[id:0b6e71ab-1fa2-4566-90b1-949842726f22][ブラウザ設定]] :: ブラウザ連携周りの設定
+** agent-shell
+:PROPERTIES:
+:EXPORT_FILE_NAME: agent-shell
+:ID:       0b07adda-911c-4ad2-a36e-cb3fde2f4920
+:END:
+*** 概要
+[[https://github.com/xenodium/agent-shell][agent-shell]] は Emacs の上で様々な AI Agent を動かすためのパッケージ。
+自身はひとまず Codex を使うために導入している。
+*** インストール
+el-get のレシピは自前で用意している。
+
+#+begin_src emacs-lisp :tangle recipes/agent-shell.rcp
+( :name agent-shell
+  :website "https://github.com/xenodium/agent-shell"
+  :description "Native agentic integrations for Claude Code, Gemini CLI, etc"
+  :type github
+  :pkgname "xenodium/agent-shell"
+  :depends (acp shell-maker)
+  :branch "main")
+#+end_src
+
+[[https://github.com/xenodium/acp.el][acp.el]] も依存関係に含まれるのでそのレシピも用意している
+
+#+begin_src emacs-lisp :tangle recipes/acp.rcp
+( :name acp
+  :website "https://github.com/xenodium/acp.el"
+  :description "An ACP (Agent Client Protocol) implementation"
+  :type github
+  :pkgname "xenodium/acp.el"
+  :branch "main")
+#+end_src
+
+これを ~el-get-bundle~ でインストールしている
+
+#+begin_src emacs-lisp :tangle inits/50-agent-shell.el
+(el-get-bundle agent-shell)
+#+end_src
+*** 設定
+Codex でいつも read-only で動かしているので、その設定だけ入れている
+#+begin_src emacs-lisp :tangle inits/50-agent-shell.el
+(setopt agent-shell-openai-codex-environment '("INITIAL_AGENT_MODE=read-only"))
+(setopt agent-shell-openai-default-session-mode-id "read-only")
+#+end_src
 ** aidermacs
 :PROPERTIES:
 :ID:       f4971222-a485-42ab-9035-26c5724a64ff
@@ -8807,6 +8856,115 @@ popup.el に依存しているのでそれが読まれた後に require しな�
 *** キーバインド
 [[*google-this][google-this]] と同じく Google 連係機能なので
 [[*Google 連携][キーバインド > Google 連携]] でまとめて Hydra を定義している
+** gptel
+:PROPERTIES:
+:EXPORT_FILE_NAME: gptel
+:ID:       4cb079fc-d03e-4cbc-95cf-9c5120618710
+:END:
+*** 概要
+[[https://github.com/karthink/gptel][gptel]] は Emacs 上で動く LLM クライアント。
+自分のマシン上で LLM を動かしてそれを Emacs から触るために導入した。
+*** インストール
+el-get 本体にもレシピはあるけどちょっと古そうなので自前で用意している
+
+#+begin_src emacs-lisp :tangle recipes/gptel.rcp
+( :name gptel
+  :website "https://github.com/karthink/gptel"
+  :description "A simple ChatGPT client"
+  :type github
+  :pkgname "karthink/gptel"
+  :depends (compat transient)
+  :minimum-emacs-version "27.1"
+  :branch "master")
+#+end_src
+
+そして ~el-get-bundle~ でインストールしている
+
+#+begin_src emacs-lisp :tangle inits/50-gptel.el
+(el-get-bundle gptel)
+#+end_src
+*** 設定
+ひとまず Qwen を動かしているのでそれらの定義を入れている。
+
+#+begin_src emacs-lisp :tangle inits/50-gptel.el
+(defconst my/gptel-local-models
+  '((qwen3.5-4b
+     :description "軽量・定型作業向け"
+     :context-window 16.384
+     :capabilities (tool-use)
+     :input-cost 0
+     :output-cost 0)
+
+    (qwen3.5-9b
+     :description "日常的な対話・コーディング"
+     :context-window 16.384
+     :capabilities (tool-use)
+     :input-cost 0
+     :output-cost 0)
+
+    (qwen3.8-27b
+     :description "高度な推論・夜間処理"
+     :context-window 8.192
+     :capabilities (tool-use)
+     :input-cost 0
+     :output-cost 0)))
+#+end_src
+
+そしてそれらを使って ~gptel-make-openai~ で
+Thinking 有/無 の両方を backend として登録している
+
+#+begin_src emacs-lisp :tangle inits/50-gptel.el
+(gptel-make-openai "Local Fast"
+  :host "localhost:58080"
+  :protocol "http"
+  :endpoint "/v1/chat/completions"
+  :key nil
+  :stream t
+  :models my/gptel-local-models
+  :request-params '(:chat_template_kwargs
+                    (:enable_thinking :json-false)
+                    :temperature 0.7
+                    :top_p 0.8
+                    :top_k 20
+                    :min_p 0.0
+                    :presence_penalty 1.5
+                    :repeat_penalty 1.0))
+
+(gptel-make-openai "Local Thinking"
+  :host "127.0.0.1:58080"
+  :protocol "http"
+  :key nil
+  :stream t
+  :models my/gptel-local-models
+  :request-params '(:chat_template_kwargs
+                    (:enable_thinking t)
+                    :thinking_budget_token 2048
+                    :temperature 0.6
+                    :top_p 0.95
+                    :top_k 20
+                    :min_p 0.0
+                    :presence_penalty 0.0
+                    :repeat_penalty 1.0))
+#+end_src
+
+そして Fast の方をデフォルトのバックエンドとして登録している
+
+#+begin_src emacs-lisp :tangle inits/50-gptel.el
+(setopt gptel-backend (gptel-get-backend "Local Fast"))
+#+end_src
+
+あとはとりあえず model として ~qwen3.5-9b~ を指定したり
+
+#+begin_src emacs-lisp :tangle inits/50-gptel.el
+(setopt gptel-model 'qwen3.5-9b)
+#+end_src
+
+会話時に org-mode 形式になるようにしている
+
+#+begin_src emacs-lisp :tangle inits/50-gptel.el
+(setopt gptel-default-mode 'org-mode)
+#+end_src
+
 ** magit
 :PROPERTIES:
 :EXPORT_FILE_NAME: magit
