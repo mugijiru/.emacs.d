@@ -7974,7 +7974,11 @@ yaml-ts-mode はインデント周りの挙動が気に入らないので
 :EXPORT_HUGO_SECTION: external-tool
 :ID:       68f0c0e7-0502-4b5e-8237-32a42afb9637
 :END:
-外部連携ツール設定
+** 外部連携ツール設定
+:PROPERTIES:
+:EXPORT_FILE_NAME: _index
+:EXPORT_HUGO_CUSTOM_FRONT_MATTER: :pre "<b>7. </b>" :weight 7 :disableToc true
+:END:
 
 ここでは外部のサービスや外部コマンド連携するようなやつをまとめています
 
