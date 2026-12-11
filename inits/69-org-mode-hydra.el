@@ -120,7 +120,7 @@
       ("j" org-clock-goto     "Goto"))
 
      "Roam"
-     ((";" org-roam-hydra/body "Menu"))
+     ((";" kp/org-roam-popup "Menu"))
 
      "Pomodoro"
      (("p" org-pomodoro "Pomodoro")))))
