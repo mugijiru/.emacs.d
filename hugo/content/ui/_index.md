@@ -20,7 +20,7 @@ disableToc = true
 [dashboard]({{< relref "dashboard" >}})
 : Emacs 起動時の表示を便利にしてくれるパッケージ
 
-[embark]({{< relref "#embark" >}})
+[embark]({{< relref "embark" >}})
 : コンテキストに応じて選択できるコマンドを良い感じに提案するっぽいやつ
 
 [frame-cmds]({{< relref "frame-cmds" >}})
@@ -31,6 +31,9 @@ disableToc = true
 
 [git-gutter-fringe]({{< relref "git-gutter-fringe" >}})
 : 最後のコミットからどう弄ったかを fringe 領域に表示してくれるやつ
+
+[keymap-popup]({{< relref "keymap-popup" >}})
+: Hydra みたいに keymap を定義して popup 表示してくれるやつ
 
 [keypression]({{< relref "keypression" >}})
 : Emacs 上でのキー操作を可視化してくれるツール。
