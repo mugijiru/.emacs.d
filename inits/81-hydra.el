@@ -129,7 +129,7 @@
   "A" ("Copilot Chat"    copilot-chat-hydra/body)
   "o" ("Org"             global-org-hydra/body)
   "e" ("el-get"          kp/el-get-popup)
-  "k" ("Kibela"          kibela-hydra/body)
+  "k" ("Kibela"          kp/kibela-popup)
   "/" ("Google"          google-pretty-hydra/body)
   "t" ("Sub Tools"       kp/subtools-popup))
 
