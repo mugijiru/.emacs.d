@@ -83,14 +83,15 @@
   "-" ("Decrease" text-scale-decrease :stay-open t)
   "0" ("Adjust"   text-scale-adjust   :stay-open t))
 
-(pretty-hydra-define tab-bar-hydra (:separator "-" :title (concat (all-the-icons-material "tab") " Tab Bar") :exit t :quit-key "q")
-  ("Tab"
-   (("n" tab-bar-new-tab        "New Tab")
-    ("r" tab-bar-rename-tab     "Rename Tab")
-    ("k" tab-bar-close-tab      "Close Tab")
-    ("m" tab-bar-move-tab-to "Move to New Window")
-    ("s" tab-bar-switch-to-next-tab "Next Tab")
-    ("S" tab-bar-switch-to-prev-tab "Prev Tab"))))
+(my/keymap-popup-define kp/tab-bar
+  :description "Tab Bar"
+  :group "Tab"
+  "n" ("New Tab" tab-bar-new-tab)
+  "r" ("Rename Tab" tab-bar-rename-tab)
+  "k" ("Close Tab" tab-bar-close-tab)
+  "m" ("Move to New Window" tab-bar-move-tab-to)
+  "s" ("Next Tab" tab-bar-switch-to-next-tab)
+  "S" ("Prev Tab" tab-bar-switch-to-prev-tab))
 
 (my/keymap-popup-define kp/usefull-commands
   :description "Usefull commands"
