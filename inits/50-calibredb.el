@@ -17,24 +17,22 @@
 
     "Other"
     (("R" calibredb-search-clear-filter "Reset"))))
+  )
 
-  (pretty-hydra-define calibredb-sort-hydra (:separator "-" :exit t :quit-key "q" :title (concat (all-the-icons-material "book") " calibredb sort"))
-    ("by"
-     (("i" calibredb-sort-by-id       "Id")
-      ("t" calibredb-sort-by-title    "Title")
-      ("f" calibredb-sort-by-format   "Format")
-      ("a" calibredb-sort-by-author   "Author")
-      ("d" calibredb-sort-by-date     "Created at")
-      ("p" calibredb-sort-by-pubdate  "Published at")
-      ("T" calibredb-sort-by-tag      "Tag")
-      ("s" calibredb-sort-by-size     "Size")
-      ("l" calibredb-sort-by-language "Language")
-      ;; 関数を定義したりしたら恐らく以下でも検索可能
-      ;; author_sort, cover, isbn, last_modified, publisher, rating, series, seried_index, template, uuid)
-     )
-
-    "ASC/DESC"
-    (("z" calibredb-toggle-order "Toggle"))))
+(my/keymap-popup-define kp/calibredb-sort
+  :description "CalibreDB Sort"
+  :group "by"
+  "i" ("Id"        calibredb-sort-by-id)
+  "t" ("Title"     calibredb-sort-by-title)
+  "f" ("Format"    calibredb-sort-by-format)
+  "a" ("Author"    calibredb-sort-by-author)
+  "d" ("Created at" calibredb-sort-by-date)
+  "p" ("Published at" calibredb-sort-by-pubdate)
+  "T" ("Tag"       calibredb-sort-by-tag)
+  "s" ("Size"      calibredb-sort-by-size)
+  "l" ("Language"  calibredb-sort-by-language)
+  ;; 関数を定義したりしたら恐らく以下でも検索可能
+  ;; author_sort, cover, isbn, last_modified, publisher, rating, series, seried_index, template, uuid)
   )
 
 (my/keymap-popup-define kp/calibredb-metadata
@@ -68,7 +66,7 @@
 
   :group "Index"
   "f" ("Filter" calibredb-filter-hydra/body)
-  "s" ("Sort"   calibredb-sort-hydra/body)
+  "s" ("Sort"   kp/calibredb-sort-popup)
   "/" ("Live"   calibredb-search-live-filter)
 
   :group "Virtual Library"
