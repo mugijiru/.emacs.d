@@ -1,3 +1,5 @@
+;;; 81-hydra.el --- Hydra Configuration -*- lexical-binding: t; -*-
+
 (el-get-bundle hydra)
 
 (el-get-bundle hydra-posframe)
@@ -30,37 +32,32 @@
   "C" ("Checkout lock" el-get-lock-checkout)
   "U" ("Unlock lock"   el-get-lock-unlock))
 
-(pretty-hydra-define
-  toggle-hydra
-  (:separator "-"
-              :title (concat (all-the-icons-faicon "toggle-on") " Toggle Switches")
-              :foreign-key warn
-              :quit-key "q"
-              :exit t)
-  ("View"
-   (("z" zoom-mode                 "zoom-mode"      :toggle zoom-mode)
-    ("Z" toggle-frame-fullscreen   "Fullscreen"     :toggle (frame-parameter nil 'fullscreen))
-    ("e" emojify-mode              "Emojify"        :toggle emojify-mode)
-    ("B" blamer-mode               "Blamer"         :toggle blamer-mode)
-    ("L" display-line-numbers-mode "Line Number"    :toggle display-line-numbers-mode)
-    ("M" minimap-mode              "Minimap"        :toggle minimap-mode)
-    ("T" treemacs                  "Treemacs"       :toggle (and (fboundp 'treemacs-current-visibility)
-                                                                 (eq (treemacs-current-visibility) 'visible)))
-    ("N" neotree-toggle            "Neotree"        :toggle (if (fboundp 'neo-global--window-exists-p) (neo-global--window-exists-p) nil)))
+(my/keymap-popup-define kp/toggle
+  :description "Toggle Switches"
+  :group "View"
+  "z" ((kp/toggle-description "zoom-mode" 'zoom-mode) zoom-mode)
+  "Z" ((kp/toggle-description "Fullscreen"
+                              (lambda () (memq (frame-parameter nil 'fullscreen)
+                                               '(fullscreen fullboth))))
+       toggle-frame-fullscreen)
+  "e" ((kp/toggle-description "Emojify" 'emojify-mode) emojify-mode)
+  "B" ((kp/toggle-description "Blamer" 'blamer-mode) blamer-mode)
+  "L" ((kp/toggle-description "Line Number" 'display-line-numbers-mode) display-line-numbers-mode)
+  "M" ((kp/toggle-description "Minimap" 'minimap-mode) minimap-mode)
 
-   "Mode Line"
-   (("w" which-function-mode       "Which func"     :toggle which-func-mode)
-    ("b" display-battery-mode      "Battery"        :toggle display-battery-mode))
+  :group "Mode Line"
+  "w" ((kp/toggle-description "Which func" 'which-function-mode) which-function-mode)
+  "b" ((kp/toggle-description "Battery" 'display-battery-mode) display-battery-mode)
 
-   "Behavior"
-   (("S" my/notify-slack-toggle    "Notify Slack"   :toggle my/notify-slack-enable-p)
-    ("v" my/toggle-view-mode       "Readonly"       :toggle view-mode)
-    ("f" flycheck-mode             "Flycheck"       :toggle flycheck-mode)
-    ("A" auto-fix-mode             "Auto fix"       :toggle auto-fix-mode)
-    ("C" copilot-mode              "Copilot"        :toggle copilot-mode)
-    ("^" subword-mode              "Subword"        :toggle subword-mode)
-    ("(" smartparens-strict-mode   "strict parens"  :toggle smartparens-strict-mode)
-    ("E" toggle-debug-on-error     "Debug on error" :toggle debug-on-error))))
+  :group "Behavior"
+  ;; "S" ("Notify Slack" :switch my/notify-slack-toggle)
+  "v" ((kp/toggle-description "Readonly" 'my/toggle-view-mode) my/toggle-view-mode)
+  "f" ((kp/toggle-description "Flycheck" 'flycheck-mode) flycheck-mode)
+  ;; "A" ("Auto fix"     :switch auto-fix-mode)
+  "C" ((kp/toggle-description "Copilot" 'copilot-mode) copilot-mode)
+  "^" ((kp/toggle-description "Subword" 'subword-mode) subword-mode)
+  "(" ((kp/toggle-description "strict parens" 'smartparens-strict-mode) smartparens-strict-mode)
+  "E" ((kp/toggle-description "Debug on error" 'debug-on-error) toggle-debug-on-error))
 
 (my/keymap-popup-define kp/subtools
   :description "Sub tools"
@@ -127,7 +124,7 @@
   :group "Tool"
   "SPC" ("Hydra(Major)"  major-mode-hydra)
   "H" ("Hydra(Project)"  my/project-hydra)
-  "s" ("Toggle switches" toggle-hydra/body)
+  "s" ("Toggle switches" kp/toggle-popup)
   "c" ("Capture"         counsel-org-capture)
   "A" ("Copilot Chat"    copilot-chat-hydra/body)
   "o" ("Org"             global-org-hydra/body)
