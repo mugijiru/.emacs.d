@@ -1,3 +1,5 @@
+;;; 10-keymap-popup.el --- Keymap Popup Configuration -*- lexical-binding: t; -*-
+
 (el-get-bundle keymap-popup)
 
 (with-eval-after-load 'keymap-popup
@@ -59,3 +61,16 @@
   `(progn
      (makunbound ',name)
      (keymap-popup-define ,name ,@args)))
+
+(defun kp/toggle-description (label predicate)
+  (lambda ()
+    (let ((enabled
+           (cond
+            ((and (symbolp predicate) (boundp predicate))
+             (symbol-value predicate))
+            ((functionp predicate)
+             (funcall predicate)))))
+      (concat label " "
+              (if enabled
+                  (propertize "[on]" 'face 'success)
+                (propertize "[off]" 'face 'shadow))))))
