@@ -74,3 +74,17 @@
               (if enabled
                   (propertize "[on]" 'face 'success)
                 (propertize "[off]" 'face 'shadow))))))
+
+(defun kp/major-mode-name-for (mode)
+  (intern (format "kp/%s-popup" mode)))
+
+(defun kp/major-mode-dispatch (mode)
+  (let ((keymap (kp/major-mode-name-for mode)))
+    (if (fboundp keymap)
+        (call-interactively keymap)
+      (message "No major mode keymap popup defined for %s" mode))))
+
+(defun kp/major-mode-popup ()
+  "Show the keymap popup for the current major mode."
+  (interactive)
+  (kp/major-mode-dispatch major-mode))
