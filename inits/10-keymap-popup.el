@@ -54,7 +54,13 @@
 
 (setopt keymap-popup-backend #'my/keymap-popup-backend)
 
-(keymap-popup-define kp/text-scale
+(defmacro my/keymap-popup-define (name &rest args)
+  (declare (indent 1))
+  `(progn
+     (makunbound ',name)
+     (keymap-popup-define ,name ,@args)))
+
+(my/keymap-popup-define kp/text-scale
   :description "Text Scale"
   :group "Scale"
   "+" ("Increase" text-scale-increase)
