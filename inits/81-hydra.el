@@ -122,7 +122,7 @@
    "View"
    (("D" delete-other-windows      "Only This Win")
     ("W" window-control-hydra/body "Window Control")
-    ("+" text-scale-hydra/body     "Text Scale")
+    ("+" kp/text-scale-popup       "Text Scale")
     ("w" ace-swap-window           "Swap Window"))
 
    "Tool"
