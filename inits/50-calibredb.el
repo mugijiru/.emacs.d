@@ -35,23 +35,24 @@
 
     "ASC/DESC"
     (("z" calibredb-toggle-order "Toggle"))))
-
-  (pretty-hydra-define calibredb-metadata-hydra (:separator "-" :exit t :quit-key "q" :title (concat (all-the-icons-material "book") " calibredb metadata"))
-    ("Set"
-     (("t" calibredb-set-metadata--title       "Title")
-      ("g" calibredb-set-metadata--tags        "Tags")
-      ("a" calibredb-set-metadata--author_sort "Author sort")
-      ("A" calibredb-set-metadata--authors     "Authors")
-      ("c" calibredb-set-metadata--comments    "comments"))
-
-     "Fetch"
-     (("A" calibredb-fetch-and-set-metadata-by-author-and-title "Author/Title")
-      ("I" calibredb-fetch-and-set-metadata-by-isbn             "ISBN")
-      ("D" calibredb-fetch-and-set-metadata-by-id               "ID"))
-
-     "Other"
-     (("." calibredb-set-metadata-dispatch "Dispatch"))))
   )
+
+(my/keymap-popup-define kp/calibredb-metadata
+  :description "CalibreDB Metadata"
+  :group "Set"
+  "t" ("Title"       calibredb-set-metadata--title)
+  "g" ("Tags"        calibredb-set-metadata--tags)
+  "a" ("Author sort" calibredb-set-metadata--author_sort)
+  "A" ("Authors"     calibredb-set-metadata--authors)
+  "c" ("Comments"    calibredb-set-metadata--comments)
+
+  :group "Fetch"
+  "A" ("Author/Title" calibredb-fetch-and-set-metadata-by-author-and-title)
+  "I" ("ISBN"         calibredb-fetch-and-set-metadata-by-isbn)
+  "D" ("ID"           calibredb-fetch-and-set-metadata-by-id)
+
+  :group "Other"
+  "." ("Dispatch"     calibredb-set-metadata-dispatch))
 
 (my/keymap-popup-define kp/calibredb-search-mode
   :description "CalibreDB Search Mode"
@@ -76,4 +77,4 @@
   "P" ("Prev" calibredb-virtual-library-previous)
 
   :group "Other"
-  "M" ("Metadata" calibredb-metadata-hydra/body))
+  "M" ("Metadata" kp/calibredb-metadata-popup))
