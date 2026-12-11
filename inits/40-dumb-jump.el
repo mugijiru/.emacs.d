@@ -4,19 +4,18 @@
 
 (setq dumb-jump-selector 'ivy)
 
-(with-eval-after-load 'pretty-hydra
-  (pretty-hydra-define dumb-jump-pretty-hydra
-    (:foreign-keys warn :title "Dumb jump" :quit-key "q" :color blue :separator "-")
-    ("Go"
-     (("j" dumb-jump-go "Jump")
-      ("o" dumb-jump-go-other-window "Other window"))
+(my/keymap-popup-define kp/dumb-jump
+  :description "Dumb Jump"
+  :group "Go"
+  "j" ("Jump"         dumb-jump-go)
+  "o" ("Other window" dumb-jump-go-other-window)
 
-     "External"
-     (("e" dumb-jump-go-prefer-external "Go external")
-      ("x" dumb-jump-go-prefer-external-other-window "Go external other window"))
+  :group "External"
+  "e" ("Go external"              dumb-jump-go-prefer-external)
+  "x" ("Go external other window" dumb-jump-go-prefer-external-other-window)
 
-     "Lock"
-     (("l" dumb-jump-quick-look "Quick look"))
+  :group "Lock"
+  "l" ("Quick look" dumb-jump-quick-look)
 
-     "Other"
-     (("b" dumb-jump-back "Back")))))
+  :group "Other"
+  "b" ("Back" dumb-jump-back))

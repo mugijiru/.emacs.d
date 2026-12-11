@@ -106,7 +106,7 @@
 
   :group "Code"
   "G" ("Grep"      counsel-projectile-rg)
-  "j" ("Dumb jump" dumb-jump-pretty-hydra/body)
+  "j" ("Dumb jump" kp/dumb-jump-popup)
   "g" ("Avy"       avy-hydra/body)
   "l" ("LSP"       pretty-hydra-lsp/body)
   "i" ("imenu"     counsel-imenu)
