@@ -44,7 +44,7 @@
      "Trello"
      (("K" org-trello-mode "On/Off" :toggle org-trello-mode)
       ("k" (if org-trello-mode
-               (org-trello-hydra/body)
+               (kp/org-trello-popup)
              (message "org-trello-mode is not enabled")) "Menu"))))
   )
 
