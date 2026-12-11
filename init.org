@@ -3336,7 +3336,7 @@ ELPA にもあるけど el-get-lock で扱いやすいので emacsmirror から�
 
 そしてそれを ~el-get-bundle~ でインストールしている。
 
-#+begin_src emacs-lisp :tangle inits/80-keymap-popup.el
+#+begin_src emacs-lisp :tangle inits/10-keymap-popup.el
 (el-get-bundle keymap-popup)
 #+end_src
 *** 設定
@@ -3344,7 +3344,7 @@ pretty-hydra の使い勝手に近付けたかったので色々やってる。
 
 まず description を title 扱いで header に表示するできるようにごにゃっと。
 
-#+begin_src emacs-lisp :tangle inits/80-keymap-popup.el
+#+begin_src emacs-lisp :tangle inits/10-keymap-popup.el
 (with-eval-after-load 'keymap-popup
   (setf
    (alist-get 'mode-line-format
@@ -3360,7 +3360,7 @@ pretty-hydra の使い勝手に近付けたかったので色々やってる。
 
 そして posframe の border-face を定義
 
-#+begin_src emacs-lisp :tangle inits/80-keymap-popup.el
+#+begin_src emacs-lisp :tangle inits/10-keymap-popup.el
 (defface my/keymap-popup-posframe-border-face
   '((t (:background "gray50")))
   "The border color of the posframe."
@@ -3369,7 +3369,7 @@ pretty-hydra の使い勝手に近付けたかったので色々やってる。
 
 それを使って keymap-popup を posframe 表示するための関数群を用意している。
 
-#+begin_src emacs-lisp :tangle inits/80-keymap-popup.el
+#+begin_src emacs-lisp :tangle inits/10-keymap-popup.el
 (defun my/keymap-popup-posframe-show (buffer)
   (let* ((parent (selected-frame))
          (frame
@@ -3408,14 +3408,14 @@ pretty-hydra の使い勝手に近付けたかったので色々やってる。
 
 そしてそれを ~keymap-popup-backend~ に設定している
 
-#+begin_src emacs-lisp :tangle inits/80-keymap-popup.el
+#+begin_src emacs-lisp :tangle inits/10-keymap-popup.el
 (setopt keymap-popup-backend #'my/keymap-popup-backend)
 #+end_src
 *** キー設定
 Hydra で設定している中で最も小さい設定だった text-scale の定義を
 keymap-popup に移植した。
 
-#+begin_src emacs-lisp :tangle inits/80-keymap-popup.el
+#+begin_src emacs-lisp :tangle inits/10-keymap-popup.el
 (keymap-popup-define kp/text-scale
   :description "Text Scale"
   :group "Scale"
