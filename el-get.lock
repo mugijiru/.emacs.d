@@ -31,7 +31,7 @@
         (llama :checksum "6850d0c91b629da14fdff2300c222289d1a0029a")
         (leaf-keywords :checksum
                        "7c9982be626618155341675d211c74438c15c453")
-        (leaf :checksum "064fe1b078e7171ca096f7e57295a000db3e0b38")
+        (leaf :checksum "45fcec3e49811f29da0f959eea935ce0bdb00ca1")
         (yaml-pro :checksum "9b9509188e5b88bb933e98ab36ab992519b9554b")
         (lsp-tailwindcss :checksum
                          "c90c3fece5eaf8725fa957ada8aafae9c461ad2b")
