@@ -1,13 +1,13 @@
 (el-get-bundle all-the-icons)
 (require 'all-the-icons)
 
-(with-eval-after-load 'pretty-hydra
-  (pretty-hydra-define all-the-icons-hydra (:separator "-" :title "All the icons" :exit t :quit-key "q")
-    ("Insert"
-     (("a" all-the-icons-insert-alltheicon "All the icons")
-      ("f" all-the-icons-insert-fileicon   "File icons")
-      ("F" all-the-icons-insert-faicons    "FontAwesome")
-      ("m" all-the-icons-insert-material   "Material")
-      ("o" all-the-icons-insert-octicon    "Octicon")
-      ("w" all-the-icons-insert-wicon      "Weather")
-      ("*" all-the-icons-insert            "All")))))
+(my/keymap-popup-define kp/all-the-icons
+  :description "All the icons"
+  :group "Insert"
+  "a" ("All the icons" all-the-icons-insert-alltheicon)
+  "f" ("File icons"    all-the-icons-insert-fileicon)
+  "F" ("FontAwesome"   all-the-icons-insert-faicons)
+  "m" ("Material"      all-the-icons-insert-material)
+  "o" ("Octicon"       all-the-icons-insert-octicon)
+  "w" ("Weather"       all-the-icons-insert-wicon)
+  "*" ("All"           all-the-icons-insert))

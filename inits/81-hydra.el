@@ -68,7 +68,7 @@
   "m" ("Minor mode" describe-minor-mode)
 
   :group "Other"
-  "@" ("List icons" all-the-icons-hydra/body)
+  "@" ("List icons" kp/all-the-icons-popup)
   "w" ("Which key"  which-key-show-top-level)
   "P" ("Get path"   my/copy-file-path)
   "d" ("Docker"     docker))
