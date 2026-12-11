@@ -96,47 +96,48 @@
     ("s" tab-bar-switch-to-next-tab "Next Tab")
     ("S" tab-bar-switch-to-prev-tab "Prev Tab"))))
 
-(pretty-hydra-define pretty-hydra-usefull-commands (:separator "-" :color teal :foreign-key warn :title (concat (all-the-icons-material "build") " Usefull commands") :quit-key "q")
-  ("File"
-   (("p" projectile-hydra/body "Projectile")
-    ("f" counsel-find-file     "Find File")
-    ("d" counsel-find-dir      "Find Dir")
-    ("r" counsel-recentf       "Recentf")
-    ("L" counsel-locate        "Locate"))
+(my/keymap-popup-define kp/usefull-commands
+  :description "Usefull commands"
+  :group "File"
+  "p" ("Projectile" projectile-hydra/body)
+  "f" ("Find File"  counsel-find-file)
+  "d" ("Find Dir"   counsel-find-dir)
+  "r" ("Recentf"    counsel-recentf)
+  "L" ("Locate"     counsel-locate)
 
-   "Edit"
-   (("a" align-regexp "Align Regexp")
-    ("[" origami-hydra/body "Origami")
-    (";" comment-dwim "Comment"))
+  :group "Edit"
+  "a" ("Align Regexp" align-regexp)
+  "[" ("Origami"      origami-hydra/body)
+  ";" ("Comment"      comment-dwim)
 
-   "Code"
-   (("G" counsel-projectile-rg            "Grep")
-    ("j" dumb-jump-pretty-hydra/body      "Dumb jump")
-    ("g" avy-hydra/body                   "Avy")
-    ("l" pretty-hydra-lsp/body            "LSP")
-    ("i" counsel-imenu                    "imenu")
-    ("y" yasnippet-hydra/body             "Yasnippet")
-    ("B" browse-at-remote                 "Browse")
-    ("C" blamer-show-posframe-commit-info "Bramer")
-    ("m" magit-status                     "Magit"))
+  :group "Code"
+  "G" ("Grep"      counsel-projectile-rg)
+  "j" ("Dumb jump" dumb-jump-pretty-hydra/body)
+  "g" ("Avy"       avy-hydra/body)
+  "l" ("LSP"       pretty-hydra-lsp/body)
+  "i" ("imenu"     counsel-imenu)
+  "y" ("Yasnippet" yasnippet-hydra/body)
+  "B" ("Browse"    browse-at-remote)
+  "C" ("Bramer"    blamer-show-posframe-commit-info)
+  "m" ("Magit"     magit-status)
 
-   "View"
-   (("D" delete-other-windows      "Only This Win")
-    ("W" window-control-hydra/body "Window Control")
-    ("+" kp/text-scale-popup       "Text Scale")
-    ("w" ace-swap-window           "Swap Window"))
+  :group "View"
+  "D" ("Only This Win"  delete-other-windows)
+  "W" ("Window Control" window-control-hydra/body)
+  "+" ("Text Scale"     kp/text-scale-popup)
+  "w" ("Swap Window"    ace-swap-window)
 
-   "Tool"
-   (("SPC" major-mode-hydra         "Hydra(Major)")
-    ("h"   my/project-hydra         "Hydra(Project)")
-    ("s"   toggle-hydra/body        "Toggle switches")
-    ("c"   counsel-org-capture      "Capture")
-    ("A"   copilot-chat-hydra/body  "Copilot Chat")
-    ("o"   global-org-hydra/body    "Org")
-    ("e"   kp/el-get-popup          "el-get")
-    ("k"   kibela-hydra/body        "Kibela")
-    ("/"   google-pretty-hydra/body "Google")
-    ("t"   subtools-hydra/body      "Sub Tools"))))
+  :group "Tool"
+  "SPC" ("Hydra(Major)"  major-mode-hydra)
+  "H" ("Hydra(Project)"  my/project-hydra)
+  "s" ("Toggle switches" toggle-hydra/body)
+  "c" ("Capture"         counsel-org-capture)
+  "A" ("Copilot Chat"    copilot-chat-hydra/body)
+  "o" ("Org"             global-org-hydra/body)
+  "e" ("el-get"          kp/el-get-popup)
+  "k" ("Kibela"          kibela-hydra/body)
+  "/" ("Google"          google-pretty-hydra/body)
+  "t" ("Sub Tools"       subtools-hydra/body))
 
 (let ((common-heads '("Operation"
                       (("x" kill-region                       "Cut")
@@ -174,4 +175,4 @@
   (interactive)
   (if (use-region-p)
       (my/dynamic-selecting-hydra)
-    (pretty-hydra-usefull-commands/body)))
+    (kp/usefull-commands-popup)))
