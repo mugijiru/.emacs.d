@@ -77,21 +77,16 @@
       ("g" org-agenda-clock-goto   "Go to")
       ("x" org-agenda-clock-cancel "Cancel")))))
 
-(with-eval-after-load 'pretty-hydra
-  (pretty-hydra-define
-    org-search-hydra
-    ( :separator "-"
-      :color teal
-      :foreign-key warn
-      :title (concat (nerd-icons-mdicon "nf-md-note_search") " Org Search")
-      :quit-key "q")
-    ("Heading"
-     (("h" org-search-view                  "Heading")
-      ("o" counsel-org-goto-all             "Outline"))
-     "RipGrep"
-     (("j" my/org-search-string-in-journals "Journal")
-      ("/" my/org-search-string             "All")
-      ("P" my/org-search-in-pointers        "Pointers")))))
+(my/keymap-popup-define kp/org-search
+  :description "Org Search"
+  :group "Heading"
+  "h" ("Heading" org-search-view)
+  "o" ("Outline" counsel-org-goto-all)
+
+  :group "RipGrep"
+  "j" ("Journal"  my/org-search-string-in-journals)
+  "/" ("All"      my/org-search-string)
+  "P" ("Pointers" my/org-search-in-pointers))
 
 (with-eval-after-load 'pretty-hydra
   (pretty-hydra-define
@@ -108,7 +103,7 @@
       ("J" org-journal-new-entry      "Journal")
       ("R" my/org-reviews-execute     "Review")
       ("t" my/org-tags-view-only-todo "Tagged Todo")
-      ("/" org-search-hydra/body      "Search"))
+      ("/" kp/org-search-popup        "Search"))
 
      "Calendar"
      (("F" org-gcal-fetch "Fetch Calendar")
