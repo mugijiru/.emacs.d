@@ -126,7 +126,7 @@
   "H" ("Hydra(Project)"  my/project-hydra)
   "s" ("Toggle switches" kp/toggle-popup)
   "c" ("Capture"         counsel-org-capture)
-  "A" ("Copilot Chat"    copilot-chat-hydra/body)
+  "A" ("Copilot Chat"    kp/copilot-chat-popup)
   "o" ("Org"             kp/global-org-popup)
   "e" ("el-get"          kp/el-get-popup)
   "k" ("Kibela"          kp/kibela-popup)

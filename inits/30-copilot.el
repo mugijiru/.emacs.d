@@ -33,24 +33,25 @@
   (setq my/gh-copilot-chat-commit-prompt-original gh-copilot-chat-commit-prompt)
   (setopt gh-copilot-chat-commit-prompt (concat "description には英語 body には日本語を用いる。また1行は66文字以内に収めること。ただし日本語は1文字を2文字換算とする\n" my/gh-copilot-chat-commit-prompt-original)))
 
-(with-eval-after-load 'pretty-hydra
-  (pretty-hydra-define copilot-chat-hydra
-    (:separator "-" :color teal :foreign-key warn :title (concat (nerd-icons-mdicon "nf-md-robot") " Copilot Chat") :quit-key "q")
-    ("Launch"
-     (("c" gh-copilot-chat-display             "Chat")
-      ("S" gh-copilot-chat-switch-to-buffer    "Switch")
-      ("d" gh-copilot-chat-doc                 "Doc")
-      ("r" gh-copilot-chat-review-whole-buffer "Review")
-      ("f" gh-copilot-chat-fix                 "Fix")
-      ("C" gh-copilot-chat-ask-and-insert      "Insert")
-      ("o" gh-copilot-chat-optimize            "Optimize")
-      ("t" gh-copilot-chat-test                "Write test"))
-     "Explain"
-     (("e" gh-copilot-chat-explain                "Selected")
-      ("s" gh-copilot-chat-explain-symbol-at-line "Symbol at line")
-      ("f" gh-copilot-chat-explain-defun          "Function"))
-     "Commit message"
-     (("I" gh-copilot-chat-insert-commit-message "Insert")))))
+(my/keymap-popup-define kp/copilot-chat
+  :description "Copilot Chat"
+  :group "Launch"
+  "c" ("Chat"             gh-copilot-chat-display)
+  "S" ("Switch"           gh-copilot-chat-switch-to-buffer)
+  "d" ("Doc"              gh-copilot-chat-doc)
+  "r" ("Review"           gh-copilot-chat-review-whole-buffer)
+  "f" ("Fix"              gh-copilot-chat-fix)
+  "C" ("Insert"           gh-copilot-chat-ask-and-insert)
+  "o" ("Optimize"         gh-copilot-chat-optimize)
+  "t" ("Write test"       gh-copilot-chat-test)
+
+  :group "Explain"
+  "e" ("Selected"         gh-copilot-chat-explain)
+  "s" ("Symbol at line"   gh-copilot-chat-explain-symbol-at)
+  "f" ("Function"         gh-copilot-chat-explain-defun)
+
+  :group "Commit message"
+  "I" ("Insert"           gh-copilot-chat-insert-commit-message))
 
 (with-eval-after-load 'major-mode-hydra
   (major-mode-hydra-define copilot-chat-org-prompt-mode (:separator "-" :quit-key "q" :title (concat (nerd-icons-mdicon "nf-md-robot") " Copilot Chat Org Prompt"))
