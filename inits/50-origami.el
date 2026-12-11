@@ -4,27 +4,26 @@
   (define-key origami-mode-map (kbd "<backtab>") 'origami-recursively-toggle-node)
   (define-key origami-mode-map (kbd "M-<backtab>") 'origami-show-only-node))
 
-(with-eval-after-load 'pretty-hydra
-  (pretty-hydra-define origami-hydra
-    (:separator "-" :quit-key "q" :title "Origami")
-    ("Node"
-     (("o" origami-open-node "Open")
-      ("c" origami-close-node "Close")
-      ("s" origami-show-node "Show")
-      ("t" origami-toggle-node "Toggle")
-      ("S" origami-forward-toggle-node "Foward toggle")
-      ("r" origami-recursively-toggle-node "Recursive toggle"))
+(my/keymap-popup-define kp/origami
+  :description "Origami"
+  :group "Node"
+  "o" ("Open"             origami-open-node)
+  "c" ("Close"            origami-close-node)
+  "s" ("Show"             origami-show-node)
+  "t" ("Toggle"           origami-toggle-node)
+  "S" ("Foward toggle"    origami-forward-toggle-node)
+  "r" ("Recursive toggle" origami-recursively-toggle-node)
 
-     "All"
-     (("O" origami-open-all-nodes "Open")
-      ("C" origami-close-all-nodes "Close")
-      ("T" origami-toggle-all-nodes "Toggle"))
+  :group "All"
+  "O" ("Open"   origami-open-all-nodes)
+  "C" ("Close"  origami-close-all-nodes)
+  "T" ("Toggle" origami-toggle-all-nodes)
 
-     "Move"
-     (("n" origami-next-fold "Next")
-      ("p" origami-previous-fold "Previous"))
+  :group "Move"
+  "n" ("Next"     origami-next-fold)
+  "p" ("Previous" origami-previous-fold)
 
-     "Undo/Redo"
-     (("/" origami-undo "Undo")
-      ("?" origami-redo "Redo")
-      ("X" origami-reset "Reset")))))
+  :group "Undo/Redo"
+  "/" ("Undo"  origami-undo)
+  "z" ("Redo"  origami-redo)
+  "X" ("Reset" origami-reset))

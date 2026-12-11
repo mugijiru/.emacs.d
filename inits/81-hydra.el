@@ -101,7 +101,7 @@
 
   :group "Edit"
   "a" ("Align Regexp" align-regexp)
-  "[" ("Origami"      origami-hydra/body)
+  "[" ("Origami"      kp/origami-popup)
   ";" ("Comment"      comment-dwim)
 
   :group "Code"

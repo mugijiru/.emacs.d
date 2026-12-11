@@ -65,8 +65,8 @@
                  (("I" inf-ruby "inf-ruby"))
 
                  "Other"
-                 (("j" dumb-jump-go       "Dumb Jump")
-                  ("o" origami-hydra/body "Origami")))))
+                 (("j" dumb-jump-go     "Dumb Jump")
+                  ("o" kp/origami-popup "Origami")))))
     (eval `(major-mode-hydra-define enh-ruby-mode (:separator "-" :quit-key "q" :title (concat (nerd-icons-mdicon "nf-md-language_ruby") " Ruby commands"))
              (,@heads)))
     (eval `(major-mode-hydra-define ruby-ts-mode  (:separator "-" :quit-key "q" :title (concat (nerd-icons-mdicon "nf-md-language_ruby") " Ruby commands"))
