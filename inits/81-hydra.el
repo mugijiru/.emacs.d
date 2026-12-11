@@ -13,7 +13,7 @@
 (my/keymap-popup-define kp/el-get
   :description "el-get"
   :group "Install"
-  "i" ("Install"    el-get-hydra/body)
+  "i" ("Install"    el-get-install)
   "I" ("Re-install" el-get-reinstall)
   "D" ("Uninstall"  el-get-remove)
 
