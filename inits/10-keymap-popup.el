@@ -88,3 +88,5 @@
   "Show the keymap popup for the current major mode."
   (interactive)
   (kp/major-mode-dispatch major-mode))
+
+(setopt keymap-popup-default-popup-key "?")
