@@ -130,7 +130,7 @@
   "o" ("Org"             global-org-hydra/body)
   "e" ("el-get"          kp/el-get-popup)
   "k" ("Kibela"          kp/kibela-popup)
-  "/" ("Google"          google-pretty-hydra/body)
+  "/" ("Google"          kp/google-popup)
   "t" ("Sub Tools"       kp/subtools-popup))
 
 (my/keymap-popup-define kp/selecting
