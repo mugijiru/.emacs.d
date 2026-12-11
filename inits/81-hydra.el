@@ -110,7 +110,7 @@
   "g" ("Avy"       kp/avy-popup)
   "l" ("LSP"       kp/lsp-popup)
   "i" ("imenu"     counsel-imenu)
-  "y" ("Yasnippet" yasnippet-hydra/body)
+  "y" ("Yasnippet" kp/yasnippet-popup)
   "B" ("Browse"    browse-at-remote)
   "C" ("Bramer"    blamer-show-posframe-commit-info)
   "m" ("Magit"     magit-status)
