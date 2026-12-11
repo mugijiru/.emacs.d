@@ -133,40 +133,33 @@
   "/" ("Google"          google-pretty-hydra/body)
   "t" ("Sub Tools"       kp/subtools-popup))
 
-(let ((common-heads '("Operation"
-                      (("x" kill-region                       "Cut")
-                       ("w" kill-ring-save                    "Copy")
-                       ("a" align-regexp                      "Align Regexp")
-                       ("/" google-this-region                "Google")
-                       ("t" google-translate-at-point         "EN => JP")
-                       ("T" google-translate-at-point-reverse "JP => EN"))
-                      "Other"
-                      ((";" pretty-hydra-usefull-commands/body "Usefull commands")
-                       ("M" major-mode-hydra "Major mode")
-                       ("P" projectile-hydra/body "Projectile")))))
-  (eval
-   `(pretty-hydra-define selecting-hydra (:separator "-" :title "Selecting" :quit-key "q" :exit t)
-      (,@common-heads)))
-  (eval `(pretty-hydra-define org-selecting-hydra (:separator "-" :title "Selecting" :quit-key "q" :exit t)
-           (,@(append '("Decoration"
-                        (("*" (org-emphasize ?*)  "Bold")
-                         ("/" (org-emphasize ?/)  "Italic")
-                         ("~" (org-emphasize ?~)  "Code")
-                         ("_" (org-emphasize ?_)  "Underline")
-                         ("=" (org-emphasize ?=)  "Highlight")
-                         ("+" (org-emphasize ?+)  "Strike-through")
-                         ("z" (org-emphasize ?\s) "Remove")))
-                      common-heads)))))
+(my/keymap-popup-define kp/selecting
+  :description "Selecting"
+  :group "Operation"
+  "x" ("Cut"          kill-region)
+  "w" ("Copy"         kill-ring-save)
+  "a" ("Align Regexp" align-regexp)
+  "s" ("Google"       google-this-region)
+  "t" ("EN => JP"     google-translate-at-point)
+  "T" ("JP => EN"     google-translate-at-point-reverse)
 
-(defun my/dynamic-selecting-hydra ()
-  (interactive)
-  (cl-case major-mode
-    ('org-mode (org-selecting-hydra/body))
-    ('org-journal-mode (org-selecting-hydra/body))
-    (t (selecting-hydra/body))))
+  :group "Other"
+  ";"   ("Usefull commands" kp/usefull-commands-popup)
+  "SPC" ("Major mode"       major-mode-hydra)
+  "P"   ("Projectile"       projectile-hydra/body)
+
+  :group ("Decoration" :if (lambda () (or (eq major-mode 'org-mode)
+                                          (eq major-mode 'org-journal-mode))))
+  "*" ("Bold"           (lambda () (org-emphasize ?*)))
+  "/" ("Italic"         (lambda () (org-emphasize ?/)))
+  "~" ("Code"           (lambda () (org-emphasize ?~)))
+  "_" ("Underline"      (lambda () (org-emphasize ?_)))
+  "=" ("Highlight"      (lambda () (org-emphasize ?=)))
+  "+" ("Strike-through" (lambda () (org-emphasize ?+)))
+  "z" ("Remove"         (lambda () (org-emphasize ?\s))))
 
 (defun my/context-hydra ()
   (interactive)
   (if (use-region-p)
-      (my/dynamic-selecting-hydra)
+      (kp/selecting-popup)
     (kp/usefull-commands-popup)))
