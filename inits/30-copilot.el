@@ -53,13 +53,17 @@
   :group "Commit message"
   "I" ("Insert"           gh-copilot-chat-insert-commit-message))
 
-(with-eval-after-load 'major-mode-hydra
-  (major-mode-hydra-define copilot-chat-org-prompt-mode (:separator "-" :quit-key "q" :title (concat (nerd-icons-mdicon "nf-md-robot") " Copilot Chat Org Prompt"))
-    ("Common"
-     (("m" gh-copilot-chat-transient "Menu"))))
-  (major-mode-hydra-define copilot-chat-markdown-prompt-mode (:separator "-" :quit-key "q" :title (concat (nerd-icons-mdicon "nf-md-robot") " Copilot Chat Markdown Prompt"))
-    ("Common"
-     (("m" gh-copilot-chat-transient "Menu"))))
-  (major-mode-hydra-define copilot-chat-shell-mode (:separator "-" :quit-key "q" :title (concat (nerd-icons-mdicon "nf-md-robot") " Copilot Chat Shell Prompt"))
-    ("Common"
-     (("m" gh-copilot-chat-transient "Menu")))))
+(my/keymap-popup-define kp/copilot-chat-org-prompt-mode
+  :description "Copilot Chat Org Prompt"
+  :group "Common"
+  "m" ("Menu" gh-copilot-chat-transient))
+
+(my/keymap-popup-define kp/copilot-chat-markdown-prompt-mode
+  :description "Copilot Chat Markdown Prompt"
+  :group "Common"
+  "m" ("Menu" gh-copilot-chat-transient))
+
+(my/keymap-popup-define kp/copilot-chat-shell-mode
+  :description "Copilot Chat Shell Prompt"
+  :group "Common"
+  "m" ("Menu" gh-copilot-chat-transient))
