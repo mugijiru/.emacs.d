@@ -46,36 +46,38 @@
       ("k" (if org-trello-mode
                (org-trello-hydra/body)
              (message "org-trello-mode is not enabled")) "Menu"))))
+  )
 
-  (major-mode-hydra-define org-agenda-mode (:separator "-" :quit-key "q" :title (concat (all-the-icons-octicon "calendar") " Agenda commands"))
-    ("Edit"
-     (("a" org-agenda-archive  "Archive")
-      ("r" org-agenda-refile   "Refile")
-      ("t" org-agenda-todo     "TODO")
-      ("Q" org-agenda-set-tags "Tag")
-      ("s" org-agenda-schedule "Schedule")
-      ("d" org-agenda-deadline "Deadline"))
+(my/keymap-popup-define kp/org-agenda-mode
+  :description "Org Agenda"
+  :group "Edit"
+  "a" ("Archive"  org-agenda-archive)
+  "r" ("Refile"   org-agenda-refile)
+  "t" ("TODO"     org-agenda-todo)
+  "Q" ("Tag"      org-agenda-set-tags)
+  "s" ("Schedule" org-agenda-schedule)
+  "d" ("Deadline" org-agenda-deadline)
 
-     "Filter"
-     (("C" org-agenda-filter-by-category     "Category")
-      ("T" org-agenda-filter-by-tag          "Tag")
-      ("H" org-agenda-filter-by-top-headline "Headline")
-      ("E" org-agenda-filter-by-effort       "Effort")
-      ("R" org-agenda-filter-by-regex        "Regex")
-      ("z" org-agenda-filter-remove-all      "Clear"))
+  :group "Filter"
+  "C" ("Category"     org-agenda-filter-by-category)
+  "T" ("Tag"          org-agenda-filter-by-tag)
+  "H" ("Headline"     org-agenda-filter-by-top-headline)
+  "E" ("Effort"       org-agenda-filter-by-effort)
+  "R" ("Regex"        org-agenda-filter-by-regex)
+  "z" ("Clear"        org-agenda-filter-remove-all)
 
-     "Priority"
-     ((">" org-agenda-priority-up   "Up")
-      ("<" org-agenda-priority-down "Down")
-      ("," org-agenda-priority      "Set"))
+  :group "Priority"
+  ">" ("Up"   org-agenda-priority-up)
+  "<" ("Down" org-agenda-priority-down)
+  "," ("Set"  org-agenda-priority)
 
-     "Clock"
-     (("i" org-agenda-clock-in     "In")
-      ("o" org-agenda-clock-out    "Out")
-      ("p" org-pomodoro            "Pomodoro")
-      ("e" org-agenda-set-effort   "Set Effort")
-      ("g" org-agenda-clock-goto   "Go to")
-      ("x" org-agenda-clock-cancel "Cancel")))))
+  :group "Clock"
+  "i" ("In"         org-agenda-clock-in)
+  "o" ("Out"        org-agenda-clock-out)
+  "p" ("Pomodoro"   org-pomodoro)
+  "e" ("Set Effort" org-agenda-set-effort)
+  "g" ("Go to"      org-agenda-clock-goto)
+  "x" ("Cancel"     org-agenda-clock-cancel))
 
 (my/keymap-popup-define kp/org-search
   :description "Org Search"
