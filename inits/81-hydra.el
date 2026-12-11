@@ -117,7 +117,7 @@
 
   :group "View"
   "D" ("Only This Win"  delete-other-windows)
-  "W" ("Window Control" window-control-hydra/body)
+  "W" ("Window Control" kp/window-control)
   "+" ("Text Scale"     kp/text-scale-popup)
   "w" ("Swap Window"    ace-swap-window)
 
