@@ -51,30 +51,29 @@
 
      "Other"
      (("." calibredb-set-metadata-dispatch "Dispatch"))))
+  )
 
-  (major-mode-hydra-define calibredb-search-mode (:separator "-" :quit-key "q" :title (concat (all-the-icons-material "book") " calibredb-search"))
-    ("File/Dir"
-     (("a" calibredb-add     "Add")
-      ("A" calibredb-add-dir "Add dir")
-      ("c" calibredb-clone   "Clone")
-      ("r" calibre-remove    "Remove"))
+(my/keymap-popup-define kp/calibredb-search-mode
+  :description "CalibreDB Search Mode"
+  :group "File/Dir"
+  "a" ("Add"     calibredb-add)
+  "A" ("Add Dir" calibredb-add-dir)
+  "c" ("Clone"   calibredb-clone)
+  "r" ("Remove"  calibre-remove)
 
-     "Nav"
-     (("RET" calibredb-view "Show")
-      ("o"   calibredb-open-file-with-default-tool "Open")
-      ;; This feature only support macOS
-      ;; ("SPC" calibredb-quick-look "Quick")
-      )
+  :group "Nav"
+  "RET" ("Show" calibredb-view)
+  "o"   ("Open" calibredb-open-file-with-default-tool)
 
-     "Index"
-     (("f" calibredb-filter-hydra/body "Filter")
-      ("s" calibredb-sort-hydra/body "Sort")
-      ("/" calibredb-search-live-filter "Live"))
+  :group "Index"
+  "f" ("Filter" calibredb-filter-hydra/body)
+  "s" ("Sort"   calibredb-sort-hydra/body)
+  "/" ("Live"   calibredb-search-live-filter)
 
-     "Virtual Library"
-     (("l" calibredb-virtual-library-list     "List")
-      ("N" calibredb-virtual-library-next     "Next")
-      ("P" calibredb-virtual-library-previous "Prev"))
+  :group "Virtual Library"
+  "l" ("List" calibredb-virtual-library-list)
+  "N" ("Next" calibredb-virtual-library-next)
+  "P" ("Prev" calibredb-virtual-library-previous)
 
-     "Other"
-     (("M" calibredb-metadata-hydra/body "Metadata")))))
+  :group "Other"
+  "M" ("Metadata" calibredb-metadata-hydra/body))
