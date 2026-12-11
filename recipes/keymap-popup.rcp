@@ -1,0 +1,6 @@
+( :name keymap-popup
+  :website "https://github.com/emacsmirror/keymap-popup"
+  :description "A macro that defines a keymap with embedded descriptions and a popup to display them."
+  :type github
+  :pkgname "emacsmirror/keymap-popup"
+  :branch "master")
