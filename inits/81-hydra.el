@@ -8,26 +8,27 @@
 
 (setopt pretty-hydra-default-title-body-format-spec "%s\n%s")
 
-(pretty-hydra-define el-get-hydra (:separator "-" :title "el-get" :foreign-key warn :quit-key "q" :exit t)
-  ("Install"
-   (("i" el-get-install   "Install")
-    ("I" el-get-reinstall "Re-install")
-    ("D" el-get-remove    "Uninstall"))
+(my/keymap-popup-define kp/el-get
+  :description "el-get"
+  :group "Install"
+  "i" ("Install"    el-get-hydra/body)
+  "I" ("Re-install" el-get-reinstall)
+  "D" ("Uninstall"  el-get-remove)
 
-   "Update"
-   (("s" el-get-self-update  "Self Update")
-    ("u" el-get-update       "Update")
-    ("A" el-get-update-all   "Update All")
-    ("r" el-get-reload       "Reload"))
+  :group "Update"
+  "s" ("Self Update" el-get-self-update)
+  "u" ("Update"      el-get-update)
+  "A" ("Update All"  el-get-update-all)
+  "r" ("Reload"      el-get-reload)
 
-   "Recipe"
-   (("f" el-get-find-recipe-file              "Find recipe")
-    ("E" el-get-elpa-build-local-recipes      "Build ELPA recipes")
-    ("W" el-get-emacswiki-build-local-recipes "Build EmacsWiki recipes"))
+  :group "Recipe"
+  "f" ("Find recipe file"        el-get-find-recipe-file)
+  "E" ("Build ELPA recipes"      el-get-elpa-build-local-recipes)
+  "W" ("Build EmacsWiki recipes" el-get-emacswiki-build-local-recipes)
 
-   "Lock"
-   (("C" el-get-lock-checkout  "Checkout")
-    ("U" el-get-lock-unlock    "Unlock"))))
+  :group "Lock"
+  "C" ("Checkout lock" el-get-lock-checkout)
+  "U" ("Unlock lock"   el-get-lock-unlock))
 
 (pretty-hydra-define
   toggle-hydra
@@ -132,7 +133,7 @@
     ("c"   counsel-org-capture      "Capture")
     ("A"   copilot-chat-hydra/body  "Copilot Chat")
     ("o"   global-org-hydra/body    "Org")
-    ("e"   el-get-hydra/body        "el-get")
+    ("e"   kp/el-get-popup          "el-get")
     ("k"   kibela-hydra/body        "Kibela")
     ("/"   google-pretty-hydra/body "Google")
     ("t"   subtools-hydra/body      "Sub Tools"))))
