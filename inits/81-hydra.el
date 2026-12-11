@@ -108,7 +108,7 @@
   "G" ("Grep"      counsel-projectile-rg)
   "j" ("Dumb jump" kp/dumb-jump-popup)
   "g" ("Avy"       avy-hydra/body)
-  "l" ("LSP"       pretty-hydra-lsp/body)
+  "l" ("LSP"       kp/lsp-popup)
   "i" ("imenu"     counsel-imenu)
   "y" ("Yasnippet" yasnippet-hydra/body)
   "B" ("Browse"    browse-at-remote)
