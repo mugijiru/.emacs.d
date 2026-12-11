@@ -2833,6 +2833,7 @@ See URL `https://textlint.github.io/'."
 - [[id:fc2448fa-20f2-4cae-a0e6-863c1a4f03b7][frame-cmds]] :: フレーム移動や拡縮などの操作をするコマンド群
 - [[id:98f8106a-30a2-495e-8163-a9800547e58f][fullscreen]] :: 起動時のフルスクリーン設定
 - [[id:6ca20e1f-41bd-42a1-8f7d-7b43649f39a5][git-gutter-fringe]] :: 最後のコミットからどう弄ったかを fringe 領域に表示してくれるやつ
+- [[id:56dae456-8344-47dc-ae3b-08da48961cb6][keymap-popup]] :: Hydra みたいに keymap を定義して popup 表示してくれるやつ
 - [[id:8851fab1-125b-48fc-861f-279cd87a86b0][keypression]] :: Emacs 上でのキー操作を可視化してくれるツール。
 - [[id:2f778f3d-4bdc-4966-8180-5002d23ba36c][highlight-indent-guides]] :: インデント毎にラインを引いたりして見易くしてくれるやつ
 - [[id:816021af-8b84-477d-a30f-4f65ae511756][hydra]] :: サブコマンドをビジュアル的に表示してくれるメニューを提供してくれるやつ
@@ -3311,6 +3312,119 @@ Git 管理しているやつは全部差分情報が表示されて欲しいの�
 git-gutter ほどではないけど多少のカスタマイズはできるはずだが
 デフォルト設定で特に不満はないので何もしてない
 
+** keymap-popup
+:PROPERTIES:
+:EXPORT_FILE_NAME: keymap-popup
+:ID:       56dae456-8344-47dc-ae3b-08da48961cb6
+:END:
+*** 概要
+[[https://github.com/emacsmirror/keymap-popup/tree/master][keymap-popup]] は keymap を定義して popup 表示するやつ。
+Hydra みたいなもんだね。
+ELPA にも登録されている
+*** インストール
+ELPA にもあるけど el-get-lock で扱いやすいので emacsmirror からインストールしている。
+そのために recipe も書いた。
+
+#+begin_src emacs-lisp :tangle recipes/keymap-popup.rcp
+( :name keymap-popup
+  :website "https://github.com/emacsmirror/keymap-popup"
+  :description "A macro that defines a keymap with embedded descriptions and a popup to display them."
+  :type github
+  :pkgname "emacsmirror/keymap-popup"
+  :branch "master")
+#+end_src
+
+そしてそれを ~el-get-bundle~ でインストールしている。
+
+#+begin_src emacs-lisp :tangle inits/80-keymap-popup.el
+(el-get-bundle keymap-popup)
+#+end_src
+*** 設定
+pretty-hydra の使い勝手に近付けたかったので色々やってる。
+
+まず description を title 扱いで header に表示するできるようにごにゃっと。
+
+#+begin_src emacs-lisp :tangle inits/80-keymap-popup.el
+(with-eval-after-load 'keymap-popup
+  (setf
+   (alist-get 'mode-line-format
+              keymap-popup-buffer-parameters)
+   nil
+   (alist-get 'header-line-format
+              keymap-popup-buffer-parameters)
+   '(:eval
+     (when-let* ((active (plist-get keymap-popup--session :active))
+                 (title (plist-get active :resolved-docstring)))
+       (concat " " title)))))
+#+end_src
+
+そして posframe の border-face を定義
+
+#+begin_src emacs-lisp :tangle inits/80-keymap-popup.el
+(defface my/keymap-popup-posframe-border-face
+  '((t (:background "gray50")))
+  "The border color of the posframe."
+  :group 'keymap-popup)
+#+end_src
+
+それを使って keymap-popup を posframe 表示するための関数群を用意している。
+
+#+begin_src emacs-lisp :tangle inits/80-keymap-popup.el
+(defun my/keymap-popup-posframe-show (buffer)
+  (let* ((parent (selected-frame))
+         (frame
+          (posframe-show
+           buffer
+           :poshandler 'posframe-poshandler-frame-center
+           :border-width 1
+           :border-color
+           (face-background 'my/keymap-popup-posframe-border-face nil t)
+           :respect-header-line t
+           :min-width
+           (with-current-buffer buffer
+             (+ 2 (apply #'max
+                         (mapcar #'string-width
+                                 (split-string (buffer-string) "\n")))))
+           :left-fringe 0
+           :right-fringe 0
+           :accept-focus nil)))
+    (when (frame-live-p frame)
+      (redirect-frame-focus frame parent)
+      (frame-root-window frame))))
+
+(defun my/keymap-popup-posframe-fit (buffer)
+  (when-let* ((window (get-buffer-window buffer t))
+              (parent (frame-parent (window-frame window))))
+    (with-selected-frame parent
+      (my/keymap-popup-posframe-show buffer))))
+
+(defun my/keymap-popup-backend ()
+  (if (posframe-workable-p)
+      (list :show #'my/keymap-popup-posframe-show
+            :fit  #'my/keymap-popup-posframe-fit
+            :hide #'posframe-delete-frame)
+    (keymap-popup-backend-side-window)))
+#+end_src
+
+そしてそれを ~keymap-popup-backend~ に設定している
+
+#+begin_src emacs-lisp :tangle inits/80-keymap-popup.el
+(setopt keymap-popup-backend #'my/keymap-popup-backend)
+#+end_src
+*** キー設定
+Hydra で設定している中で最も小さい設定だった text-scale の定義を
+keymap-popup に移植した。
+
+#+begin_src emacs-lisp :tangle inits/80-keymap-popup.el
+(keymap-popup-define kp/text-scale
+  :description "Text Scale"
+  :group "Scale"
+  "+" ("Increase" text-scale-increase)
+  "-" ("Decrease" text-scale-decrease)
+  "0" ("Reset" (text-scale-set 0)))
+#+end_src
+
+一旦これに置き換えてみている
 ** keypression
 :PROPERTIES:
 :EXPORT_FILE_NAME: keypression
