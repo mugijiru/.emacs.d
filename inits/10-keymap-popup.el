@@ -65,4 +65,4 @@
   :group "Scale"
   "+" ("Increase" text-scale-increase)
   "-" ("Decrease" text-scale-decrease)
-  "0" ("Reset" (lambda () (interactive) (text-scale-set 0))))
+  "0" ("Adjust"   text-scale-adjust))
