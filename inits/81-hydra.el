@@ -62,24 +62,19 @@
     ("(" smartparens-strict-mode   "strict parens"  :toggle smartparens-strict-mode)
     ("E" toggle-debug-on-error     "Debug on error" :toggle debug-on-error))))
 
-(pretty-hydra-define
-  subtools-hydra
-  (:separator "-"
-              :color teal
-              :foreign-key warn
-              :title (concat (all-the-icons-material "build") " Sub tools")
-              :quit-key "q"
-              :exit t)
-  ("Describe"
-   (("b" counsel-descbinds "Keybind")
-    ("f" counsel-describe-function "Function")
-    ("v" counsel-describe-variable "Variable")
-    ("m" describe-minor-mode "Minor mode"))
-   "Other"
-   (("@" all-the-icons-hydra/body "List icons")
-    ("w" which-key-show-top-level "Which key")
-    ("P" my/copy-file-path        "Get path")
-    ("d" docker                   "Docker"))))
+(my/keymap-popup-define kp/subtools
+  :description "Sub tools"
+  :group "Describe"
+  "b" ("Keybind"    counsel-descbinds)
+  "f" ("Function"   counsel-describe-function)
+  "v" ("Variable"   counsel-describe-variable)
+  "m" ("Minor mode" describe-minor-mode)
+
+  :group "Other"
+  "@" ("List icons" all-the-icons-hydra/body)
+  "w" ("Which key"  which-key-show-top-level)
+  "P" ("Get path"   my/copy-file-path)
+  "d" ("Docker"     docker))
 
 (pretty-hydra-define text-scale-hydra (:separator "-" :title (concat (all-the-icons-material "text_fields") " Text Scale") :exit nil :quit-key "q")
   ("Scale"
@@ -137,7 +132,7 @@
   "e" ("el-get"          kp/el-get-popup)
   "k" ("Kibela"          kibela-hydra/body)
   "/" ("Google"          google-pretty-hydra/body)
-  "t" ("Sub Tools"       subtools-hydra/body))
+  "t" ("Sub Tools"       kp/subtools-popup))
 
 (let ((common-heads '("Operation"
                       (("x" kill-region                       "Cut")
