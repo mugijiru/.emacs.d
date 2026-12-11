@@ -5,19 +5,18 @@
 
 (setopt calibredb-format-nerd-icons t)
 
-(with-eval-after-load 'pretty-hydra
-  (pretty-hydra-define calibredb-filter-hydra (:separator "-" :exit t :quit-key "q" :title (concat (all-the-icons-material "filter_list") " calibredb filter"))
-    ("by"
-     (("t" calibredb-filter-by-tag           "Tag")
-      ("a" calibredb-filter-by-author-sort   "Author")
-      ("f" calibredb-filter-by-book-format   "Format")
-      ("d" calibredb-filter-by-last_modified "Updated at")
-      ("v" calibredb-virtual-library-list    "Virtual Library")
-      ("l" calibredb-library-list            "Library"))
+(my/keymap-popup-define kp/calibredb-filter
+  :description "CalibreDB Filter"
+  :group "by"
+  "t" ("Tag"             calibredb-filter-by-tag)
+  "a" ("Author"          calibredb-filter-by-author-sort)
+  "f" ("Format"          calibredb-filter-by-book-format)
+  "d" ("Updated at"      calibredb-filter-by-last_modified)
+  "v" ("Virtual Library" calibredb-virtual-library-list)
+  "l" ("Library"         calibredb-library-list)
 
-    "Other"
-    (("R" calibredb-search-clear-filter "Reset"))))
-  )
+  :group "Other"
+  "R" ("Reset"         calibredb-search-clear-filter))
 
 (my/keymap-popup-define kp/calibredb-sort
   :description "CalibreDB Sort"
@@ -65,7 +64,7 @@
   "o"   ("Open" calibredb-open-file-with-default-tool)
 
   :group "Index"
-  "f" ("Filter" calibredb-filter-hydra/body)
+  "f" ("Filter" kp/calibredb-filter-popup)
   "s" ("Sort"   kp/calibredb-sort-popup)
   "/" ("Live"   calibredb-search-live-filter)
 
