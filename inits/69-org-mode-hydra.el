@@ -90,37 +90,31 @@
   "/" ("All"      my/org-search-string)
   "P" ("Pointers" my/org-search-in-pointers))
 
-(with-eval-after-load 'pretty-hydra
-  (pretty-hydra-define
-    global-org-hydra
-    (:separator "-"
-                :color teal
-                :foreign-key warn
-                :title (concat (all-the-icons-fileicon "org") " Global Org commands")
-                :quit-key "q")
-    ("Main"
-     (("a" org-agenda                 "Agenda")
-      ("c" counsel-org-capture        "Capture")
-      ("l" org-store-link             "Store link")
-      ("J" org-journal-new-entry      "Journal")
-      ("R" my/org-reviews-execute     "Review")
-      ("t" my/org-tags-view-only-todo "Tagged Todo")
-      ("/" kp/org-search-popup        "Search"))
+(my/keymap-popup-define kp/global-org
+  :description "Global Org"
+  :group "Main"
+  "a" ("Agenda" org-agenda)
+  "c" ("Capture" counsel-org-capture)
+  "l" ("Store link" org-store-link)
+  "J" ("Journal" org-journal-new-entry)
+  "R" ("Review" my/org-reviews-execute)
+  "t" ("Tagged Todo" my/org-tags-view-only-todo)
+  "/" ("Search" kp/org-search-popup)
 
-     "Calendar"
-     (("F" org-gcal-fetch "Fetch Calendar")
-      ("C" my/open-calendar "Calendar")
-      ("A" my/org-refresh-appt "Appt"))
+  :group "Calendar"
+  "F" ("Fetch Calendar" org-gcal-fetch)
+  "C" ("Calendar" my/open-calendar)
+  "A" ("Refresh Appt" my/org-refresh-appt)
 
-     "Clock"
-     (("i" org-clock-in       "In")
-      ("o" org-clock-out      "Out")
-      ("r" org-clock-in-last  "Restart")
-      ("x" org-clock-cancel   "Cancel")
-      ("j" org-clock-goto     "Goto"))
+  :group "Clock"
+  "i" ("Clock In" org-clock-in)
+  "o" ("Clock Out" org-clock-out)
+  "r" ("Restart" org-clock-in-last)
+  "x" ("Cancel" org-clock-cancel)
+  "j" ("Goto" org-clock-goto)
 
-     "Roam"
-     ((";" kp/org-roam-popup "Menu"))
+  :group "Roam"
+  ";" ("Menu" kp/org-roam-popup)
 
-     "Pomodoro"
-     (("p" org-pomodoro "Pomodoro")))))
+  :group "Pomodoro"
+  "p" ("Pomodoro" org-pomodoro))

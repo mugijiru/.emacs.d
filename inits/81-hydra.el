@@ -127,7 +127,7 @@
   "s" ("Toggle switches" kp/toggle-popup)
   "c" ("Capture"         counsel-org-capture)
   "A" ("Copilot Chat"    copilot-chat-hydra/body)
-  "o" ("Org"             global-org-hydra/body)
+  "o" ("Org"             kp/global-org-popup)
   "e" ("el-get"          kp/el-get-popup)
   "k" ("Kibela"          kp/kibela-popup)
   "/" ("Google"          kp/google-popup)
