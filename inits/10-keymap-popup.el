@@ -59,10 +59,3 @@
   `(progn
      (makunbound ',name)
      (keymap-popup-define ,name ,@args)))
-
-(my/keymap-popup-define kp/text-scale
-  :description "Text Scale"
-  :group "Scale"
-  "+" ("Increase" text-scale-increase)
-  "-" ("Decrease" text-scale-decrease)
-  "0" ("Adjust"   text-scale-adjust))

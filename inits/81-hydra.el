@@ -76,11 +76,12 @@
   "P" ("Get path"   my/copy-file-path)
   "d" ("Docker"     docker))
 
-(pretty-hydra-define text-scale-hydra (:separator "-" :title (concat (all-the-icons-material "text_fields") " Text Scale") :exit nil :quit-key "q")
-  ("Scale"
-   (("+" text-scale-increase "Increase")
-    ("-" text-scale-decrease "Decrease")
-    ("0" text-scale-adjust   "Adjust"))))
+(my/keymap-popup-define kp/text-scale
+  :description "Text Scale"
+  :group "Scale"
+  "+" ("Increase" text-scale-increase :stay-open t)
+  "-" ("Decrease" text-scale-decrease :stay-open t)
+  "0" ("Adjust"   text-scale-adjust   :stay-open t))
 
 (pretty-hydra-define tab-bar-hydra (:separator "-" :title (concat (all-the-icons-material "tab") " Tab Bar") :exit t :quit-key "q")
   ("Tab"
