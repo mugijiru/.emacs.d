@@ -93,7 +93,7 @@
 (my/keymap-popup-define kp/usefull-commands
   :description "Usefull commands"
   :group "File"
-  "p" ("Projectile" projectile-hydra/body)
+  "p" ("Projectile" kp/projectile-popup)
   "f" ("Find File"  counsel-find-file)
   "d" ("Find Dir"   counsel-find-dir)
   "r" ("Recentf"    counsel-recentf)
@@ -146,7 +146,7 @@
   :group "Other"
   ";"   ("Usefull commands" kp/usefull-commands-popup)
   "SPC" ("Major mode"       major-mode-hydra)
-  "P"   ("Projectile"       projectile-hydra/body)
+  "P"   ("Projectile"       kp/projectile-popup)
 
   :group ("Decoration" :if (lambda () (or (eq major-mode 'org-mode)
                                           (eq major-mode 'org-journal-mode))))
