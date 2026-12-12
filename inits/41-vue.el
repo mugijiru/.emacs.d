@@ -17,7 +17,7 @@
 
 (add-hook 'vue-mode-hook 'my/vue-mode-hook)
 
-(with-eval-after-load 'major-mode-hydra
-  (major-mode-hydra-define css-mode (:quit-key "q" :title (concat (all-the-icons-alltheicon "css3") " CSS"))
-    ("Edit"
-     (("v" my/replace-var "replace-var")))))
+(my/keymap-popup-define kp/css-mode
+  :description "CSS"
+  :group "Edit"
+  "v" ("replace-var" my/replace-var))
