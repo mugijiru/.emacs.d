@@ -40,19 +40,19 @@
   :group "Other"
   "p" ("Switch Project" (lambda () (interactive) (counsel-projectile-switch-project 'counsel-projectile-switch-project-action-vc)))
   "o" ("Capture" counsel-projectile-org-capture)
-  "SPC" ("Hydra" my/project-hydra))
+  "SPC" ("Hydra" my/project-keymap-popup))
 
-(defun my/project-hydra ()
-  "Call the project specific hydra."
+(defun my/project-keymap-popup ()
+  "Call the project specific keymap-popup."
   (interactive)
   (let* ((project-path (directory-file-name (projectile-acquire-root)))
          (project-dir-name (file-name-base project-path))
-         (hydra-body (intern (concat project-dir-name "-hydra/body"))))
+         (keymap-popup-body (intern (concat project-dir-name "-popup"))))
     (cond
-     ((fboundp hydra-body)
-      (funcall hydra-body))
+     ((fboundp keymap-popup-body)
+      (funcall keymap-popup-body))
      (t
-      (user-error "project hydra is not defined on %s." project-dir-name)))))
+      (user-error "project keymap-popup is not defined on %s." project-dir-name)))))
 
 (defun my/projectile-goto-file (file-path)
   "Go to the file path"

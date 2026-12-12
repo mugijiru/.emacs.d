@@ -123,7 +123,7 @@
 
   :group "Tool"
   "SPC" ("Hydra(Major)"  kp/major-mode-popup)
-  "H" ("Hydra(Project)"  my/project-hydra)
+  "H" ("Hydra(Project)"  my/project-keymap-popup)
   "s" ("Toggle switches" kp/toggle-popup)
   "c" ("Capture"         counsel-org-capture)
   "A" ("Copilot Chat"    kp/copilot-chat-popup)
