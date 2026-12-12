@@ -2,14 +2,13 @@
 
 (yas-global-mode 1)
 
-(with-eval-after-load 'pretty-hydra
-  (pretty-hydra-define
-    yasnippet-hydra (:separator "-" :title "Yasnippet" :foreign-key warn :quit-key "q" :exit t)
-    ("Edit"
-     (("n" yas-new-snippet        "New")
-      ("v" yas-visit-snippet-file "Visit"))
+(my/keymap-popup-define kp/yasnippet
+  :description "Yasnippet"
+  :group "Edit"
+  "n" ("New"   yas-new-snippet)
+  "v" ("Visit" yas-visit-snippet-file)
 
-     "Other"
-     (("i" yas-insert-snippet  "Insert")
-      ("l" yas-describe-tables "List")
-      ("r" yas-reload-all      "Reload all")))))
+  :group "Other"
+  "i" ("Insert"     yas-insert-snippet)
+  "l" ("List"       yas-describe-tables)
+  "r" ("Reload all" yas-reload-all))

@@ -5,44 +5,45 @@ draft = false
 
 ## 概要 {#概要}
 
-Google と連携するパッケージとして [google-this]({{< relref "google-this" >}}) と [google-translate]({{< relref "google-translate" >}}) を入れているが、どっちも Google を使うので1つの Hydra にまとめていた方が扱いやすいと思って統合している。
+Google と連携するパッケージとして [google-this]({{< relref "google-this" >}}) と [google-translate]({{< relref "google-translate" >}}) を入れているが、
+どっちも Google を使うので1つの Hydra にまとめていた方が扱いやすいと思って統合している。
 
-それと本来 Google とは関係ないけど [engine-mode]({{< relref "engine-mode" >}}) の検索もとりあえずここに放り込んでいる。どこに置くか考えるのが面倒だったので。
+それと本来 Google とは関係ないけど [engine-mode]({{< relref "engine-mode" >}}) の検索もとりあえずここに放り込んでいる。
+どこに置くか考えるのが面倒だったので。
 
 
 ## キーバインド {#キーバインド}
 
 ```emacs-lisp
-(with-eval-after-load 'pretty-hydra
-  (pretty-hydra-define google-pretty-hydra
-    (:foreign-keys warn :title "Google" :quit-key "q" :color blue :separator "-")
-    ("Current"
-     (("SPC" google-this-noconfirm "No Confirm")
-      ("RET" google-this           "Auto")
-      ("w"   google-this-word      "Word")
-      ("l"   google-this-line      "Line")
-      ("s"   google-this-symbol    "Symbol")
-      ("r"   google-this-region    "Region")
-      ("e"   google-this-error     "Error"))
+(my/keymap-popup-define kp/google
+  :description "Google"
+  :group "Current"
+  "SPC" ("No Confirm" google-this-noconfirm)
+  "RET" ("Auto"       google-this)
+  "w"   ("Word"       google-this-word)
+  "l"   ("Line"       google-this-line)
+  "s"   ("Symbol"     google-this-symbol)
+  "r"   ("Region"     google-this-region)
+  "e"   ("Error"      google-this-error)
 
-     "Feeling Lucky"
-     (("L" google-this-lucky-search         "Lucky")
-      ("i" google-this-lucky-and-insert-url "Insert URL"))
+  :group "Feeling Lucky"
+  "L" ("Lucky"      google-this-lucky-search)
+  "i" ("Insert URL" google-this-lucky-and-insert-url)
 
-     "Translate"
-     (("t" google-translate-at-point         "EN => JP")
-      ("T" google-translate-at-point-reverse "JP => EN"))
+  :group "Translate"
+  "t" ("EN => JP" google-translate-at-point)
+  "T" ("JP => EN" google-translate-at-point-reverse)
 
-     "Other"
-     (("1" engine/search-rurema-3.1  "Rurema 3.1")
-      ("2" engine/search-rurema-3.2  "Rurema 3.2")
-      ("3" engine/search-rurema-3.3  "Rurema 3.3")
-      ("0" engine/search-rails       "Rails")
-      ("S" engine/search-rspec       "RSpec")
-      ("g" engine/search-github-code "GitHub code"))
+  :group "Other"
+  "1" ("Rurema 3.1 Search"  engine/search-rurema-3.1)
+  "2" ("Rurema 3.2 Search"  engine/search-rurema-3.2)
+  "3" ("Rurema 3.3 Search"  engine/search-rurema-3.3)
+  "0" ("Rails Search"       engine/search-rails)
+  "S" ("RSpec Search"       engine/search-rspec)
+  "g" ("GitHub Code Search" engine/search-github-code)
 
-     "Tool"
-     (("W" google-this-forecast "Weather")))))
+  :group "Tool"
+  "W" ("Weather Forecasting" google-this-forecast))
 ```
 
 | Key | 効果                                  |
@@ -56,8 +57,8 @@ Google と連携するパッケージとして [google-this]({{< relref "google-
 | e   | コンパイルバッファのエラーで検索するっぽい |
 | L   | 1件目を開く                           |
 | i   | 1件目の URL を挿入する                |
-| t   | 英語→日本語翻訳                      |
-| T   | 日本語→英語翻訳                      |
+| t   | 英語→日本語翻訳                       |
+| T   | 日本語→英語翻訳                       |
 | 1   | るりまサーチ(Ruby 3.1)                |
 | 2   | るりまサーチ(Ruby 3.2)                |
 | 3   | るりまサーチ(Ruby 3.3)                |

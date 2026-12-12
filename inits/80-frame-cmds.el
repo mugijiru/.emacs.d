@@ -1,14 +1,15 @@
 (el-get-bundle frame-cmds)
 
-(pretty-hydra-define window-control-hydra (:separator "-" :title "Window Control" :exit nil :quit-key "q")
-  ("Move"
-   (("h" move-frame-left  "Left")
-    ("j" move-frame-down  "Down")
-    ("k" move-frame-up    "Up")
-    ("l" move-frame-right "Right"))
+(my/keymap-popup-define kp/window-control
+  :description "Window Control"
+  :group "Move"
+  "h" ("Left"  move-frame-left)
+  "j" ("Down"  move-frame-down)
+  "k" ("Up"    move-frame-up)
+  "l" ("Right" move-frame-right)
 
-   "Resize"
-   (("H" shrink-frame-horizontally "H-")
-    ("J" enlarge-frame "V+")
-    ("K" shrink-frame "V-")
-    ("L" enlarge-frame-horizontally "H+"))))
+  :group "Resize"
+  "H" ("H-" shrink-frame-horizontally)
+  "J" ("V+" enlarge-frame)
+  "K" ("V-" shrink-frame)
+  "L" ("H+" enlarge-frame-horizontally))

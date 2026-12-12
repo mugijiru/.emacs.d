@@ -8,8 +8,8 @@
 
 (add-hook 'rg-mode-hook 'my/rg-mode-hook)
 
-(with-eval-after-load 'major-mode-hydra
-  (major-mode-hydra-define rg-mode (:separator "-" :quit-key "q" :title "rg-mode")
-    ("General"
-     (("m" rg-menu                    "Transient menu")
-      ("w" wgrep-change-to-wgrep-mode "Wgrep")))))
+(my/keymap-popup-define kp/rg-mode
+  :description "rg-mode"
+  :group "general"
+  "m" ("Transient Menu" rg-menu)
+  "w" ("Wgrep" wgrep-change-to-wgrep-mode))

@@ -49,3 +49,17 @@ Codex でいつも read-only で動かしているので、その設定だけ入
 (setopt agent-shell-openai-codex-environment '("INITIAL_AGENT_MODE=read-only"))
 (setopt agent-shell-openai-default-session-mode-id "read-only")
 ```
+
+
+## キーバインド {#キーバインド}
+
+keymap-popup を使って keybind を定義している
+
+```emacs-lisp
+(my/keymap-popup-define kp/agent-shell-mode
+  :description "Agent Shell"
+  :group "Operation"
+  "!" ("Abort" agent-shell-abort)
+  "c" ("Clear" agent-shell-clear-buffer)
+  "r" ("Restart" agent-shell-restart))
+```

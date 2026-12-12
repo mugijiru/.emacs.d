@@ -5,7 +5,8 @@ draft = false
 
 ## 概要 {#概要}
 
-[dumb-jump](https://github.com/jacktasia/dumb-jump) は関数とかの定義されてる場所にお手軽にジャンプできるようにするパッケージ。めっちゃ色々な言語をサポートしている。
+[dumb-jump](https://github.com/jacktasia/dumb-jump) は関数とかの定義されてる場所にお手軽にジャンプできるようにするパッケージ。
+めっちゃ色々な言語をサポートしている。
 
 
 ## インストール {#インストール}
@@ -22,7 +23,9 @@ draft = false
 
 ### デフォルトプロジェクトの変更 {#デフォルトプロジェクトの変更}
 
-デフォルトだと `~/` がデフォルトプロジェクトらしいがそんなに上の階層から調べられてもしょうがない気がするのでソースコードを置いているフォルダを指定している。
+デフォルトだと `~/` がデフォルトプロジェクトらしいが
+そんなに上の階層から調べられてもしょうがない気がするので
+ソースコードを置いているフォルダを指定している。
 
 ```emacs-lisp
 (setq dumb-jump-default-project "~/projects")
@@ -42,25 +45,24 @@ dumb-jump でも ivy を使うように指定している。
 ## キーバインド {#キーバインド}
 
 README に書いている hydra の設定をほぼパクってるけど
-pretty-hydra を使ってキーを定義している
+keymap-popup を使ってキーを定義している
 
 ```emacs-lisp
-(with-eval-after-load 'pretty-hydra
-  (pretty-hydra-define dumb-jump-pretty-hydra
-    (:foreign-keys warn :title "Dumb jump" :quit-key "q" :color blue :separator "-")
-    ("Go"
-     (("j" dumb-jump-go "Jump")
-      ("o" dumb-jump-go-other-window "Other window"))
+(my/keymap-popup-define kp/dumb-jump
+  :description "Dumb Jump"
+  :group "Go"
+  "j" ("Jump"         dumb-jump-go)
+  "o" ("Other window" dumb-jump-go-other-window)
 
-     "External"
-     (("e" dumb-jump-go-prefer-external "Go external")
-      ("x" dumb-jump-go-prefer-external-other-window "Go external other window"))
+  :group "External"
+  "e" ("Go external"              dumb-jump-go-prefer-external)
+  "x" ("Go external other window" dumb-jump-go-prefer-external-other-window)
 
-     "Lock"
-     (("l" dumb-jump-quick-look "Quick look"))
+  :group "Lock"
+  "l" ("Quick look" dumb-jump-quick-look)
 
-     "Other"
-     (("b" dumb-jump-back "Back")))))
+  :group "Other"
+  "b" ("Back" dumb-jump-back))
 ```
 
 | Key | 効果                                        |

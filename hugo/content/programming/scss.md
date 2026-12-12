@@ -5,12 +5,14 @@ draft = false
 
 ## 概要 {#概要}
 
-scss を使う上での設定をここではまとめている。長いこと手を入れてないので今はより良い設定がありそうな気がする。
+scss を使う上での設定をここではまとめている。
+長いこと手を入れてないので今はより良い設定がありそうな気がする。
 
 
 ## rainbow-mode {#rainbow-mode}
 
-[rainbow-mode](https://elpa.gnu.org/packages/rainbow-mode.html) はカラーコードを入力した際に、そのカラーコード部分の背景色をカラーコードの色に変化させるパッケージ。ぱっと見で大体どんな色かわかって便利なやつ
+[rainbow-mode](https://elpa.gnu.org/packages/rainbow-mode.html) はカラーコードを入力した際に、そのカラーコード部分の背景色をカラーコードの色に変化させるパッケージ。
+ぱっと見で大体どんな色かわかって便利なやつ
 
 
 ### インストール {#インストール}
@@ -26,13 +28,15 @@ ELPA に登録されているので package-install でもいける
 
 ## scss-mode {#scss-mode}
 
-scss-mode は Emacs 組込みの css-mode の中で定義されているメジャーモード。なのでインストール不要で使えるし
+scss-mode は Emacs 組込みの css-mode の中で定義されているメジャーモード。
+なのでインストール不要で使えるし
 `.scss` という拡張子なら自動的に scss-mode で開いてくれるようになっている。
 
 
 ### 設定 <span class="tag"><span class="improvement">improvement</span></span> {#設定}
 
-インデントはデフォルトだと半角空白 4 つとなっているが麦汁さん的には 2 の方が良いのでそのように変更している。
+インデントはデフォルトだと半角空白 4 つとなっているが
+麦汁さん的には 2 の方が良いのでそのように変更している。
 
 ```emacs-lisp
 (with-eval-after-load 'scss-mode
@@ -115,7 +119,8 @@ scss を使う上で hook を使って色々有効化したりしている。
 
 ## カラーコード→ CSS Variable の置き換え {#カラーコード-css-variable-の置き換え}
 
-外部コマンドで fetch-color-var というのを定義してそいつにカラーコードを渡すとプロジェクトで使ってる CSS Variable を返してくるようにしている。
+外部コマンドで fetch-color-var というのを定義して
+そいつにカラーコードを渡すとプロジェクトで使ってる CSS Variable を返してくるようにしている。
 
 で、それを Emacs から叩いて使えるようにしているのが以下のコマンド
 
@@ -135,10 +140,10 @@ scss を使う上で hook を使って色々有効化したりしている。
 設定しているけど使ってないなあ……。
 
 ```emacs-lisp
-(with-eval-after-load 'major-mode-hydra
-  (major-mode-hydra-define scss-mode (:quit-key "q" :title (concat (all-the-icons-alltheicon "css3") " CSS"))
-    ("Edit"
-     (("v" my/replace-var "replace-var")))))
+(my/keymap-popup-define kp/scss-mode
+  :description "CSS"
+  :group "Edit"
+  "v" ("Replace var" my/replace-var))
 ```
 
 | Key | 効果                                      |

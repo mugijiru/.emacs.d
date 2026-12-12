@@ -1379,7 +1379,7 @@ key-chord に全部置き換えできるかもしれない。
 :EXPORT_FILE_NAME: google-integration
 :END:
 *** 概要
-Google と連携するパッケージとして [[*google-this][google-this]] と [[*google-translate][google-translate]] を入れているが、
+Google と連携するパッケージとして [[id:ce8bc262-0fd2-4a0f-aa19-da7ad3f15894][google-this]] と [[id:0416ccf6-f302-4713-8465-6bed9c38b839][google-translate]] を入れているが、
 どっちも Google を使うので1つの Hydra にまとめていた方が扱いやすいと思って統合している。
 
 それと本来 Google とは関係ないけど [[id:6cdbff91-2870-4630-962c-6a35906a9db7][engine-mode]] の検索もとりあえずここに放り込んでいる。
@@ -1390,36 +1390,35 @@ Google と連携するパッケージとして [[*google-this][google-this]] と
 :END:
 
 #+begin_src emacs-lisp :tangle inits/21-google-hydra.el
-(with-eval-after-load 'pretty-hydra
-  (pretty-hydra-define google-pretty-hydra
-    (:foreign-keys warn :title "Google" :quit-key "q" :color blue :separator "-")
-    ("Current"
-     (("SPC" google-this-noconfirm "No Confirm")
-      ("RET" google-this           "Auto")
-      ("w"   google-this-word      "Word")
-      ("l"   google-this-line      "Line")
-      ("s"   google-this-symbol    "Symbol")
-      ("r"   google-this-region    "Region")
-      ("e"   google-this-error     "Error"))
+(my/keymap-popup-define kp/google
+  :description "Google"
+  :group "Current"
+  "SPC" ("No Confirm" google-this-noconfirm)
+  "RET" ("Auto"       google-this)
+  "w"   ("Word"       google-this-word)
+  "l"   ("Line"       google-this-line)
+  "s"   ("Symbol"     google-this-symbol)
+  "r"   ("Region"     google-this-region)
+  "e"   ("Error"      google-this-error)
 
-     "Feeling Lucky"
-     (("L" google-this-lucky-search         "Lucky")
-      ("i" google-this-lucky-and-insert-url "Insert URL"))
+  :group "Feeling Lucky"
+  "L" ("Lucky"      google-this-lucky-search)
+  "i" ("Insert URL" google-this-lucky-and-insert-url)
 
-     "Translate"
-     (("t" google-translate-at-point         "EN => JP")
-      ("T" google-translate-at-point-reverse "JP => EN"))
+  :group "Translate"
+  "t" ("EN => JP" google-translate-at-point)
+  "T" ("JP => EN" google-translate-at-point-reverse)
 
-     "Other"
-     (("1" engine/search-rurema-3.1  "Rurema 3.1")
-      ("2" engine/search-rurema-3.2  "Rurema 3.2")
-      ("3" engine/search-rurema-3.3  "Rurema 3.3")
-      ("0" engine/search-rails       "Rails")
-      ("S" engine/search-rspec       "RSpec")
-      ("g" engine/search-github-code "GitHub code"))
+  :group "Other"
+  "1" ("Rurema 3.1 Search"  engine/search-rurema-3.1)
+  "2" ("Rurema 3.2 Search"  engine/search-rurema-3.2)
+  "3" ("Rurema 3.3 Search"  engine/search-rurema-3.3)
+  "0" ("Rails Search"       engine/search-rails)
+  "S" ("RSpec Search"       engine/search-rspec)
+  "g" ("GitHub Code Search" engine/search-github-code)
 
-     "Tool"
-     (("W" google-this-forecast "Weather")))))
+  :group "Tool"
+  "W" ("Weather Forecasting" google-this-forecast))
 #+end_src
 
 |-----+-----------------------------------------------------------------------|
@@ -1660,18 +1659,11 @@ Helm でも起動できるようにしているので、こっちの設定は外
 keycohrd は2つのキーを同時押しというキーバインドを実現するパッケージ。
 
 とりあえず jk を入力すると
-グローバルに使いたいコマンドを載せた Hydra が起動するようにしている。
+グローバルに使いたいコマンドを載せた keymap-popup が起動するようにしている。
 めっちゃ使ってる。便利。
 
 #+begin_src emacs-lisp :tangle inits/80-global-keybinds.el
-(key-chord-define-global "jk" 'my/context-hydra)
-#+end_src
-
-あとは major-mode-hydra もすぐ起動できるようにするために
-~mn~ を叩くと起動するようにしている
-
-#+begin_src emacs-lisp :tangle inits/80-global-keybinds.el
-(key-chord-define-global "mn" 'major-mode-hydra)
+(key-chord-define-global "jk" 'my/context-keymap-popup)
 #+end_src
 *** yes or no ではなく y or n で質問する
 :PROPERTIES:
@@ -2058,47 +2050,52 @@ GitHub Copilot Chat を有効にするための認証コードとメッセージ
   (setopt gh-copilot-chat-commit-prompt (concat "description には英語 body には日本語を用いる。また1行は66文字以内に収めること。ただし日本語は1文字を2文字換算とする\n" my/gh-copilot-chat-commit-prompt-original)))
   #+end_src
 *** キーバインド
-色々な起動コマンドがあるので ~pretty-hydra~ を使って Hydra の定義をしてる。
+色々な起動コマンドがあるので ~keymap-popup~ を使って入力メニューの定義をしてる。
 使うのは偏るかもしれないけど、とりあえずこれで行ってみる
 
 #+begin_src emacs-lisp :tangle inits/30-copilot.el
-(with-eval-after-load 'pretty-hydra
-  (pretty-hydra-define copilot-chat-hydra
-    (:separator "-" :color teal :foreign-key warn :title (concat (nerd-icons-mdicon "nf-md-robot") " Copilot Chat") :quit-key "q")
-    ("Launch"
-     (("c" gh-copilot-chat-display             "Chat")
-      ("S" gh-copilot-chat-switch-to-buffer    "Switch")
-      ("d" gh-copilot-chat-doc                 "Doc")
-      ("r" gh-copilot-chat-review-whole-buffer "Review")
-      ("f" gh-copilot-chat-fix                 "Fix")
-      ("C" gh-copilot-chat-ask-and-insert      "Insert")
-      ("o" gh-copilot-chat-optimize            "Optimize")
-      ("t" gh-copilot-chat-test                "Write test"))
-     "Explain"
-     (("e" gh-copilot-chat-explain                "Selected")
-      ("s" gh-copilot-chat-explain-symbol-at-line "Symbol at line")
-      ("f" gh-copilot-chat-explain-defun          "Function"))
-     "Commit message"
-     (("I" gh-copilot-chat-insert-commit-message "Insert")))))
+(my/keymap-popup-define kp/copilot-chat
+  :description "Copilot Chat"
+  :group "Launch"
+  "c" ("Chat"             gh-copilot-chat-display)
+  "S" ("Switch"           gh-copilot-chat-switch-to-buffer)
+  "d" ("Doc"              gh-copilot-chat-doc)
+  "r" ("Review"           gh-copilot-chat-review-whole-buffer)
+  "f" ("Fix"              gh-copilot-chat-fix)
+  "C" ("Insert"           gh-copilot-chat-ask-and-insert)
+  "o" ("Optimize"         gh-copilot-chat-optimize)
+  "t" ("Write test"       gh-copilot-chat-test)
+
+  :group "Explain"
+  "e" ("Selected"         gh-copilot-chat-explain)
+  "s" ("Symbol at line"   gh-copilot-chat-explain-symbol-at)
+  "F" ("Function"         gh-copilot-chat-explain-defun)
+
+  :group "Commit message"
+  "I" ("Insert"           gh-copilot-chat-insert-commit-message))
 #+end_src
 
 transient も標準で定義されているので
-それを各 prompt-mode で [[id:1daf2240-355e-4ecf-8a7d-875062872207][major-mode-hydra]] 経由で起動できるようにしている。
+それを各 prompt-mode で ~kp/major-mode-popup~ 経由で起動できるようにしている。
 
 #+begin_src emacs-lisp :tangle inits/30-copilot.el
-(with-eval-after-load 'major-mode-hydra
-  (major-mode-hydra-define copilot-chat-org-prompt-mode (:separator "-" :quit-key "q" :title (concat (nerd-icons-mdicon "nf-md-robot") " Copilot Chat Org Prompt"))
-    ("Common"
-     (("m" gh-copilot-chat-transient "Menu"))))
-  (major-mode-hydra-define copilot-chat-markdown-prompt-mode (:separator "-" :quit-key "q" :title (concat (nerd-icons-mdicon "nf-md-robot") " Copilot Chat Markdown Prompt"))
-    ("Common"
-     (("m" gh-copilot-chat-transient "Menu"))))
-  (major-mode-hydra-define copilot-chat-shell-mode (:separator "-" :quit-key "q" :title (concat (nerd-icons-mdicon "nf-md-robot") " Copilot Chat Shell Prompt"))
-    ("Common"
-     (("m" gh-copilot-chat-transient "Menu")))))
+(my/keymap-popup-define kp/copilot-chat-org-prompt-mode
+  :description "Copilot Chat Org Prompt"
+  :group "Common"
+  "m" ("Menu" gh-copilot-chat-transient))
+
+(my/keymap-popup-define kp/copilot-chat-markdown-prompt-mode
+  :description "Copilot Chat Markdown Prompt"
+  :group "Common"
+  "m" ("Menu" gh-copilot-chat-transient))
+
+(my/keymap-popup-define kp/copilot-chat-shell-mode
+  :description "Copilot Chat Shell Prompt"
+  :group "Common"
+  "m" ("Menu" gh-copilot-chat-transient))
 #+end_src
 
-まあ pretty-hydra で定義されているやつを移植したりしても良さそうだけど
+まあ keymap-popup で定義されているやつを移植したりしても良さそうだけど
 一旦ミニマムに対応。頑張るのも面倒なので。
 ** dmacro
 :PROPERTIES:
@@ -2307,52 +2304,48 @@ el-get のレシピは GitHub を見ているので安心
 (el-get-bundle origami)
     #+end_src
 *** キーバインド
-    :PROPERTIES:
-    :ID:       fe35c944-b5f0-4698-b26f-6e6667e58bd2
-    :END:
-    origami-mode-map では以下のように動くように設定している。
+:PROPERTIES:
+:ID:       fe35c944-b5f0-4698-b26f-6e6667e58bd2
+:END:
+origami-mode-map では以下のように動くように設定している。
 
-    | Key         | 効果                                                              |
-    | <backtab>   | 再帰的に折り畳んだり開いたりするやつ。org-mode の fold と似た感じ |
-    | M-<backtab> | そのノードだけ表示する                                            |
+| Key         | 効果                                                              |
+| <backtab>   | 再帰的に折り畳んだり開いたりするやつ。org-mode の fold と似た感じ |
+| M-<backtab> | そのノードだけ表示する                                            |
 
-    #+begin_src emacs-lisp :tangle inits/50-origami.el
+#+begin_src emacs-lisp :tangle inits/50-origami.el
 (with-eval-after-load 'origami
   (define-key origami-mode-map (kbd "<backtab>") 'origami-recursively-toggle-node)
   (define-key origami-mode-map (kbd "M-<backtab>") 'origami-show-only-node))
-    #+end_src
+#+end_src
 
-    ただこれだけだと多分足りないので Hydra で色々定義している。
+ただこれだけだと多分足りないので keymap-popup で色々定義している。
 
-    #+begin_src emacs-lisp :tangle inits/50-origami.el
-(with-eval-after-load 'pretty-hydra
-  (pretty-hydra-define origami-hydra
-    (:separator "-" :quit-key "q" :title "Origami")
-    ("Node"
-     (("o" origami-open-node "Open")
-      ("c" origami-close-node "Close")
-      ("s" origami-show-node "Show")
-      ("t" origami-toggle-node "Toggle")
-      ("S" origami-forward-toggle-node "Foward toggle")
-      ("r" origami-recursively-toggle-node "Recursive toggle"))
+#+begin_src emacs-lisp :tangle inits/50-origami.el
+(my/keymap-popup-define kp/origami
+  :description "Origami"
+  :group "Node"
+  "o" ("Open"             origami-open-node)
+  "c" ("Close"            origami-close-node)
+  "s" ("Show"             origami-show-node)
+  "t" ("Toggle"           origami-toggle-node)
+  "S" ("Foward toggle"    origami-forward-toggle-node)
+  "r" ("Recursive toggle" origami-recursively-toggle-node)
 
-     "All"
-     (("O" origami-open-all-nodes "Open")
-      ("C" origami-close-all-nodes "Close")
-      ("T" origami-toggle-all-nodes "Toggle"))
+  :group "All"
+  "O" ("Open"   origami-open-all-nodes)
+  "C" ("Close"  origami-close-all-nodes)
+  "T" ("Toggle" origami-toggle-all-nodes)
 
-     "Move"
-     (("n" origami-next-fold "Next")
-      ("p" origami-previous-fold "Previous"))
+  :group "Move"
+  "n" ("Next"     origami-next-fold)
+  "p" ("Previous" origami-previous-fold)
 
-     "Undo/Redo"
-     (("/" origami-undo "Undo")
-      ("?" origami-redo "Redo")
-      ("X" origami-reset "Reset")))))
-    #+end_src
-
-    この設定は [[id:befaa52b-d054-43bd-9445-fca7f5bd8be5][jk で起動する Hydra]] から呼び出せるようにしている
-
+  :group "Undo/Redo"
+  "/" ("Undo"  origami-undo)
+  "z" ("Redo"  origami-redo)
+  "X" ("Reset" origami-reset))
+#+end_src
 ** smartparens
    :PROPERTIES:
    :EXPORT_FILE_NAME: smartparens
@@ -2774,24 +2767,23 @@ See URL `https://textlint.github.io/'."
     #+end_src
 
 *** キーバインド
-    :PROPERTIES:
-    :ID:       68a17443-78fd-4602-aa01-cb19cb449599
-    :END:
-    基本的に覚えられないので Hydra を使って定義している
+:PROPERTIES:
+:ID:       68a17443-78fd-4602-aa01-cb19cb449599
+:END:
+基本的に覚えられないので keymap-popup を使って定義している
 
-    #+begin_src emacs-lisp :tangle inits/20-yasnippet.el
-(with-eval-after-load 'pretty-hydra
-  (pretty-hydra-define
-    yasnippet-hydra (:separator "-" :title "Yasnippet" :foreign-key warn :quit-key "q" :exit t)
-    ("Edit"
-     (("n" yas-new-snippet        "New")
-      ("v" yas-visit-snippet-file "Visit"))
+#+begin_src emacs-lisp :tangle inits/20-yasnippet.el
+(my/keymap-popup-define kp/yasnippet
+  :description "Yasnippet"
+  :group "Edit"
+  "n" ("New"   yas-new-snippet)
+  "v" ("Visit" yas-visit-snippet-file)
 
-     "Other"
-     (("i" yas-insert-snippet  "Insert")
-      ("l" yas-describe-tables "List")
-      ("r" yas-reload-all      "Reload all")))))
-    #+end_src
+  :group "Other"
+  "i" ("Insert"     yas-insert-snippet)
+  "l" ("List"       yas-describe-tables)
+  "r" ("Reload all" yas-reload-all))
+#+end_src
 
     | Key | 効果                                                |
     | n   | 現在のメジャーモード用に新しい snippet を作る       |
@@ -2895,11 +2887,10 @@ Linux だと libnotify だったりを使って
 :EXPORT_FILE_NAME: all-the-icons
 :ID:       7a4f961b-905c-43ab-8650-db5c07af522b
 :END:
-
 *** 概要
 
 [[https://github.com/domtronn/all-the-icons.el][all-the-icons]] は Emacs で様々なアイコンを表示できるようにして華やかにしてくれるパッケージです。
-[[*Neotree][Neotree]] などでも対応していてアイコンでファイルの種類が表示されるようになってモダンな雰囲気が出ます。
+[[id:6e2189a7-8dad-4d50-b609-d6a1c29c2d10][Neotree]] などでも対応していてアイコンでファイルの種類が表示されるようになってモダンな雰囲気が出ます。
 
 *** インストール                                                :improvement:
 :PROPERTIES:
@@ -2931,19 +2922,19 @@ all-the-icons の更新後は叩いた方がいいかもしれない
 :END:
 
 キーバインドは覚えられないし、使えるキーも大分埋まってるので、
-pretty-hydra を使って all-the-icons 用の Hydra を用意している。
+keymap-popup を使って all-the-icons 用の入力メニューを用意している。
 
 #+begin_src emacs-lisp :tangle inits/21-all-the-icons.el
-(with-eval-after-load 'pretty-hydra
-  (pretty-hydra-define all-the-icons-hydra (:separator "-" :title "All the icons" :exit t :quit-key "q")
-    ("Insert"
-     (("a" all-the-icons-insert-alltheicon "All the icons")
-      ("f" all-the-icons-insert-fileicon   "File icons")
-      ("F" all-the-icons-insert-faicons    "FontAwesome")
-      ("m" all-the-icons-insert-material   "Material")
-      ("o" all-the-icons-insert-octicon    "Octicon")
-      ("w" all-the-icons-insert-wicon      "Weather")
-      ("*" all-the-icons-insert            "All")))))
+(my/keymap-popup-define kp/all-the-icons
+  :description "All the icons"
+  :group "Insert"
+  "a" ("All the icons" all-the-icons-insert-alltheicon)
+  "f" ("File icons"    all-the-icons-insert-fileicon)
+  "F" ("FontAwesome"   all-the-icons-insert-faicons)
+  "m" ("Material"      all-the-icons-insert-material)
+  "o" ("Octicon"       all-the-icons-insert-octicon)
+  "w" ("Weather"       all-the-icons-insert-wicon)
+  "*" ("All"           all-the-icons-insert))
 #+end_src
 
 |-----+----------------------------------------------------|
@@ -3201,21 +3192,22 @@ help が出るようにしている。
 :PROPERTIES:
 :ID:       482b906d-adf0-4586-b33f-b12c0082a2e1
 :END:
-無論キーバインドは覚えられないので以下のように Hydra で定義している
+無論キーバインドは覚えられないので以下のように keymap-popup で定義している。
 
 #+begin_src emacs-lisp :tangle inits/80-frame-cmds.el
-(pretty-hydra-define window-control-hydra (:separator "-" :title "Window Control" :exit nil :quit-key "q")
-  ("Move"
-   (("h" move-frame-left  "Left")
-    ("j" move-frame-down  "Down")
-    ("k" move-frame-up    "Up")
-    ("l" move-frame-right "Right"))
+(my/keymap-popup-define kp/window-control
+  :description "Window Control"
+  :group "Move"
+  "h" ("Left"  move-frame-left)
+  "j" ("Down"  move-frame-down)
+  "k" ("Up"    move-frame-up)
+  "l" ("Right" move-frame-right)
 
-   "Resize"
-   (("H" shrink-frame-horizontally "H-")
-    ("J" enlarge-frame "V+")
-    ("K" shrink-frame "V-")
-    ("L" enlarge-frame-horizontally "H+"))))
+  :group "Resize"
+  "H" ("H-" shrink-frame-horizontally)
+  "J" ("V+" enlarge-frame)
+  "K" ("V-" shrink-frame)
+  "L" ("H+" enlarge-frame-horizontally))
 #+end_src
 
 | Key | 効果             |
@@ -3321,6 +3313,12 @@ git-gutter ほどではないけど多少のカスタマイズはできるはず
 [[https://github.com/emacsmirror/keymap-popup/tree/master][keymap-popup]] は keymap を定義して popup 表示するやつ。
 Hydra みたいなもんだね。
 ELPA にも登録されている
+*** lexical-bidings
+これがある方が良さそうなので
+
+#+begin_src emacs-lisp :tangle inits/10-keymap-popup.el
+;;; 10-keymap-popup.el --- Keymap Popup Configuration -*- lexical-binding: t; -*-
+#+end_src
 *** インストール
 ELPA にもあるけど el-get-lock で扱いやすいので emacsmirror からインストールしている。
 そのために recipe も書いた。
@@ -3339,7 +3337,7 @@ ELPA にもあるけど el-get-lock で扱いやすいので emacsmirror から�
 #+begin_src emacs-lisp :tangle inits/10-keymap-popup.el
 (el-get-bundle keymap-popup)
 #+end_src
-*** 設定
+*** 表示設定
 pretty-hydra の使い勝手に近付けたかったので色々やってる。
 
 まず description を title 扱いで header に表示するできるようにごにゃっと。
@@ -3411,20 +3409,387 @@ pretty-hydra の使い勝手に近付けたかったので色々やってる。
 #+begin_src emacs-lisp :tangle inits/10-keymap-popup.el
 (setopt keymap-popup-backend #'my/keymap-popup-backend)
 #+end_src
-*** キー設定
-Hydra で設定している中で最も小さい設定だった text-scale の定義を
-keymap-popup に移植した。
+
+*** その他の独自関数・マクロ
+**** my/keymap-popup-define
+オリジナルの ~keymap-popup-define~ は再評価しても追加したコマンドが動かないので
+unbound して再定義するマクロを用意した
 
 #+begin_src emacs-lisp :tangle inits/10-keymap-popup.el
-(keymap-popup-define kp/text-scale
-  :description "Text Scale"
-  :group "Scale"
-  "+" ("Increase" text-scale-increase)
-  "-" ("Decrease" text-scale-decrease)
-  "0" ("Reset" (text-scale-set 0)))
+(defmacro my/keymap-popup-define (name &rest args)
+  (declare (indent 1))
+  `(progn
+     (makunbound ',name)
+     (keymap-popup-define ,name ,@args)))
+#+end_src
+**** kp/toggle-description
+mode の toggle に利用するための関数を用意している。
+
+[[https://github.com/emacsmirror/keymap-popup/blob/master/docs/keymap-popup.org#72-toggles-with-switch][:switch]] というオプションもあるのだけど
+これは単に値を反転させるだけなので mode の切り替えにはあまり向いていない。
+というわけで独自関数で対応している
+
+#+begin_src emacs-lisp :tangle inits/10-keymap-popup.el
+(defun kp/toggle-description (label predicate)
+  (lambda ()
+    (let ((enabled
+           (cond
+            ((and (symbolp predicate) (boundp predicate))
+             (symbol-value predicate))
+            ((functionp predicate)
+             (funcall predicate)))))
+      (concat label " "
+              (if enabled
+                  (propertize "[on]" 'face 'success)
+                (propertize "[off]" 'face 'shadow))))))
+#+end_src
+**** kp/major-mode-popup と関連関数
+[[https://github.com/jerrypnz/major-mode-hydra.el][major-mode-hydra]] の機能を置き換えるための関数群。
+
+まず ~kp/major-mode-name-for~ は指定された mode から
+~kp/hoge-mode-popup~ のような変数を取得するために定義している。
+
+#+begin_src emacs-lisp :tangle inits/10-keymap-popup.el
+(defun kp/major-mode-name-for (mode)
+  (intern (format "kp/%s-popup" mode)))
 #+end_src
 
-一旦これに置き換えてみている
+次に ~kp/major-mode-dispatch~ は
+指定された mode から keymap-popup の定義があるか確認して
+あればそれを起動する関数。
+この中で上記の関数を利用している。
+
+#+begin_src emacs-lisp :tangle inits/10-keymap-popup.el
+(defun kp/major-mode-dispatch (mode)
+  (let ((keymap (kp/major-mode-name-for mode)))
+    (if (fboundp keymap)
+        (call-interactively keymap)
+      (message "No major mode keymap popup defined for %s" mode))))
+#+end_src
+
+最後に ~kp/major-mode-popup~ は
+これは上記関数をただ呼ぶだけの interactive 関数。
+
+#+begin_src emacs-lisp :tangle inits/10-keymap-popup.el
+(defun kp/major-mode-popup ()
+  "Show the keymap popup for the current major mode."
+  (interactive)
+  (kp/major-mode-dispatch major-mode))
+#+end_src
+
+このあたりはもう少し整理とかした方が良さそう。
+
+*** キー設定
+~keymap-popup-default-popup-key~ はデフォルトだと ~h~ だけど
+~h~ は何かと使いたいのでとりあえず ~?~ に置き換えている
+
+#+begin_src emacs-lisp :tangle inits/10-keymap-popup.el
+(setopt keymap-popup-default-popup-key "?")
+#+end_src
+
+そして各機能向けに keymap-popup でキーバインドを設定していて
+他の機能に属さないものはここでまとめてキーバインドを定義している。
+
+**** lexical-bindings
+これはキーバインドそのものの定義じゃないけどこれがある方が良さそうなので書いておく
+#+begin_src emacs-lisp :tangle inits/80-keymap-popup-define.el
+;;; 80-keymap-popup-define.el --- Keymap popup define -*- lexical-binding: t; -*-
+#+end_src
+**** el-get
+:PROPERTIES:
+:ID:       d51c374b-aca8-4b43-b86c-f7372bd7eb6a
+:END:
+他の機能に属さないものは、と書いたな? ありゃ嘘だ。
+el-get の keymap-popup はここで定義してしまっている。
+その内 el-get 用の設定ファイルにでも移動したい気がする。
+
+#+begin_src emacs-lisp :tangle inits/80-keymap-popup-define.el
+(my/keymap-popup-define kp/el-get
+  :description "el-get"
+  :group "Install"
+  "i" ("Install"    el-get-install)
+  "I" ("Re-install" el-get-reinstall)
+  "D" ("Uninstall"  el-get-remove)
+
+  :group "Update"
+  "s" ("Self Update" el-get-self-update)
+  "u" ("Update"      el-get-update)
+  "A" ("Update All"  el-get-update-all)
+  "r" ("Reload"      el-get-reload)
+
+  :group "Recipe"
+  "f" ("Find recipe file"        el-get-find-recipe-file)
+  "E" ("Build ELPA recipes"      el-get-elpa-build-local-recipes)
+  "W" ("Build EmacsWiki recipes" el-get-emacswiki-build-local-recipes)
+
+  :group "Lock"
+  "C" ("Checkout lock" el-get-lock-checkout)
+  "U" ("Unlock lock"   el-get-lock-unlock))
+#+end_src
+
+| Key | 効果                                                                      |
+| i   | パッケージの新規インストール。正直このキー叩いた記憶がない                |
+| I   | パッケージの再インストール                                                |
+| D   | パッケージの削除                                                          |
+| s   | el-get 自身のアップデート                                                 |
+| u   | 指定パッケージのアップデート                                              |
+| A   | 全パッケージのアップデート                                                |
+| r   | パッケージの読み直し                                                      |
+| f   | パッケージのインストール用レシピファイルを開く                            |
+| C   | 指定したパッケージを el-get-lock でロックされたバージョンをチェックアウト |
+| U   | 指定したパッケージの el-get-lock のロックを解除                           |
+
+**** Toggle Switches
+:PROPERTIES:
+:ID:       ff1539f7-39b2-4985-80e2-e7eb18dd817d
+:END:
+ここでは ON/OFF を切り替えるような機能のコントロールを行っている。
+
+#+begin_src emacs-lisp :tangle inits/80-keymap-popup-define.el
+(my/keymap-popup-define kp/toggle
+  :description "Toggle Switches"
+  :group "View"
+  "z" ((kp/toggle-description "zoom-mode" 'zoom-mode) zoom-mode)
+  "Z" ((kp/toggle-description "Fullscreen"
+                              (lambda () (memq (frame-parameter nil 'fullscreen)
+                                               '(fullscreen fullboth))))
+       toggle-frame-fullscreen)
+  "e" ((kp/toggle-description "Emojify" 'emojify-mode) emojify-mode)
+  "B" ((kp/toggle-description "Blamer" 'blamer-mode) blamer-mode)
+  "L" ((kp/toggle-description "Line Number" 'display-line-numbers-mode) display-line-numbers-mode)
+  "M" ((kp/toggle-description "Minimap" 'minimap-mode) minimap-mode)
+
+  :group "Mode Line"
+  "w" ((kp/toggle-description "Which func" 'which-function-mode) which-function-mode)
+  "b" ((kp/toggle-description "Battery" 'display-battery-mode) display-battery-mode)
+
+  :group "Behavior"
+  ;; "S" ("Notify Slack" :switch my/notify-slack-toggle)
+  "v" ((kp/toggle-description "Readonly" 'my/toggle-view-mode) my/toggle-view-mode)
+  "f" ((kp/toggle-description "Flycheck" 'flycheck-mode) flycheck-mode)
+  ;; "A" ("Auto fix"     :switch auto-fix-mode)
+  "C" ((kp/toggle-description "Copilot" 'copilot-mode) copilot-mode)
+  "^" ((kp/toggle-description "Subword" 'subword-mode) subword-mode)
+  "(" ((kp/toggle-description "strict parens" 'smartparens-strict-mode) smartparens-strict-mode)
+  "E" ((kp/toggle-description "Debug on error" 'debug-on-error) toggle-debug-on-error))
+#+end_src
+
+| Key | 効果                                                                                              |
+| z   | [[id:db6fac56-d7ca-44d6-ac4a-580fd8e069cd][zoom-mode]] のON/OFF切替。狭いディスプレイの時は ON にするが、大きいディスプレイだと OFF にしている |
+| Z   | フルスクリーンの切替。狭いディスプレイの時は ON にするが、大きいディスプレイだと OFF にしている   |
+| e   | 常に絵文字に変換されると厳しい時があるので toggle できるようにしている                            |
+| B   | コード横にそのコードのコミットメッセージを表示するやつを toggle できるようにしている              |
+| L   | 行番号表示の切替。邪魔になる時もあるので ON/OFF 切り替えている                                    |
+| M   | minimap の表示切替。普段使ってないから存在忘れるな〜                                              |
+| T   | Treemacs の表示切替。たまには使おうかなって                                                       |
+| N   | [[id:860d480d-a254-4814-bc93-0e530abf4523][Neotree]] の表示切替。普段は邪魔なので OFF にしている                                               |
+| w   | 関数名の表示が邪魔になることもありそうなので toggle できるようにしている                          |
+| b   | バッテリー表示モードの切替。OFF にしたことないな……                                              |
+| S   | Slack 通知の切替。org-clock-in とかのタイミングで Slack に通知を飛ばしているが切る時もある        |
+| v   | view-mode にしたり戻したり。コードを眺めたい時などに ON にする                                    |
+| f   | flycheck-mode の切替。たまに何かの原因でとても重くなる時があるので切れるようにしている            |
+| A   | 保存時の自動補正するモードの切替。なんだけどこれ使ってないから消すかその内に。                    |
+| C   | copilot-mode の切替。基本は ON だけど邪魔になる時があるので                                       |
+| ^   | 単語区切の切替。特に切り替えたことはない気がする                                                  |
+| (   | smartparens-strict-mode の切替。strict-mode だと面倒な時があるので。特に JS/TS で。               |
+| E   | エラー時のデバッグモードの切替。設定を弄ってる時はバックトレースある方が嬉しいよね                |
+
+**** Sub Tools
+:PROPERTIES:
+:ID:       c42aa633-8b7e-4062-8bea-5c4eedb6b7c4
+:END:
+
+最初に起動した keymap-popup からは外してるけど、そこそこ使うコマンド群を適当に詰めてるやつ。
+
+#+begin_src emacs-lisp :tangle inits/80-keymap-popup-define.el
+(my/keymap-popup-define kp/subtools
+  :description "Sub tools"
+  :group "Describe"
+  "b" ("Keybind"    counsel-descbinds)
+  "f" ("Function"   counsel-describe-function)
+  "v" ("Variable"   counsel-describe-variable)
+  "m" ("Minor mode" describe-minor-mode)
+
+  :group "Other"
+  "@" ("List icons" kp/all-the-icons-popup)
+  "w" ("Which key"  which-key-show-top-level)
+  "P" ("Get path"   my/copy-file-path)
+  "d" ("Docker"     docker))
+#+end_src
+
+| Key | 効果                                               |
+| b   | キーバインドを調べる                               |
+| f   | Emacs Lisp の関数を調べる                          |
+| v   | Emacs Lisp の変数を調べる                          |
+| m   | minor-mode を調べる                                |
+| @   | All the icons の Hydra を起動                      |
+| w   | トップレベルのキーバインドを表示する               |
+| P   | 現在のバッファの path をクリップボードにコピーする |
+| d   | docker.el の起動                                   |
+
+**** Text Scale
+:PROPERTIES:
+:ID:       2f6cd927-8717-4274-af8b-7fae3da9e640
+:END:
+文字サイズの切替用。たまに字を大きくしたりしたいので。
+
+#+begin_src emacs-lisp :tangle inits/80-keymap-popup-define.el
+(my/keymap-popup-define kp/text-scale
+  :description "Text Scale"
+  :group "Scale"
+  "+" ("Increase" text-scale-increase :stay-open t)
+  "-" ("Decrease" text-scale-decrease :stay-open t)
+  "0" ("Adjust"   text-scale-adjust   :stay-open t))
+#+end_src
+
+| Key | 効果                   |
+| +   | 文字サイズを大きくする |
+| -   | 文字サイズを小さくする |
+| 0   | 文字サイズを元に戻す   |
+
+**** tab-bar-mode
+:PROPERTIES:
+:ID:       df394c80-2a39-4bd2-9fba-73d55983fefd
+:END:
+
+まだ利用してないけど今後利用するつもりで tab-bar-mode 用にも定義している
+
+#+begin_src emacs-lisp :tangle inits/80-keymap-popup-define.el
+(my/keymap-popup-define kp/tab-bar
+  :description "Tab Bar"
+  :group "Tab"
+  "n" ("New Tab" tab-bar-new-tab)
+  "r" ("Rename Tab" tab-bar-rename-tab)
+  "k" ("Close Tab" tab-bar-close-tab)
+  "m" ("Move to New Window" tab-bar-move-tab-to)
+  "s" ("Next Tab" tab-bar-switch-to-next-tab)
+  "S" ("Prev Tab" tab-bar-switch-to-prev-tab))
+#+end_src
+
+**** Main
+:PROPERTIES:
+:ID:       befaa52b-d054-43bd-9445-fca7f5bd8be5
+:END:
+よく使うコマンドをまとめたやつ。
+[[id:d161fd26-199b-4b3c-8c38-43766ef4fab9][key-chord]] を使って ~jk~ 同時押しで起動できるようにしている。
+
+#+begin_src emacs-lisp :tangle inits/80-keymap-popup-define.el
+(my/keymap-popup-define kp/usefull-commands
+  :description "Usefull commands"
+  :group "File"
+  "p" ("Projectile" kp/projectile-popup)
+  "f" ("Find File"  counsel-find-file)
+  "d" ("Find Dir"   counsel-find-dir)
+  "r" ("Recentf"    counsel-recentf)
+  "L" ("Locate"     counsel-locate)
+
+  :group "Edit"
+  "a" ("Align Regexp" align-regexp)
+  "[" ("Origami"      kp/origami-popup)
+  ";" ("Comment"      comment-dwim)
+
+  :group "Code"
+  "G" ("Grep"      counsel-projectile-rg)
+  "j" ("Dumb jump" kp/dumb-jump-popup)
+  "g" ("Avy"       kp/avy-popup)
+  "l" ("LSP"       kp/lsp-popup)
+  "i" ("imenu"     counsel-imenu)
+  "y" ("Yasnippet" kp/yasnippet-popup)
+  "B" ("Browse"    browse-at-remote)
+  "C" ("Bramer"    blamer-show-posframe-commit-info)
+  "m" ("Magit"     magit-status)
+
+  :group "View"
+  "D" ("Only This Win"  delete-other-windows)
+  "W" ("Window Control" kp/window-control)
+  "+" ("Text Scale"     kp/text-scale-popup)
+  "w" ("Swap Window"    ace-swap-window)
+
+  :group "Tool"
+  "SPC" ("Hydra(Major)"  kp/major-mode-popup)
+  "H" ("Hydra(Project)"  my/project-keymap-popup)
+  "s" ("Toggle switches" kp/toggle-popup)
+  "c" ("Capture"         counsel-org-capture)
+  "A" ("Copilot Chat"    kp/copilot-chat-popup)
+  "o" ("Org"             kp/global-org-popup)
+  "e" ("el-get"          kp/el-get-popup)
+  "k" ("Kibela"          kp/kibela-popup)
+  "/" ("Google"          kp/google-popup)
+  "t" ("Sub Tools"       kp/subtools-popup))
+#+end_src
+
+| Key | 効果                                                                      |
+| p   | [[id:5db31aa2-759b-48c6-853c-6dceddfcfc8a][projectile]] 用の Hydra 起動                                                |
+| f   | counsel でファイルを開く                                                  |
+| d   | counsel でフォルダ開く                                                    |
+| r   | counsel で最近使ったファイルを開く                                        |
+| l   | counsel で locate する。Mac だと mdfind だけど                            |
+| a   | 正規表現に基いて整形                                                      |
+| ;   | コメント挿入。 M-; を使ってるから要らないかも                             |
+| G   | projectile 内の検索。関係ないのがかかる時もあるので調整必要               |
+| j   | [[id:dd88faa0-4266-4552-8d37-f38597eaf83f][dumb-jump]] 用の Hydra 起動                                                 |
+| g   | 画面上の好きな位置にジャンプする [[id:78f84004-9a76-46ce-9176-6b0c0721b05e][avy]] の起動                               |
+| i   | counsel-imenu 起動。使ってない気がする                                    |
+| y   | [[id:75c2737a-e8e6-4048-8ebd-9722dd110e41][yasnippet]] 用の Hydra 起動                                                 |
+| B   | [[id:b2f7eac2-2438-46fb-94e3-b8ff3ec23691][browse-at-remote]] で GitHub などのコード位置を開く                         |
+| m   | [[id:8e0d3e97-c1b6-4e23-bd9d-9bc5c1c9b99c][magit]] を起動                                                              |
+| D   | 他の Window を消す                                                        |
+| W   | フレームサイズや位置を弄るための Hydra を起動。ほぼ使ってない             |
+| +   | [[*Text Scale][文字サイズ変更用 Hydra]] の起動                                             |
+| w   | Window の入替                                                             |
+| SPC | [[https://github.com/jerrypnz/major-mode-hydra.el][major-mode-hydra]] の起動                                                   |
+| h   | プロジェクト固有の Hydra があればそれを起動する                           |
+| s   | [[*Toggle Switches][ON/OFF 切替系の Hydra]] を起動する                                          |
+| c   | counsel-org-capture を呼び出す                                            |
+| A   | Copilot Chat 用の Hydra を起動する                                        |
+| o   | org-mode 用の Hydra を起動する                                            |
+| e   | el-get 用の Hydra を起動する                                              |
+| /   | [[*Google 連携][Google 連携用 Hydra]] を起動する                                            |
+| t   | [[*Sub Tools][第一階層には入れてないけどまあまあ便利なコマンドを詰めた Hydra]] を起動する |
+
+**** selecting
+テキストを選択している時に使うための keymap-popup を定義している
+
+今のところ org-mode 専用の物と、それ以外の major-mode で使うための物を用意している。
+org-mode 専用のやつは後者のやつに decoration 用のコマンドを追加しているだけである
+
+#+begin_src emacs-lisp :tangle inits/80-keymap-popup-define.el
+(my/keymap-popup-define kp/selecting
+  :description "Selecting"
+  :group "Operation"
+  "x" ("Cut"          kill-region)
+  "w" ("Copy"         kill-ring-save)
+  "a" ("Align Regexp" align-regexp)
+  "s" ("Google"       google-this-region)
+  "t" ("EN => JP"     google-translate-at-point)
+  "T" ("JP => EN"     google-translate-at-point-reverse)
+
+  :group "Other"
+  ";"   ("Usefull commands" kp/usefull-commands-popup)
+  "SPC" ("Major mode"       kp/major-mode-popup)
+  "P"   ("Projectile"       kp/projectile-popup)
+
+  :group ("Decoration" :if (lambda () (or (eq major-mode 'org-mode)
+                                          (eq major-mode 'org-journal-mode))))
+  "*" ("Bold"           (lambda () (org-emphasize ?*)))
+  "/" ("Italic"         (lambda () (org-emphasize ?/)))
+  "~" ("Code"           (lambda () (org-emphasize ?~)))
+  "_" ("Underline"      (lambda () (org-emphasize ?_)))
+  "=" ("Highlight"      (lambda () (org-emphasize ?=)))
+  "+" ("Strike-through" (lambda () (org-emphasize ?+)))
+  "z" ("Remove"         (lambda () (org-emphasize ?\s))))
+#+end_src
+
+そして選択範囲があるかないかでこれを起動するかどうかを判断して切り替えるコマンドを用意している
+
+#+begin_src emacs-lisp :tangle inits/80-keymap-popup-define.el
+(defun my/context-keymap-popup ()
+  (interactive)
+  (if (use-region-p)
+      (kp/selecting-popup)
+    (kp/usefull-commands-popup)))
+#+end_src
+
 ** keypression
 :PROPERTIES:
 :EXPORT_FILE_NAME: keypression
@@ -3517,13 +3882,18 @@ custom-set-variables で設定した方がいいかもしれない。
 :EXPORT_FILE_NAME: hydra
 :ID:       816021af-8b84-477d-a30f-4f65ae511756
 :END:
-
 *** 概要
 [[https://github.com/abo-abo/hydra][Hydra]] は Emacs の貴重なキーバインドを節約できる便利なパッケージ。
 
 自分で定義した各 Hydra コマンドを実行すると
 それに紐付くサブコマンドとそれらのキーバインド一覧を表示させることができるというやつ。
 
+*** lexical-bindings
+これがある方が良さそうなので
+
+#+begin_src emacs-lisp :tangle inits/81-hydra.el
+;;; 81-hydra.el --- Hydra Configuration -*- lexical-binding: t; -*-
+#+end_src
 *** インストール
 Hydra 本体と関連パッケージをここでインスコしている
 
@@ -3621,322 +3991,6 @@ js2-mode 用の Hydra などを定義できて便利。
    (("${3:key}" ${4:command} "${5:name}")))))
 #+end_src
 
-*** キーバインド
-Hydra でいくつかのキーバインドを設定していて
-他の機能に属さないものはここでまとめてキーバインドを定義している。
-
-**** el-get
-:PROPERTIES:
-:ID:       d51c374b-aca8-4b43-b86c-f7372bd7eb6a
-:END:
-他の機能に属さないものは、と書いたな? ありゃ嘘だ。
-el-get の Hydra はここで定義してしまっている。
-その内 el-get 用の設定ファイルにでも移動したい気がする。
-
-#+begin_src emacs-lisp :tangle inits/81-hydra.el
-(pretty-hydra-define el-get-hydra (:separator "-" :title "el-get" :foreign-key warn :quit-key "q" :exit t)
-  ("Install"
-   (("i" el-get-install   "Install")
-    ("I" el-get-reinstall "Re-install")
-    ("D" el-get-remove    "Uninstall"))
-
-   "Update"
-   (("s" el-get-self-update  "Self Update")
-    ("u" el-get-update       "Update")
-    ("A" el-get-update-all   "Update All")
-    ("r" el-get-reload       "Reload"))
-
-   "Recipe"
-   (("f" el-get-find-recipe-file              "Find recipe")
-    ("E" el-get-elpa-build-local-recipes      "Build ELPA recipes")
-    ("W" el-get-emacswiki-build-local-recipes "Build EmacsWiki recipes"))
-
-   "Lock"
-   (("C" el-get-lock-checkout  "Checkout")
-    ("U" el-get-lock-unlock    "Unlock"))))
-#+end_src
-
-| Key | 効果                                                                      |
-| i   | パッケージの新規インストール。正直このキー叩いた記憶がない                |
-| I   | パッケージの再インストール                                                |
-| D   | パッケージの削除                                                          |
-| s   | el-get 自身のアップデート                                                 |
-| u   | 指定パッケージのアップデート                                              |
-| A   | 全パッケージのアップデート                                                |
-| r   | パッケージの読み直し                                                      |
-| f   | パッケージのインストール用レシピファイルを開く                            |
-| C   | 指定したパッケージを el-get-lock でロックされたバージョンをチェックアウト |
-| U   | 指定したパッケージの el-get-lock のロックを解除                           |
-
-**** Toggle Switches
-:PROPERTIES:
-:ID:       ff1539f7-39b2-4985-80e2-e7eb18dd817d
-:END:
-ここでは ON/OFF を切り替えるような機能のコントロールを行っている。
-
-#+begin_src emacs-lisp :tangle inits/81-hydra.el
-(pretty-hydra-define
-  toggle-hydra
-  (:separator "-"
-              :title (concat (all-the-icons-faicon "toggle-on") " Toggle Switches")
-              :foreign-key warn
-              :quit-key "q"
-              :exit t)
-  ("View"
-   (("z" zoom-mode                 "zoom-mode"      :toggle zoom-mode)
-    ("Z" toggle-frame-fullscreen   "Fullscreen"     :toggle (frame-parameter nil 'fullscreen))
-    ("e" emojify-mode              "Emojify"        :toggle emojify-mode)
-    ("B" blamer-mode               "Blamer"         :toggle blamer-mode)
-    ("L" display-line-numbers-mode "Line Number"    :toggle display-line-numbers-mode)
-    ("M" minimap-mode              "Minimap"        :toggle minimap-mode)
-    ("T" treemacs                  "Treemacs"       :toggle (and (fboundp 'treemacs-current-visibility)
-                                                                 (eq (treemacs-current-visibility) 'visible)))
-    ("N" neotree-toggle            "Neotree"        :toggle (if (fboundp 'neo-global--window-exists-p) (neo-global--window-exists-p) nil)))
-
-   "Mode Line"
-   (("w" which-function-mode       "Which func"     :toggle which-func-mode)
-    ("b" display-battery-mode      "Battery"        :toggle display-battery-mode))
-
-   "Behavior"
-   (("S" my/notify-slack-toggle    "Notify Slack"   :toggle my/notify-slack-enable-p)
-    ("v" my/toggle-view-mode       "Readonly"       :toggle view-mode)
-    ("f" flycheck-mode             "Flycheck"       :toggle flycheck-mode)
-    ("A" auto-fix-mode             "Auto fix"       :toggle auto-fix-mode)
-    ("C" copilot-mode              "Copilot"        :toggle copilot-mode)
-    ("^" subword-mode              "Subword"        :toggle subword-mode)
-    ("(" smartparens-strict-mode   "strict parens"  :toggle smartparens-strict-mode)
-    ("E" toggle-debug-on-error     "Debug on error" :toggle debug-on-error))))
-#+end_src
-
-| Key | 効果                                                                                              |
-| z   | [[id:db6fac56-d7ca-44d6-ac4a-580fd8e069cd][zoom-mode]] のON/OFF切替。狭いディスプレイの時は ON にするが、大きいディスプレイだと OFF にしている |
-| Z   | フルスクリーンの切替。狭いディスプレイの時は ON にするが、大きいディスプレイだと OFF にしている   |
-| e   | 常に絵文字に変換されると厳しい時があるので toggle できるようにしている                            |
-| B   | コード横にそのコードのコミットメッセージを表示するやつを toggle できるようにしている              |
-| L   | 行番号表示の切替。邪魔になる時もあるので ON/OFF 切り替えている                                    |
-| M   | minimap の表示切替。普段使ってないから存在忘れるな〜                                              |
-| T   | Treemacs の表示切替。たまには使おうかなって                                                       |
-| N   | [[id:860d480d-a254-4814-bc93-0e530abf4523][Neotree]] の表示切替。普段は邪魔なので OFF にしている                                               |
-| w   | 関数名の表示が邪魔になることもありそうなので toggle できるようにしている                          |
-| b   | バッテリー表示モードの切替。OFF にしたことないな……                                              |
-| S   | Slack 通知の切替。org-clock-in とかのタイミングで Slack に通知を飛ばしているが切る時もある        |
-| v   | view-mode にしたり戻したり。コードを眺めたい時などに ON にする                                    |
-| f   | flycheck-mode の切替。たまに何かの原因でとても重くなる時があるので切れるようにしている            |
-| A   | 保存時の自動補正するモードの切替。なんだけどこれ使ってないから消すかその内に。                    |
-| C   | copilot-mode の切替。基本は ON だけど邪魔になる時があるので                                       |
-| ^   | 単語区切の切替。特に切り替えたことはない気がする                                                  |
-| (   | smartparens-strict-mode の切替。strict-mode だと面倒な時があるので。特に JS/TS で。               |
-| E   | エラー時のデバッグモードの切替。設定を弄ってる時はバックトレースある方が嬉しいよね                |
-
-**** Sub Tools
-:PROPERTIES:
-:ID:       c42aa633-8b7e-4062-8bea-5c4eedb6b7c4
-:END:
-
-最初に起動した Hydra からは外してるけど、そこそこ使うコマンド群を適当に詰めてるやつ。
-
-#+begin_src emacs-lisp :tangle inits/81-hydra.el
-(pretty-hydra-define
-  subtools-hydra
-  (:separator "-"
-              :color teal
-              :foreign-key warn
-              :title (concat (all-the-icons-material "build") " Sub tools")
-              :quit-key "q"
-              :exit t)
-  ("Describe"
-   (("b" counsel-descbinds "Keybind")
-    ("f" counsel-describe-function "Function")
-    ("v" counsel-describe-variable "Variable")
-    ("m" describe-minor-mode "Minor mode"))
-   "Other"
-   (("@" all-the-icons-hydra/body "List icons")
-    ("w" which-key-show-top-level "Which key")
-    ("P" my/copy-file-path        "Get path")
-    ("d" docker                   "Docker"))))
-#+end_src
-
-| Key | 効果                                               |
-| b   | キーバインドを調べる                               |
-| f   | Emacs Lisp の関数を調べる                          |
-| v   | Emacs Lisp の変数を調べる                          |
-| m   | minor-mode を調べる                                |
-| @   | All the icons の Hydra を起動                      |
-| w   | トップレベルのキーバインドを表示する               |
-| P   | 現在のバッファの path をクリップボードにコピーする |
-| d   | docker.el の起動                                   |
-
-**** Text Scale
-:PROPERTIES:
-:ID:       2f6cd927-8717-4274-af8b-7fae3da9e640
-:END:
-文字サイズの切替用。たまに字を大きくしたりしたいので。
-
-#+begin_src emacs-lisp :tangle inits/81-hydra.el
-(pretty-hydra-define text-scale-hydra (:separator "-" :title (concat (all-the-icons-material "text_fields") " Text Scale") :exit nil :quit-key "q")
-  ("Scale"
-   (("+" text-scale-increase "Increase")
-    ("-" text-scale-decrease "Decrease")
-    ("0" text-scale-adjust   "Adjust"))))
-#+end_src
-
-| Key | 効果                   |
-| +   | 文字サイズを大きくする |
-| -   | 文字サイズを小さくする |
-| 0   | 文字サイズを元に戻す   |
-
-**** tab-bar-mode
-:PROPERTIES:
-:ID:       df394c80-2a39-4bd2-9fba-73d55983fefd
-:END:
-
-まだ利用してないけど今後利用するつもりで tab-bar-mode 用にも定義している
-
-#+begin_src emacs-lisp :tangle inits/81-hydra.el
-(pretty-hydra-define tab-bar-hydra (:separator "-" :title (concat (all-the-icons-material "tab") " Tab Bar") :exit t :quit-key "q")
-  ("Tab"
-   (("n" tab-bar-new-tab        "New Tab")
-    ("r" tab-bar-rename-tab     "Rename Tab")
-    ("k" tab-bar-close-tab      "Close Tab")
-    ("m" tab-bar-move-tab-to "Move to New Window")
-    ("s" tab-bar-switch-to-next-tab "Next Tab")
-    ("S" tab-bar-switch-to-prev-tab "Prev Tab"))))
-#+end_src
-
-**** Main
-:PROPERTIES:
-:ID:       befaa52b-d054-43bd-9445-fca7f5bd8be5
-:END:
-よく使うコマンドをまとめたやつ。
-[[id:d161fd26-199b-4b3c-8c38-43766ef4fab9][key-chord]] を使って ~jk~ 同時押しで起動できるようにしている。
-
-#+begin_src emacs-lisp :tangle inits/81-hydra.el
-(pretty-hydra-define pretty-hydra-usefull-commands (:separator "-" :color teal :foreign-key warn :title (concat (all-the-icons-material "build") " Usefull commands") :quit-key "q")
-  ("File"
-   (("p" projectile-hydra/body "Projectile")
-    ("f" counsel-find-file     "Find File")
-    ("d" counsel-find-dir      "Find Dir")
-    ("r" counsel-recentf       "Recentf")
-    ("L" counsel-locate        "Locate"))
-
-   "Edit"
-   (("a" align-regexp "Align Regexp")
-    ("[" origami-hydra/body "Origami")
-    (";" comment-dwim "Comment"))
-
-   "Code"
-   (("G" counsel-projectile-rg            "Grep")
-    ("j" dumb-jump-pretty-hydra/body      "Dumb jump")
-    ("g" avy-hydra/body                   "Avy")
-    ("l" pretty-hydra-lsp/body            "LSP")
-    ("i" counsel-imenu                    "imenu")
-    ("y" yasnippet-hydra/body             "Yasnippet")
-    ("B" browse-at-remote                 "Browse")
-    ("C" blamer-show-posframe-commit-info "Bramer")
-    ("m" magit-status                     "Magit"))
-
-   "View"
-   (("D" delete-other-windows      "Only This Win")
-    ("W" window-control-hydra/body "Window Control")
-    ("+" kp/text-scale-popup       "Text Scale")
-    ("w" ace-swap-window           "Swap Window"))
-
-   "Tool"
-   (("SPC" major-mode-hydra         "Hydra(Major)")
-    ("h"   my/project-hydra         "Hydra(Project)")
-    ("s"   toggle-hydra/body        "Toggle switches")
-    ("c"   counsel-org-capture      "Capture")
-    ("A"   copilot-chat-hydra/body  "Copilot Chat")
-    ("o"   global-org-hydra/body    "Org")
-    ("e"   el-get-hydra/body        "el-get")
-    ("k"   kibela-hydra/body        "Kibela")
-    ("/"   google-pretty-hydra/body "Google")
-    ("t"   subtools-hydra/body      "Sub Tools"))))
-#+end_src
-
-| Key | 効果                                                                      |
-| p   | [[id:5db31aa2-759b-48c6-853c-6dceddfcfc8a][projectile]] 用の Hydra 起動                                                |
-| f   | counsel でファイルを開く                                                  |
-| d   | counsel でフォルダ開く                                                    |
-| r   | counsel で最近使ったファイルを開く                                        |
-| l   | counsel で locate する。Mac だと mdfind だけど                            |
-| a   | 正規表現に基いて整形                                                      |
-| ;   | コメント挿入。 M-; を使ってるから要らないかも                             |
-| G   | projectile 内の検索。関係ないのがかかる時もあるので調整必要               |
-| j   | [[id:dd88faa0-4266-4552-8d37-f38597eaf83f][dumb-jump]] 用の Hydra 起動                                                 |
-| g   | 画面上の好きな位置にジャンプする [[id:78f84004-9a76-46ce-9176-6b0c0721b05e][avy]] の起動                               |
-| i   | counsel-imenu 起動。使ってない気がする                                    |
-| y   | [[id:75c2737a-e8e6-4048-8ebd-9722dd110e41][yasnippet]] 用の Hydra 起動                                                 |
-| B   | [[id:b2f7eac2-2438-46fb-94e3-b8ff3ec23691][browse-at-remote]] で GitHub などのコード位置を開く                         |
-| m   | [[id:8e0d3e97-c1b6-4e23-bd9d-9bc5c1c9b99c][magit]] を起動                                                              |
-| D   | 他の Window を消す                                                        |
-| W   | フレームサイズや位置を弄るための Hydra を起動。ほぼ使ってない             |
-| +   | [[*Text Scale][文字サイズ変更用 Hydra]] の起動                                             |
-| w   | Window の入替                                                             |
-| SPC | [[https://github.com/jerrypnz/major-mode-hydra.el][major-mode-hydra]] の起動                                                   |
-| h   | プロジェクト固有の Hydra があればそれを起動する                           |
-| s   | [[*Toggle Switches][ON/OFF 切替系の Hydra]] を起動する                                          |
-| c   | counsel-org-capture を呼び出す                                            |
-| A   | Copilot Chat 用の Hydra を起動する                                        |
-| o   | org-mode 用の Hydra を起動する                                            |
-| e   | el-get 用の Hydra を起動する                                              |
-| /   | [[*Google 連携][Google 連携用 Hydra]] を起動する                                            |
-| t   | [[*Sub Tools][第一階層には入れてないけどまあまあ便利なコマンドを詰めた Hydra]] を起動する |
-
-**** selecting-hydras
-テキストを選択している時に使うための Hydra を定義している
-
-今のところ org-mode 専用の物と、それ以外の major-mode で使うための物を用意している。
-org-mode 専用のやつは後者のやつに decoration 用のコマンドを追加しているだけである
-
-#+begin_src emacs-lisp :tangle inits/81-hydra.el
-(let ((common-heads '("Operation"
-                      (("x" kill-region                       "Cut")
-                       ("w" kill-ring-save                    "Copy")
-                       ("a" align-regexp                      "Align Regexp")
-                       ("/" google-this-region                "Google")
-                       ("t" google-translate-at-point         "EN => JP")
-                       ("T" google-translate-at-point-reverse "JP => EN"))
-                      "Other"
-                      ((";" pretty-hydra-usefull-commands/body "Usefull commands")
-                       ("M" major-mode-hydra "Major mode")
-                       ("P" projectile-hydra/body "Projectile")))))
-  (eval
-   `(pretty-hydra-define selecting-hydra (:separator "-" :title "Selecting" :quit-key "q" :exit t)
-      (,@common-heads)))
-  (eval `(pretty-hydra-define org-selecting-hydra (:separator "-" :title "Selecting" :quit-key "q" :exit t)
-           (,@(append '("Decoration"
-                        (("*" (org-emphasize ?*)  "Bold")
-                         ("/" (org-emphasize ?/)  "Italic")
-                         ("~" (org-emphasize ?~)  "Code")
-                         ("_" (org-emphasize ?_)  "Underline")
-                         ("=" (org-emphasize ?=)  "Highlight")
-                         ("+" (org-emphasize ?+)  "Strike-through")
-                         ("z" (org-emphasize ?\s) "Remove")))
-                      common-heads)))))
-#+end_src
-
-そして人間がどの major-mode かを意識せずに起動できるようにするため
-major-mode を見て自動で判断して起動するコマンドを定義している。
-
-#+begin_src emacs-lisp :tangle inits/81-hydra.el
-(defun my/dynamic-selecting-hydra ()
-  (interactive)
-  (cl-case major-mode
-    ('org-mode (org-selecting-hydra/body))
-    ('org-journal-mode (org-selecting-hydra/body))
-    (t (selecting-hydra/body))))
-#+end_src
-
-最後に、選択範囲があるかないかでこれを起動するかどうかを判断して切り替えるコマンドを用意している
-
-#+begin_src emacs-lisp :tangle inits/81-hydra.el
-(defun my/context-hydra ()
-  (interactive)
-  (if (use-region-p)
-      (my/dynamic-selecting-hydra)
-    (pretty-hydra-usefull-commands/body)))
-#+end_src
 ** ido-mode
 :PROPERTIES:
 :EXPORT_FILE_NAME: ido-mode
@@ -4856,37 +4910,47 @@ GUI で起動している時はアイコン表示し
 実際に今使ってるやつだともっとグラフィカルな表示なので
 all-the-icons の設定で上書きしている気がするので要確認
 
-*** major-mode-hydra
+*** keymap-popup
 :PROPERTIES:
 :ID:       45822234-de42-425c-90aa-59c53352ae26
 :END:
 
 いちいちキーバインドを覚えてられないので
-[[https://github.com/jerrypnz/major-mode-hydra.el][major-mode-hydra]] を使って主要なキーバインドは [[https://github.com/abo-abo/hydra][hydra]] で使えるようにしている。
+keymap-popup を使って主要なキーバインドを使えるようにしている。
 
 とはいえ、この文書を書く前日ぐらいに設定しているのでまだ使い慣れてないというか、ほとんど使えてない。
 
 #+begin_src emacs-lisp :tangle inits/40-neotree.el
-(with-eval-after-load 'major-mode-hydra
-  (major-mode-hydra-define neotree-mode (:separator "-" :quit-key "q" :title (concat (all-the-icons-octicon "list-unordered") " Neotree"))
-    ("Nav"
-     (("u"   neotree-select-up-node   "Up")
-      ("g"   neotree-refresh          "Refresh")
-      ("Q"   neotree-hide             "Hide"))
+(my/keymap-popup-define kp/neotree-mode
+  :description "Neotree"
+  :group "Navigation"
+  "u" ("Up"   neotree-select-up-node)
+  "g" ("Refresh" neotree-refresh)
+  "Q" ("Hide" neotree-hide)
 
-     "File"
-     (("a"   neo-open-file-ace-window "Ace")
-      ("N"   neotree-create-node      "Create")
-      ("R"   neotree-rename-node      "Rename")
-      ("C"   neotree-copy-node        "Copy")
-      ("D"   neotree-delete-node      "Delete")
-      ("SPC" neotree-quick-look       "Look")
-      ;; ("d" neo-open-dired "Dired")
-      ;; ("O" neo-open-dir-recursive   "Recursive")
-      )
-     "Toggle"
-     (("z" neotree-stretch-toggle     "Size"        :toggle (not (neo-window--minimize-p)))
-      ("h" neotree-hidden-file-toggle "Hidden file" :toggle neo-buffer--show-hidden-file-p)))))
+  :group "File"
+  "a" ("Ace"    neo-open-file-ace-window)
+  "N" ("Create" neotree-create-node)
+  "R" ("Rename" neotree-rename-node)
+  "C" ("Copy"   neotree-copy-node)
+  "D" ("Delete" neotree-delete-node)
+  "SPC" ("Look" neotree-quick-look)
+  ;; "d" ("Dired" neo-open-dired
+  ;; "O" ("Recursive" neo-open-dir-recursive
+
+  :group "Toggle"
+  "z" ((kp/toggle-description
+        "Size"
+        (lambda ()
+          (interactive)
+          (not (neo-window--minimize-p))))
+       neotree-stretch-toggle)
+  "H" ((kp/toggle-description
+        "Hidden file"
+        (lambda ()
+          (interactive)
+          neo-buffer--show-hidden-file-p))
+       neotree-hidden-file-toggle))
 #+end_src
 
 **** キーバインド
@@ -5269,26 +5333,25 @@ el-get で普通にインストールしている。
 :END:
 
 グローバルなキーバインドを汚染したくなかったので
-ひとまず Hydra を定義している。
+ひとまず keymap-popup を定義している。
 
 #+begin_src emacs-lisp :tangle inits/50-avy.el
-(with-eval-after-load 'pretty-hydra
-  (pretty-hydra-define avy-hydra
-    (:separator "-" :title "avy" :foreign-key warn :quit-key "q" :exit t)
-    ("Char"
-     (("c" avy-goto-char       "Char")
-      ("C" avy-goto-char-2     "Char 2")
-      ("x" avy-goto-char-timer "Char Timer"))
+(my/keymap-popup-define kp/avy
+  :description "Avy"
+  :group "Char"
+  "c" ("Char"       avy-goto-char)
+  "C" ("Char 2"     avy-goto-char-2)
+  "x" ("Char Timer" avy-goto-char-timer)
 
-     "Word"
-     (("w" avy-goto-word-1 "Word")
-      ("W" avy-goto-word-0 "Word 0"))
+  :group "Word"
+  "w" ("Word"   avy-goto-word-1)
+  "W" ("Word 0" avy-goto-word-0)
 
-     "Line"
-     (("l" avy-goto-line "Line"))
+  :group "Line"
+  "l" ("Line" avy-goto-line)
 
-     "Other"
-     (("r" avy-resume "Resume")))))
+  :group "Other"
+  "r" ("Resume" avy-resume))
 #+end_src
 
 
@@ -5395,25 +5458,24 @@ dumb-jump でも ivy を使うように指定している。
 :END:
 
 README に書いている hydra の設定をほぼパクってるけど
-pretty-hydra を使ってキーを定義している
+keymap-popup を使ってキーを定義している
 
 #+begin_src emacs-lisp :tangle inits/40-dumb-jump.el
-(with-eval-after-load 'pretty-hydra
-  (pretty-hydra-define dumb-jump-pretty-hydra
-    (:foreign-keys warn :title "Dumb jump" :quit-key "q" :color blue :separator "-")
-    ("Go"
-     (("j" dumb-jump-go "Jump")
-      ("o" dumb-jump-go-other-window "Other window"))
+(my/keymap-popup-define kp/dumb-jump
+  :description "Dumb Jump"
+  :group "Go"
+  "j" ("Jump"         dumb-jump-go)
+  "o" ("Other window" dumb-jump-go-other-window)
 
-     "External"
-     (("e" dumb-jump-go-prefer-external "Go external")
-      ("x" dumb-jump-go-prefer-external-other-window "Go external other window"))
+  :group "External"
+  "e" ("Go external"              dumb-jump-go-prefer-external)
+  "x" ("Go external other window" dumb-jump-go-prefer-external-other-window)
 
-     "Lock"
-     (("l" dumb-jump-quick-look "Quick look"))
+  :group "Lock"
+  "l" ("Quick look" dumb-jump-quick-look)
 
-     "Other"
-     (("b" dumb-jump-back "Back")))))
+  :group "Other"
+  "b" ("Back" dumb-jump-back))
 #+end_src
 
 |-----+--------------------------------------------------------------------------------|
@@ -5507,34 +5569,33 @@ counsel-projectile はいくつかの絞り込み処理を提供してくれて�
 :END:
 デフォルトでいくつかのキーバインドが用意されてるようだけど
 そんなものさっぱり覚えられないので
-とりあえずいくつかを Hydra で叩けるようにしている
+とりあえずいくつかを keymap-popup で叩けるようにしている
 
 #+begin_src emacs-lisp :tangle inits/30-projectile.el
-(with-eval-after-load 'pretty-hydra
-  (pretty-hydra-define
-    projectile-hydra (:separator "-" :title (concat (nerd-icons-mdicon "nf-md-rocket_launch") " Projectile") :foreign-key warn :quit-key "q" :exit t)
-    ("Find"
-     (("f" counsel-projectile-find-file "Find File")
-      ("d" counsel-projectile-find-dir "Find Dir")
-      ("r" projectile-recentf "Recentf"))
+(my/keymap-popup-define kp/projectile
+  :description "Projectile"
+  :group "Find"
+  "f" ("Find File" counsel-projectile-find-file)
+  "d" ("Find Dir" counsel-projectile-find-dir)
+  "r" ("Recentf" projectile-recentf)
 
-     "Edit"
-     (("R" projectile-replace "Replace"))
+  :group "Edit"
+  "R" ("Replace" projectile-replace)
 
-     "Jump"
-     (("l" projectile-edit-dir-locals "dir-locals")
-      ("D" my/projectile-goto-docker-file "Dockerfile")
-      ("C" my/projectile-goto-circleci-config "CircleCI Config")
-      ("c" my/projectile-goto-rubocop-config ".rubocop.yml"))
+  :group "Jump"
+  "l" ("dir-locals" projectile-edit-dir-locals)
+  "D" ("Dockerfile" my/projectile-goto-dockerfile)
+  "C" ("CircleCI Config" my/projectile-goto-circleci-config)
+  "c" (".rubocop.yml" my/projectile-goto-rubocop-config)
 
-     "Search"
-     (("g" counsel-projectile-rg "RipGrep(Counsel)")
-      ("G" projectile-ripgrep    "RipGrep"))
+  :group "Search"
+  "g" ("RipGrep(Counsel)" counsel-projectile-rg)
+  "G" ("RipGrep" projectile-ripgrep)
 
-     "Other"
-     (("p" (counsel-projectile-switch-project 'counsel-projectile-switch-project-action-vc) "Switch Project")
-      ("o" counsel-projectile-org-capture "Capture")
-      ("SPC" my/project-hydra "Hydra")))))
+  :group "Other"
+  "p" ("Switch Project" (lambda () (interactive) (counsel-projectile-switch-project 'counsel-projectile-switch-project-action-vc)))
+  "o" ("Capture" counsel-projectile-org-capture)
+  "SPC" ("Hydra" my/project-keymap-popup))
 #+end_src
 
 | Key | 効果                                           |
@@ -5557,24 +5618,24 @@ counsel-projectile はいくつかの絞り込み処理を提供してくれて�
 
 あたりも使えるようにするともしかしたら便利かもしれない。
 *** projectile 用のコマンド/ヘルパー関数
-**** プロジェクト固有の Hydra 呼び出し
-プロジェクト固有の Hydra を ~{project-dir-name}-hydra~ のように定義しておけば
-プロジェクトのディレクトリ名を用いてそれ用の Hydra を呼び出す関数。
+**** プロジェクト固有の keymap-popup 呼び出し
+プロジェクト固有の keymap-popup を ~{project-dir-name}-popup~ のように定義しておけば
+プロジェクトのディレクトリ名を用いてそれ用の keymap-popup を呼び出す関数。
 
-プロジェクト固有の Hydra は .dir-locals で定義することを念頭に置いているが、
+プロジェクト固有の keymap-popup は .dir-locals で定義することを念頭に置いているが、
 Emacs の設定ファイルに直接埋め込んでいても特に問題はないはず。
 #+begin_src emacs-lisp :tangle inits/30-projectile.el
-(defun my/project-hydra ()
-  "Call the project specific hydra."
+(defun my/project-keymap-popup ()
+  "Call the project specific keymap-popup."
   (interactive)
   (let* ((project-path (directory-file-name (projectile-acquire-root)))
          (project-dir-name (file-name-base project-path))
-         (hydra-body (intern (concat project-dir-name "-hydra/body"))))
+         (keymap-popup-body (intern (concat project-dir-name "-popup"))))
     (cond
-     ((fboundp hydra-body)
-      (funcall hydra-body))
+     ((fboundp keymap-popup-body)
+      (funcall keymap-popup-body))
      (t
-      (user-error "project hydra is not defined on %s." project-dir-name)))))
+      (user-error "project keymap-popup is not defined on %s." project-dir-name)))))
 #+end_src
 **** プロジェクト内のファイルを開く
 プロジェクト内に1つしかないようなファイルは completing-read で絞り込む必要がないので
@@ -5822,23 +5883,28 @@ Hook 用の関数を定義してその中に色々書いている。
 :ID:       90f34fac-6181-4ca1-96af-403d4308caed
 :END:
 
-emacs-lisp-mode 用に major-mode-hydra を設定している。
+emacs-lisp-mode 用の keymap-popupを設定している。
 けどそんなにしっかり Emacs Lisp を書いてるわけではないのがバレバレな感じである。
 
 #+begin_src emacs-lisp :tangle inits/40-emacs-lisp.el
-(with-eval-after-load 'major-mode-hydra
-  (major-mode-hydra-define emacs-lisp-mode (:separator "-" :quit-key "q" :title (concat (all-the-icons-fileicon "elisp") " Emacs Lisp"))
-    ("Describe"
-     (("F" counsel-describe-function "Function")
-      ("V" counsel-describe-variable "Variable"))
+(my/keymap-popup-define kp/emacs-lisp-insert-icon
+  :description "Insert Icon Code"
+  :group "Insert"
+  "a" ("All the icons code" (lambda () (interactive) (my/insert-all-the-icons-code 'alltheicon)))
+  "f" ("File icons code" (lambda () (interactive) (my/insert-all-the-icons-code 'fileicon)))
+  "F" ("FontAwesome code" (lambda () (interactive) (my/insert-all-the-icons-code 'faicon)))
+  "m" ("Material code" (lambda () (interactive) (my/insert-all-the-icons-code 'material)))
+  "o" ("Octicon code" (lambda () (interactive) (my/insert-all-the-icons-code 'octicon)))
+  "w" ("Weather code" (lambda () (interactive) (my/insert-all-the-icons-code 'wicon))))
 
-     "Insert Icon Code"
-     (("@a" (my/insert-all-the-icons-code 'alltheicon) "All the icons")
-      ("@f" (my/insert-all-the-icons-code 'fileicon)   "File icons")
-      ("@F" (my/insert-all-the-icons-code 'faicon)     "FontAwesome")
-      ("@m" (my/insert-all-the-icons-code 'material)   "Material")
-      ("@o" (my/insert-all-the-icons-code 'octicon)    "Octicon")
-      ("@w" (my/insert-all-the-icons-code 'wicon)      "Weather")))))
+(my/keymap-popup-define kp/emacs-lisp-mode
+  :description "Emacs Lisp"
+  :group "Describe"
+  "F" ("Function" counsel-describe-function)
+  "V" ("Variable" counsel-describe-variable)
+
+  :group "Other"
+  "@" ("Insert Icon Code" :keymap kp/emacs-lisp-insert-icon))
 #+end_src
 
 | Key | 効果                            |
@@ -6419,40 +6485,40 @@ window 基準で表示するように設定を変更している
           'width))
   (defun lsp-ui-sideline--compute-height () nil))
 #+end_src
-*** Hydra の設定
+*** keymap-popup の設定
 :PROPERTIES:
 :ID:       47895f4d-f7f5-42d1-9197-3e6facf2d27a
 :END:
 
 #+begin_src emacs-lisp :tangle inits/20-lsp.el
-(with-eval-after-load 'pretty-hydra
-  (pretty-hydra-define pretty-hydra-lsp (:separator "-" :color blue :foreign-keys warn :title "LSP" :quit-key "q")
-    ("Find"
-     (("t" lsp-find-type-definition "type")
-      ("x" lsp-find-definition      "definition")
-      ("r" lsp-find-references      "references")
-      ("i" lsp-find-implementation  "implementation")
-      ("d" lsp-find-declaration     "declaration"))
+(my/keymap-popup-define kp/lsp
+  :description "LSP"
+  :group "Find"
+  "t" ("Type"           lsp-find-type-definition)
+  "x" ("Definition"     lsp-find-definition)
+  "r" ("References"     lsp-find-references)
+  "i" ("Implementation" lsp-find-implementation)
+  "d" ("Declaration"    lsp-find-declaration)
 
-     "Code"
-     (("m" lsp-rename        "rename")
-      ("f" lsp-format-buffer "format buffer")
-      ("F" lsp-format-region "format region"))
+  :group "Code"
+  "m" ("Rename"        lsp-rename)
+  "f" ("Format buffer" lsp-format-buffer)
+  "F" ("Format region" lsp-format-region)
 
-     "UI"
-     (("M" lsp-ui-imenu                      "imenu")
-      ("E" lsp-treemacs-errors-list          "errors")
-      ("V" lsp-ui-flycheck-list              "flycheck list")
-      ("X" lsp-ui-peek-find-definitions      "def")
-      ("R" lsp-ui-peek-find-references       "refs")
-      ("I" lsp-ui-peek-find-implementations  "implementation")
-      ("S" lsp-ui-peek-find-workspace-symbol "symbol"))
+  :group "UI"
+  "M" ("Imenu"                  lsp-ui-imenu)
+  "E" ("Errors list"            lsp-treemacs-errors-list)
+  "V" ("Flycheck list"          lsp-ui-flycheck-list)
+  "X" ("Peek definitions"       lsp-ui-peek-find-definitions)
+  "R" ("Peek references"        lsp-ui-peek-find-references)
+  "I" ("Peek implementations"   lsp-ui-peek-find-implementations)
+  "S" ("Peek workspace symbols" lsp-ui-peek-find-workspace-symbol)
 
-     "Server"
-     (("W" lsp-workspace-restart  "Restart")
-      ("Q" lsp-workspace-shutdown "Shutdown")
-      ("d" lsp-describe-session   "Session")
-      ("D" lsp-disconnect         "Disconnect")))))
+  :group "Server"
+  "W" ("Restart server"    lsp-workspace-restart)
+  "Q" ("Shutdown server"   lsp-workspace-shutdown)
+  "d" ("Describe session"  lsp-describe-session)
+  "D" ("Disconnect server" lsp-disconnect))
 #+end_src
 *** TSX のインデント調整
 :PROPERTIES:
@@ -6709,65 +6775,66 @@ FactoryBot はよく使うので用意した
 :ID:       9345bf3b-8a41-467b-bd97-194f1321618c
 :END:
 もちろん基本的にコマンドなんて覚えられないので
-いつも通り Hydra を定義して大体キーバインドは忘れている。
+いつも通り keymap-popup を定義して大体キーバインドは忘れている。
 
-なおこの Hydra は Rails のファイルを開いている時には ~C-c r~ で起動するようにしている。
+なおこの keymap-popup は Rails のファイルを開いている時には ~C-c r~ で起動するようにしている。
 これは通常のセットアップで prefix としてこう設定するといいよ、みたいに書かれているのを流用している。
 https://github.com/asok/projectile-rails#keymap-prefix
 
 #+begin_src emacs-lisp :tangle inits/41-rails.el
-(with-eval-after-load 'pretty-hydra
-  (pretty-hydra-define pretty-hydra-projectile-rails
-    (:separator "-" :color blue :foreign-keys warn :title (concat (nerd-icons-devicon "nf-dev-ruby_on_rails") " Projectile Rails") :quit-key "q")
-    ("Current"
-     (("M" projectile-rails-find-current-model      "Current model")
-      ("V" projectile-rails-find-current-view       "Current view")
-      ("C" projectile-rails-find-current-controller "Current controller")
-      ("H" projectile-rails-find-current-helper     "Current helper")
-      ("P" projectile-rails-find-current-spec       "Current spec")
-      ("J" projectile-rails-find-current-job        "Current Job")
-      ;; TODO: implement my/projectile-rails-find-current-decorator
-      ("Z" projectile-rails-find-current-serializer "Current serializer"))
+(my/keymap-popup-define kp/projectile-rails
+  :description "Rails"
+  :group "Current"
+  "M" ("Current model"      projectile-rails-find-current-model)
+  "V" ("Current view"       projectile-rails-find-current-view)
+  "C" ("Current controller" projectile-rails-find-current-controller)
+  "H" ("Current helper"     projectile-rails-find-current-helper)
+  "P" ("Current spec"       projectile-rails-find-current-spec)
+  "J" ("Current Job"        projectile-rails-find-current-job)
+  "Z" ("Current serializer" projectile-rails-find-current-serializer)
+  ;; TODO: implement my/projectile-rails-find-current-decorator
 
-     "App"
-     (("m" projectile-rails-find-model        "Model")
-      ("v" projectile-rails-find-view         "View")
-      ("c" projectile-rails-find-controller   "Controller")
-      ("h" projectile-rails-find-helper       "Helper")
-      ("@" projectile-rails-find-mailer       "Mailer")
-      ("j" projectile-rails-find-job          "Job")
-      ("d" my/projectile-rails-find-decorator "Decorator")
-      ("!" projectile-rails-find-validator    "Validator")
-      ("a" my/projectile-rails-find-gql       "GraphQL")
-      ("y" projectile-rails-find-layout       "Layout")
-      ("z" projectile-rails-find-serializer   "Serializer"))
+  :group "App"
+  "m" ("Model"        projectile-rails-find-model)
+  "v" ("View"         projectile-rails-find-view)
+  "c" ("Controller"   projectile-rails-find-controller)
+  "h" ("Helper"       projectile-rails-find-helper)
+  "@" ("Mailer"       projectile-rails-find-mailer)
+  "j" ("Job"          projectile-rails-find-job)
+  "d" ("Decorator"    my/projectile-rails-find-decorator)
+  "!" ("Validator"    projectile-rails-find-validator)
+  "a" ("GraphQL"      my/projectile-rails-find-gql)
+  "y" ("Layout"       projectile-rails-find-layout)
+  "z" ("Serializer"   projectile-rails-find-serializer)
 
-     "Assets"
-     (("x" my/projectile-rails-find-typescript      "TS/TSX")
-      ("X" my/projectile-rails-find-typescript-spec "TS/TSX spec")
-      ("s" projectile-rails-find-stylesheet         "CSS"))
+  :group "Assets"
+  "x" ("TS/TSX"      my/projectile-rails-find-typescript)
+  "X" ("TS/TSX spec" my/projectile-rails-find-typescript-spec)
+  "s" ("CSS"         projectile-rails-find-stylesheet)
 
-     "Other"
-     (("n" projectile-rails-find-migration   "Migration")
-      ("r" projectile-rails-find-rake-task   "Rake task")
-      ("i" projectile-rails-find-initializer "Initializer")
-      ("l" projectile-rails-find-lib         "Lib")
-      ("p" projectile-rails-find-spec        "Spec")
-      ("F" my/projectile-rails-find-factory  "Factory")
-      ("t" projectile-rails-find-locale      "Translation"))
+  :group "Other"
+  "n" ("Migration"   projectile-rails-find-migration)
+  "r" ("Rake task"   projectile-rails-find-rake-task)
+  "i" ("Initializer" projectile-rails-find-initializer)
+  "l" ("Lib"         projectile-rails-find-lib)
+  "p" ("Spec"        projectile-rails-find-spec)
+  "F" ("Factory"     my/projectile-rails-find-factory)
+  "t" ("Translation" projectile-rails-find-locale)
 
-     "Single Files"
-     (("R" projectile-rails-goto-routes      "Routes")
-      ("G" projectile-rails-goto-gemfile     "Gemfile")
-      ("T" projectile-rails-goto-schema      "Schema")
-      ("f" my/projectile-goto-rubocop-config "rubocop.yml"))
+  :group "Single Files"
+  "R" ("Routes"      projectile-rails-goto-routes)
+  "G" ("Gemfile"     projectile-rails-goto-gemfile)
+  "T" ("Schema"      projectile-rails-goto-schema)
+  "f" ("rubocop.yml" my/projectile-goto-rubocop-config)
 
-     "Commands"
-     (("1" projectile-rails-console   "Console")
-      ("2" projectile-rails-dbconsole "DB")
-      ("3" projectile-rails-generate  "Generate")
-      ("4" projectile-rails-rake      "Rake"))))
-  (define-key projectile-rails-mode-map (kbd "C-c r") 'pretty-hydra-projectile-rails/body))
+  :group "Commands"
+  "1" ("Console"   projectile-rails-console)
+  "2" ("DB"        projectile-rails-dbconsole)
+  "3" ("Generate"  projectile-rails-generate)
+  "4" ("Rake"      projectile-rails-rake))
+
+(with-eval-after-load 'projectile-rails
+  (define-key projectile-rails-mode-map (kbd "C-c r") 'kp/projectile-rails-popup))
 #+end_src
 
 | Key | 効果                                               | 備考                                               |
@@ -7231,38 +7298,63 @@ Ruby を使ってる時にコメント部分はクォートの外以外では
 :PROPERTIES:
 :ID:       edd06a6f-6845-475a-83f5-df8d934fd241
 :END:
-キーバインドは覚えられないので [[id:1daf2240-355e-4ecf-8a7d-875062872207][major-mode-hydra]] でキーを定義している
+キーバインドは覚えられないので keymap-popup でキーを定義している。
+ruby-ts-mode と enh-ruby-mode で同じ設定だが、共通化できそうなのでどこかでやりたい
 
 #+begin_src emacs-lisp :tangle inits/40-ruby.el
-(with-eval-after-load 'major-mode-hydra
-  (let ((heads '("Ruby"
-                 (("{" enh-ruby-toggle-block               "Toggle block")
-                  ("e" enh-ruby-insert-end                 "Insert end")
-                  ("p" ruby-refactor-add-parameter         "Add param")
-                  ("i" ruby-refactor-convert-post-condition "if/unless block"))
+(my/keymap-popup-define kp/ruby-ts-mode
+  :description "Ruby"
+  :group "Edit"
+  "{" ("Toggle block"       enh-ruby-toggle-block)
+  "e" ("Insert end"        enh-ruby-insert-end)
+  "p" ("Add param"         ruby-refactor-add-parameter)
+  "i" ("if/unless block"   ruby-refactor-convert-post-condition)
 
-                 "Extract to"
-                 (("M" ruby-refactor-extract-to-method      "method")
-                  ("V" ruby-refactor-extract-local-variable "local variable")
-                  ("C" ruby-refactor-extract-constant       "constant"))
+  :group "Extract to"
+  "M" ("method"    ruby-refactor-extract-to-method)
+  "V" ("local var" ruby-refactor-extract-local-variable)
+  "C" ("constant"  ruby-refactor-extract-constant)
 
-                 "RSpec"
-                 (("l" ruby-refactor-extract-to-let "let")
-                  ("s" rspec-verify                 "Run associated spec")
-                  ("m" rspec-verify-method          "Run method spec")
-                  ("r" rspec-rerun                  "Rerun")
-                  ("f" rspec-run-last-failed        "Run last failed"))
+  :group "RSpec"
+  "l" ("Extract let"        ruby-refactor-extract-to-let)
+  "s" ("Run associated spec" rspec-verify)
+  "m" ("Run method spec"     rspec-verify-method)
+  "r" ("Rerun last spec"     rspec-rerun)
+  "f" ("Run last failed spec" rspec-run-last-failed)
 
-                 "REPL"
-                 (("I" inf-ruby "inf-ruby"))
+  :group "REPL"
+  "I" ("inf-ruby" inf-ruby)
 
-                 "Other"
-                 (("j" dumb-jump-go       "Dumb Jump")
-                  ("o" origami-hydra/body "Origami")))))
-    (eval `(major-mode-hydra-define enh-ruby-mode (:separator "-" :quit-key "q" :title (concat (nerd-icons-mdicon "nf-md-language_ruby") " Ruby commands"))
-             (,@heads)))
-    (eval `(major-mode-hydra-define ruby-ts-mode  (:separator "-" :quit-key "q" :title (concat (nerd-icons-mdicon "nf-md-language_ruby") " Ruby commands"))
-             (,@heads)))))
+  :group "Other"
+  "j" ("Dumb Jump" dumb-jump-go)
+  "o" ("Origami menu" kp/origami-popup))
+
+(my/keymap-popup-define kp/enh-ruby-mode
+  :description "Ruby"
+  :group "Edit"
+  "{" ("Toggle block"       enh-ruby-toggle-block)
+  "e" ("Insert end"        enh-ruby-insert-end)
+  "p" ("Add param"         ruby-refactor-add-parameter)
+  "i" ("if/unless block"   ruby-refactor-convert-post-condition)
+
+  :group "Extract to"
+  "M" ("method"    ruby-refactor-extract-to-method)
+  "V" ("local var" ruby-refactor-extract-local-variable)
+  "C" ("constant"  ruby-refactor-extract-constant)
+
+  :group "RSpec"
+  "l" ("Extract let"        ruby-refactor-extract-to-let)
+  "s" ("Run associated spec" rspec-verify)
+  "m" ("Run method spec"     rspec-verify-method)
+  "r" ("Rerun last spec"     rspec-rerun)
+  "f" ("Run last failed spec" rspec-run-last-failed)
+
+  :group "REPL"
+  "I" ("inf-ruby" inf-ruby)
+
+  :group "Other"
+  "j" ("Dumb Jump" dumb-jump-go)
+  "o" ("Origami menu" kp/origami-popup))
 #+end_src
 
 | Key | 効果                                                                        |
@@ -7353,6 +7445,9 @@ scss を使う上での設定をここではまとめている。
 
 ELPA に登録されているので package-install でもいける
 *** scss-mode
+:PROPERTIES:
+:ID:       c2d19ae1-9bfe-42fe-8749-e5918fc934c6
+:END:
 scss-mode は Emacs 組込みの css-mode の中で定義されているメジャーモード。
 なのでインストール不要で使えるし
 ~.scss~ という拡張子なら自動的に scss-mode で開いてくれるようになっている。
@@ -7467,10 +7562,10 @@ scss を使う上で hook を使って色々有効化したりしている。
 設定しているけど使ってないなあ……。
 
 #+begin_src emacs-lisp :tangle inits/40-scss.el
-(with-eval-after-load 'major-mode-hydra
-  (major-mode-hydra-define scss-mode (:quit-key "q" :title (concat (all-the-icons-alltheicon "css3") " CSS"))
-    ("Edit"
-     (("v" my/replace-var "replace-var")))))
+(my/keymap-popup-define kp/scss-mode
+  :description "CSS"
+  :group "Edit"
+  "v" ("Replace var" my/replace-var))
 #+end_src
 
 | Key | 効果                                                                          |
@@ -7981,7 +8076,7 @@ https://github.com/AdamNiederer/vue-mode/blob/031edd1f97db6e7d8d6c295c0e6d58dd12
 #+end_src
 
 見ての透り rainbow-mode と flycheck-checker の設定ぐらいしかしてない。
-[[*scss-mode][scss-mode]] の方ではもう少し手を入れているので
+[[id:c2d19ae1-9bfe-42fe-8749-e5918fc934c6][scss-mode]] の方ではもう少し手を入れているので
 同じようなのをここに反映してもいいかもしれない。
 
 もしくは設定を統合するという手もあるかも。
@@ -8011,10 +8106,10 @@ https://github.com/AdamNiederer/vue-mode/blob/031edd1f97db6e7d8d6c295c0e6d58dd12
 これもろくに設定してないし、ろくに使ってないもいないが、一応設定自体はある。
 
 #+begin_src emacs-lisp :tangle inits/41-vue.el
-(with-eval-after-load 'major-mode-hydra
-  (major-mode-hydra-define css-mode (:quit-key "q" :title (concat (all-the-icons-alltheicon "css3") " CSS"))
-    ("Edit"
-     (("v" my/replace-var "replace-var")))))
+(my/keymap-popup-define kp/css-mode
+  :description "CSS"
+  :group "Edit"
+  "v" ("replace-var" my/replace-var))
 #+end_src
 
 | Key | 効果                                                                          |
@@ -8176,6 +8271,17 @@ Codex でいつも read-only で動かしているので、その設定だけ入
 (setopt agent-shell-openai-codex-environment '("INITIAL_AGENT_MODE=read-only"))
 (setopt agent-shell-openai-default-session-mode-id "read-only")
 #+end_src
+*** キーバインド
+keymap-popup を使って keybind を定義している
+
+#+begin_src emacs-lisp :tangle inits/50-agent-shell.el
+(my/keymap-popup-define kp/agent-shell-mode
+  :description "Agent Shell"
+  :group "Operation"
+  "!" ("Abort" agent-shell-abort)
+  "c" ("Clear" agent-shell-clear-buffer)
+  "r" ("Restart" agent-shell-restart))
+#+end_src
 ** aidermacs
 :PROPERTIES:
 :ID:       f4971222-a485-42ab-9035-26c5724a64ff
@@ -8219,14 +8325,13 @@ el-get にはレシピがないので自前で用意している
 (setopt aidermacs-default-model "gemini-2.5-pro")
 #+end_src
 *** キーバインド
-ひとまず major-mode-hydra で aidermacs の transient menu を表示できるようにしている。
+ひとまず keymap-popup で aidermacs の transient menu を表示できるようにしている。
 
 #+begin_src emacs-lisp :tangle inits/50-aidermacs.el
-(with-eval-after-load 'major-mode-hydra
-  (major-mode-hydra-define aidermacs-comint-mode
-    (:foreign-keys warn :title "Aidermacs" :quit-key "q" :color blue :separator "-")
-    ("Common"
-     (("m" aidermacs-transient-menu "Menu")))))
+(my/keymap-popup-define kp/aidermacs-comint-mode
+  :description "Aidermacs"
+  :group "Common"
+  "m" ("Menu" aidermacs-transient-menu))
 #+end_src
 
 直接 transient menu を出せるとその方が良さそうだけど、今はこれでお茶を濁す
@@ -8314,83 +8419,80 @@ el-get 本体にはレシピがないので自前で用意。
 #+end_src
 *** キーバインド
 デフォルトで transient を用いたキーバインドが定義されているけど
-自分は Hydra が好きなので pretty-hydra/major-mode-hydra を使って
-少しだけ Hydra で calibredb のコマンドを叩けるようにしている
+自分は keymap-popup が好きなのでそれを使って
+少しだけ calibredb のコマンドを叩けるようにしている
 
 #+begin_src emacs-lisp :tangle inits/50-calibredb.el
-(with-eval-after-load 'pretty-hydra
-  (pretty-hydra-define calibredb-filter-hydra (:separator "-" :exit t :quit-key "q" :title (concat (all-the-icons-material "filter_list") " calibredb filter"))
-    ("by"
-     (("t" calibredb-filter-by-tag           "Tag")
-      ("a" calibredb-filter-by-author-sort   "Author")
-      ("f" calibredb-filter-by-book-format   "Format")
-      ("d" calibredb-filter-by-last_modified "Updated at")
-      ("v" calibredb-virtual-library-list    "Virtual Library")
-      ("l" calibredb-library-list            "Library"))
+(my/keymap-popup-define kp/calibredb-filter
+  :description "CalibreDB Filter"
+  :group "by"
+  "t" ("Tag"             calibredb-filter-by-tag)
+  "a" ("Author"          calibredb-filter-by-author-sort)
+  "f" ("Format"          calibredb-filter-by-book-format)
+  "d" ("Updated at"      calibredb-filter-by-last_modified)
+  "v" ("Virtual Library" calibredb-virtual-library-list)
+  "l" ("Library"         calibredb-library-list)
 
-    "Other"
-    (("R" calibredb-search-clear-filter "Reset"))))
+  :group "Other"
+  "R" ("Reset"         calibredb-search-clear-filter))
 
-  (pretty-hydra-define calibredb-sort-hydra (:separator "-" :exit t :quit-key "q" :title (concat (all-the-icons-material "book") " calibredb sort"))
-    ("by"
-     (("i" calibredb-sort-by-id       "Id")
-      ("t" calibredb-sort-by-title    "Title")
-      ("f" calibredb-sort-by-format   "Format")
-      ("a" calibredb-sort-by-author   "Author")
-      ("d" calibredb-sort-by-date     "Created at")
-      ("p" calibredb-sort-by-pubdate  "Published at")
-      ("T" calibredb-sort-by-tag      "Tag")
-      ("s" calibredb-sort-by-size     "Size")
-      ("l" calibredb-sort-by-language "Language")
-      ;; 関数を定義したりしたら恐らく以下でも検索可能
-      ;; author_sort, cover, isbn, last_modified, publisher, rating, series, seried_index, template, uuid)
-     )
+(my/keymap-popup-define kp/calibredb-sort
+  :description "CalibreDB Sort"
+  :group "by"
+  "i" ("Id"        calibredb-sort-by-id)
+  "t" ("Title"     calibredb-sort-by-title)
+  "f" ("Format"    calibredb-sort-by-format)
+  "a" ("Author"    calibredb-sort-by-author)
+  "d" ("Created at" calibredb-sort-by-date)
+  "p" ("Published at" calibredb-sort-by-pubdate)
+  "T" ("Tag"       calibredb-sort-by-tag)
+  "s" ("Size"      calibredb-sort-by-size)
+  "l" ("Language"  calibredb-sort-by-language)
+  ;; 関数を定義したりしたら恐らく以下でも検索可能
+  ;; author_sort, cover, isbn, last_modified, publisher, rating, series, seried_index, template, uuid)
+  )
 
-    "ASC/DESC"
-    (("z" calibredb-toggle-order "Toggle"))))
+(my/keymap-popup-define kp/calibredb-metadata
+  :description "CalibreDB Metadata"
+  :group "Set"
+  "t" ("Title"       calibredb-set-metadata--title)
+  "g" ("Tags"        calibredb-set-metadata--tags)
+  "a" ("Author sort" calibredb-set-metadata--author_sort)
+  "A" ("Authors"     calibredb-set-metadata--authors)
+  "c" ("Comments"    calibredb-set-metadata--comments)
 
-  (pretty-hydra-define calibredb-metadata-hydra (:separator "-" :exit t :quit-key "q" :title (concat (all-the-icons-material "book") " calibredb metadata"))
-    ("Set"
-     (("t" calibredb-set-metadata--title       "Title")
-      ("g" calibredb-set-metadata--tags        "Tags")
-      ("a" calibredb-set-metadata--author_sort "Author sort")
-      ("A" calibredb-set-metadata--authors     "Authors")
-      ("c" calibredb-set-metadata--comments    "comments"))
+  :group "Fetch"
+  "A" ("Author/Title" calibredb-fetch-and-set-metadata-by-author-and-title)
+  "I" ("ISBN"         calibredb-fetch-and-set-metadata-by-isbn)
+  "D" ("ID"           calibredb-fetch-and-set-metadata-by-id)
 
-     "Fetch"
-     (("A" calibredb-fetch-and-set-metadata-by-author-and-title "Author/Title")
-      ("I" calibredb-fetch-and-set-metadata-by-isbn             "ISBN")
-      ("D" calibredb-fetch-and-set-metadata-by-id               "ID"))
+  :group "Other"
+  "." ("Dispatch"     calibredb-set-metadata-dispatch))
 
-     "Other"
-     (("." calibredb-set-metadata-dispatch "Dispatch"))))
+(my/keymap-popup-define kp/calibredb-search-mode
+  :description "CalibreDB Search Mode"
+  :group "File/Dir"
+  "a" ("Add"     calibredb-add)
+  "A" ("Add Dir" calibredb-add-dir)
+  "c" ("Clone"   calibredb-clone)
+  "r" ("Remove"  calibre-remove)
 
-  (major-mode-hydra-define calibredb-search-mode (:separator "-" :quit-key "q" :title (concat (all-the-icons-material "book") " calibredb-search"))
-    ("File/Dir"
-     (("a" calibredb-add     "Add")
-      ("A" calibredb-add-dir "Add dir")
-      ("c" calibredb-clone   "Clone")
-      ("r" calibre-remove    "Remove"))
+  :group "Nav"
+  "RET" ("Show" calibredb-view)
+  "o"   ("Open" calibredb-open-file-with-default-tool)
 
-     "Nav"
-     (("RET" calibredb-view "Show")
-      ("o"   calibredb-open-file-with-default-tool "Open")
-      ;; This feature only support macOS
-      ;; ("SPC" calibredb-quick-look "Quick")
-      )
+  :group "Index"
+  "f" ("Filter" kp/calibredb-filter-popup)
+  "s" ("Sort"   kp/calibredb-sort-popup)
+  "/" ("Live"   calibredb-search-live-filter)
 
-     "Index"
-     (("f" calibredb-filter-hydra/body "Filter")
-      ("s" calibredb-sort-hydra/body "Sort")
-      ("/" calibredb-search-live-filter "Live"))
+  :group "Virtual Library"
+  "l" ("List" calibredb-virtual-library-list)
+  "N" ("Next" calibredb-virtual-library-next)
+  "P" ("Prev" calibredb-virtual-library-previous)
 
-     "Virtual Library"
-     (("l" calibredb-virtual-library-list     "List")
-      ("N" calibredb-virtual-library-next     "Next")
-      ("P" calibredb-virtual-library-previous "Prev"))
-
-     "Other"
-     (("M" calibredb-metadata-hydra/body "Metadata")))))
+  :group "Other"
+  "M" ("Metadata" kp/calibredb-metadata-popup))
 #+end_src
 ** chatgpt-shell
 :PROPERTIES:
@@ -8577,24 +8679,28 @@ kibela-note-show でバッファを開く"
 :ID:       b6bf2676-a708-407e-9e20-bd95720c836a
 :END:
 
-各コマンドは Hydra で起動するように設定している。
+各コマンドは keymap-popup で起動するように設定している。
 しれっと ivy-kibela のコマンドも混ぜちゃってるけど、
 使う分にはこの方がやりやすい。
 
 #+begin_src emacs-lisp :tangle inits/83-kibela.el
-(pretty-hydra-define kibela-hydra (:separator "-" :title "Kibela" :foreign-key warn :quit-key "q" :exit t)
-  ("ivy"
-   (("r" ivy-kibela-recent "Recent")
-    ("R" ivy-kibela-recent-browsing-notes "Recent brwosing notes")
-    ("S" ivy-kibela-search "Search"))
-   "Group"
-   (("g" kibela-group-notes "notes"))
-   "Note"
-   (("n" kibela-note-new "New")
-    ("s" my/kibela-show-recent-note "Show")
-    ("t" kibela-note-new-from-template "From template"))
-   "Team"
-   (("x" kibela-switch-team "Swtich"))))
+(my/keymap-popup-define kp/kibela
+  :description "Kibela"
+  :group "Ivy"
+  "r" ("Recent" ivy-kibela-recent)
+  "R" ("Recent brwosing notes" ivy-kibela-recent-browsing)
+  "S" ("Search" ivy-kibela-search)
+
+  :group "Group"
+  "g" ("Group notes" kibela-group-notes)
+
+  :group "Note"
+  "n" ("New" kibela-note-new)
+  "s" ("Show" my/kibela-show-recent-note)
+  "t" ("From template" kibela-note-new-from-template)
+
+  :group "Team"
+  "x" ("Swtich" kibela-switch-team))
 #+end_src
 
 ** emacs-w3m
@@ -9730,15 +9836,15 @@ rg.el には [[id:acdfb708-1ada-430c-a500-715f0cc978aa][wgrep]] と連携する�
 #+end_src
 *** キーバインド
 transient があるのでほぼ用意する必要はないけど
-最初の起動メニューのキーが覚えられないのでとりあえずそれを定義している。
+最初の起動メニューのキーが覚えられないのでとりあえずそれを keymap-popup で定義している。
 また、上で設定した wgrep も呼び出せるようにしている
 
 #+begin_src emacs-lisp :tangle inits/20-rg.el
-(with-eval-after-load 'major-mode-hydra
-  (major-mode-hydra-define rg-mode (:separator "-" :quit-key "q" :title "rg-mode")
-    ("General"
-     (("m" rg-menu                    "Transient menu")
-      ("w" wgrep-change-to-wgrep-mode "Wgrep")))))
+(my/keymap-popup-define kp/rg-mode
+  :description "rg-mode"
+  :group "general"
+  "m" ("Transient Menu" rg-menu)
+  "w" ("Wgrep" wgrep-change-to-wgrep-mode))
 #+end_src
 ** todoist
 :PROPERTIES:
@@ -11660,27 +11766,21 @@ nil だと移動先候補PATHの最後の部分しか表示されないので
 :ID:       c3b270b0-69dc-4ea0-a813-ef94ac879d8c
 :END:
 キーバインドは覚えられないので、
-いつも通り [[https://github.com/jerrypnz/major-mode-hydra.el#pretty-hydra][pretty-hydra]] で Hydra のやつを用意している
+keymap-popup の定義を用意している
 
 #+begin_src emacs-lisp :tangle inits/61-org-trello.el
-(with-eval-after-load 'pretty-hydra
-  (pretty-hydra-define
-    org-trello-hydra
-    (:separator "-"
-                :color teal
-                :foreign-key warn
-                :title (concat (all-the-icons-faicon "trello") "  Org Trello commands")
-                :quit-key "q")
-    ("Install"
-     (("i" org-trello-install-board-metadata "Board metadata")
-      ("I" org-trello-install-key-and-token "Setup"))
+(my/keymap-popup-define kp/org-trello
+  :description "Org Trello"
+  :group "Install"
+  "i" ("Board metadata" org-trello-install-board-metadata)
+  "I" ("Setup" org-trello-install-key-and-token)
 
-     "Sync"
-     (("s" my/org-trello-fetch-buffer "← Trello")
-      ("S" org-trello-sync-buffer "→ Trello"))
+  :group "Sync"
+  "s" ("← Trello" my/org-trello-fetch-buffer)
+  "S" ("→ Trello" org-trello-sync-buffer)
 
-     "Other"
-     (("V" org-trello-version "Version")))))
+  :group "Other"
+  "V" ("Version" org-trello-version))
 #+end_src
 
 | Key | 効果                                 |
@@ -11907,24 +12007,18 @@ org フォルダの下に roam というフォルダを掘ってその中だけ�
 #+end_src
 *** キーバインド
 
-とりあえず忘れても使えるように pretty-hydra で操作できるように設定している
+とりあえず忘れても使えるように keymap-popup で操作できるように設定している
 
 #+begin_src emacs-lisp :tangle inits/65-org-roam.el
-(with-eval-after-load 'pretty-hydra
-  (pretty-hydra-define
-    org-roam-hydra
-    (:separator "-"
-                :color teal
-                :foreign-key warn
-                :title (concat (all-the-icons-material "graphic_eq") " Roam")
-                :quit-key "q")
-    ("Node"
-     (("f" org-roam-node-find "Find")
-      ("r" org-roam-node-random "Random"))
+(my/keymap-popup-define kp/org-roam
+  :description "Org Roam"
+  :group "Node"
+  "f" ("Find"   org-roam-node-find)
+  "r" ("Random" org-roam-node-random)
 
-     "DB"
-     (("S" org-roam-db-sync "Sync")
-      ("C" org-roam-db-clear-all "Clear")))))
+  :group "DB"
+  "S" ("Sync"  org-roam-db-sync)
+  "C" ("Clear" org-roam-db-clear-all))
 #+end_src
 ** org-reviews                                                     :NoExport:
 *** 概要
@@ -12496,156 +12590,151 @@ Hydra を定義しておくことで様々なキーバインドを忘れるこ�
 :PROPERTIES:
 :ID:       29ba7be1-0c28-442f-b4d0-cc534299f27e
 :END:
-major-mode-hydra で、org-mode のファイルを開いている時によく使いそうなコマンドのキーバインドを定義している
+keymap-popup で、org-mode のファイルを開いている時によく使いそうなコマンドのキーバインドを定義している
 
 #+begin_src emacs-lisp :tangle inits/69-org-mode-hydra.el
-(with-eval-after-load 'major-mode-hydra
-  (major-mode-hydra-define org-mode (:separator "-" :quit-key "q" :title (concat (all-the-icons-fileicon "org") " Org commands"))
-    ("Navigation"
-     (("H" counsel-outline        "Outline")
-      ("B" org-mark-ring-goto     "Back link")
-      ("," org-cycle-agenda-files "Agenda Cycle"))
+(my/keymap-popup-define kp/org-mode
+  :description "Org Mode"
+  :group "Navigation"
+  "H" ("Outline"        counsel-outline)
+  "B" ("Back link"      org-mark-ring-goto)
+  "," ("Agenda Cycle"   org-cycle-agenda-files)
 
-     "Insert"
-     (("l" org-insert-link                     "Link")
-      ("T" org-insert-todo-heading             "Todo")
-      ("h" org-insert-heading-respect-content  "Heading")
-      ("P" org-set-property                    "Property")
-      ("." org-time-stamp                      "Timestamp")
-      ("!" org-time-stamp-inactive             "Timestamp(inactive)")
-      ("S" org-insert-structure-template       "Snippet"))
+  :group "Insert"
+  "l" ("Link"           org-insert-link)
+  "T" ("Todo"           org-insert-todo-heading)
+  "h" ("Heading"        org-insert-heading-respect-content)
+  "P" ("Property"       org-set-property)
+  "." ("Timestamp"      org-time-stamp)
+  "!" ("Timestamp(inactive)" org-time-stamp-inactive)
+  "S" ("Snippet"        org-insert-structure-template)
 
-     "Edit"
-     (("a" org-archive-subtree  "Archive")
-      ("r" org-refile           "Refile")
-      ("'" org-edit-special     "Edit")
-      ("Q" org-set-tags-command "Tag"))
+  :group "Edit"
+  "a" ("Archive"        org-archive-subtree)
+  "r" ("Refile"         org-refile)
+  "'" ("Edit"           org-edit-special)
+  "Q" ("Tag"            org-set-tags-command)
 
-     "View"
-     (("N" org-toggle-narrow-to-subtree "Toggle Subtree")
-      ("C" org-columns                  "Columns")
-      ("O" org-global-cycle             "Toggle open")
-      ("D" my/org-clock-toggle-display  "Toggle Display"))
+  :group "View"
+  "N" ("Toggle Subtree" org-toggle-narrow-to-subtree)
+  "C" ("Columns"        org-columns)
+  "o" ("Toggle open"    org-global-cycle)
+  "D" ("Toggle Display" my/org-clock-toggle-display)
 
-     "Task"
-     (("s" org-schedule         "Schedule")
-      ("d" org-deadline         "Deadline")
-      ("t" my/org-todo          "TODO state")
-      ("c" org-toggle-checkbox  "Toggle checkbox")
-      ("I" org-clock-in         "Clock In")
-      ("O" org-clock-out        "Clock Out")
-      ("E" org-set-effort       "Effort")
-      ("R" org-clock-report     "Report")
-      ("p" org-pomodoro         "Pomodoro"))
+  :group "Task"
+  "s" ("Schedule"       org-schedule)
+  "d" ("Deadline"       org-deadline)
+  "t" ("TODO state"     my/org-todo)
+  "c" ("Toggle checkbox" org-toggle-checkbox)
+  "I" ("Clock In"       org-clock-in)
+  "O" ("Clock Out"      org-clock-out)
+  "E" ("Effort"         org-set-effort)
+  "R" ("Report"         org-clock-report)
+  "p" ("Pomodoro"       org-pomodoro)
 
-     "Babel"
-     (("e" org-babel-confirm-evaluate "Eval")
-      ("x" org-babel-tangle "Export SRC"))
+  :group "Babel"
+  "e" ("Eval"           org-babel-confirm-evaluate)
+  "x" ("Export SRC"     org-babel-tangle)
 
-     "Trello"
-     (("K" org-trello-mode "On/Off" :toggle org-trello-mode)
-      ("k" (if org-trello-mode
-               (org-trello-hydra/body)
-             (message "org-trello-mode is not enabled")) "Menu"))))
+  ;; FIXME: org-trello の設定はエラーになるのと、最近使ってないので後回し
+  ;; :group "Trello"
+  ;; "K" ((kp/toggle-description
+  ;;       "Org Trello"
+  ;;       'org-trello-mode)
+  ;;      org-trello-mode)
+  ;; "k" ("Menu" (if org-trello-mode
+  ;;                 (kp/org-trello-popup)
+  ;;               (message "org-trello-mode is not enabled")))
+  )
 
-  (major-mode-hydra-define org-agenda-mode (:separator "-" :quit-key "q" :title (concat (all-the-icons-octicon "calendar") " Agenda commands"))
-    ("Edit"
-     (("a" org-agenda-archive  "Archive")
-      ("r" org-agenda-refile   "Refile")
-      ("t" org-agenda-todo     "TODO")
-      ("Q" org-agenda-set-tags "Tag")
-      ("s" org-agenda-schedule "Schedule")
-      ("d" org-agenda-deadline "Deadline"))
+(my/keymap-popup-define kp/org-agenda-mode
+  :description "Org Agenda"
+  :group "Edit"
+  "a" ("Archive"  org-agenda-archive)
+  "r" ("Refile"   org-agenda-refile)
+  "t" ("TODO"     org-agenda-todo)
+  "Q" ("Tag"      org-agenda-set-tags)
+  "s" ("Schedule" org-agenda-schedule)
+  "d" ("Deadline" org-agenda-deadline)
 
-     "Filter"
-     (("C" org-agenda-filter-by-category     "Category")
-      ("T" org-agenda-filter-by-tag          "Tag")
-      ("H" org-agenda-filter-by-top-headline "Headline")
-      ("E" org-agenda-filter-by-effort       "Effort")
-      ("R" org-agenda-filter-by-regex        "Regex")
-      ("z" org-agenda-filter-remove-all      "Clear"))
+  :group "Filter"
+  "C" ("Category"     org-agenda-filter-by-category)
+  "T" ("Tag"          org-agenda-filter-by-tag)
+  "H" ("Headline"     org-agenda-filter-by-top-headline)
+  "E" ("Effort"       org-agenda-filter-by-effort)
+  "R" ("Regex"        org-agenda-filter-by-regex)
+  "z" ("Clear"        org-agenda-filter-remove-all)
 
-     "Priority"
-     ((">" org-agenda-priority-up   "Up")
-      ("<" org-agenda-priority-down "Down")
-      ("," org-agenda-priority      "Set"))
+  :group "Priority"
+  ">" ("Up"   org-agenda-priority-up)
+  "<" ("Down" org-agenda-priority-down)
+  "," ("Set"  org-agenda-priority)
 
-     "Clock"
-     (("i" org-agenda-clock-in     "In")
-      ("o" org-agenda-clock-out    "Out")
-      ("p" org-pomodoro            "Pomodoro")
-      ("e" org-agenda-set-effort   "Set Effort")
-      ("g" org-agenda-clock-goto   "Go to")
-      ("x" org-agenda-clock-cancel "Cancel")))))
+  :group "Clock"
+  "i" ("In"         org-agenda-clock-in)
+  "o" ("Out"        org-agenda-clock-out)
+  "p" ("Pomodoro"   org-pomodoro)
+  "e" ("Set Effort" org-agenda-set-effort)
+  "g" ("Go to"      org-agenda-clock-goto)
+  "x" ("Cancel"     org-agenda-clock-cancel))
 #+end_src
 
-合わせて agenda 用の major-mode-hydra も定義しているが、
+合わせて agenda 用の keymap-popup も定義しているが、
 こちらは情報をまだまとめていない……。
 *** 検索用 Hydra
 :PROPERTIES:
 :ID:       71a3d529-c616-466f-aa6f-0245a20ff2e7
 :END:
-pretty-hydra を使って org のドキュメントを検索するための各コマンドを叩けるようにしている。
-これは後述の ~global-org-hydra~ から呼び出す想定である
+keymap-popup を使って org のドキュメントを検索するための各コマンドを叩けるようにしている。
+これは後述の ~kp/global-org~ から呼び出す想定である
 
 #+begin_src emacs-lisp :tangle inits/69-org-mode-hydra.el
-(with-eval-after-load 'pretty-hydra
-  (pretty-hydra-define
-    org-search-hydra
-    ( :separator "-"
-      :color teal
-      :foreign-key warn
-      :title (concat (nerd-icons-mdicon "nf-md-note_search") " Org Search")
-      :quit-key "q")
-    ("Heading"
-     (("h" org-search-view                  "Heading")
-      ("o" counsel-org-goto-all             "Outline"))
-     "RipGrep"
-     (("j" my/org-search-string-in-journals "Journal")
-      ("/" my/org-search-string             "All")
-      ("P" my/org-search-in-pointers        "Pointers")))))
+(my/keymap-popup-define kp/org-search
+  :description "Org Search"
+  :group "Heading"
+  "h" ("Heading" org-search-view)
+  "o" ("Outline" counsel-org-goto-all)
+
+  :group "RipGrep"
+  "j" ("Journal"  my/org-search-string-in-journals)
+  "/" ("All"      my/org-search-string)
+  "P" ("Pointers" my/org-search-in-pointers))
 #+end_src
-*** Global な Hydra
+*** Global な keymap-popup
 :PROPERTIES:
 :ID:       85c76d3b-7cdd-435b-839f-53693e69fa1b
 :END:
-pretty-hydra を使って Global に使える org-mode のコマンドを叩けるようにしている
+keymap-popup を使って Global に使える org-mode のコマンドを叩けるようにしている
 
 #+begin_src emacs-lisp :tangle inits/69-org-mode-hydra.el
-(with-eval-after-load 'pretty-hydra
-  (pretty-hydra-define
-    global-org-hydra
-    (:separator "-"
-                :color teal
-                :foreign-key warn
-                :title (concat (all-the-icons-fileicon "org") " Global Org commands")
-                :quit-key "q")
-    ("Main"
-     (("a" org-agenda                 "Agenda")
-      ("c" counsel-org-capture        "Capture")
-      ("l" org-store-link             "Store link")
-      ("J" org-journal-new-entry      "Journal")
-      ("R" my/org-reviews-execute     "Review")
-      ("t" my/org-tags-view-only-todo "Tagged Todo")
-      ("/" org-search-hydra/body      "Search"))
+(my/keymap-popup-define kp/global-org
+  :description "Global Org"
+  :group "Main"
+  "a" ("Agenda" org-agenda)
+  "c" ("Capture" counsel-org-capture)
+  "l" ("Store link" org-store-link)
+  "J" ("Journal" org-journal-new-entry)
+  "R" ("Review" my/org-reviews-execute)
+  "t" ("Tagged Todo" my/org-tags-view-only-todo)
+  "/" ("Search" kp/org-search-popup)
 
-     "Calendar"
-     (("F" org-gcal-fetch "Fetch Calendar")
-      ("C" my/open-calendar "Calendar")
-      ("A" my/org-refresh-appt "Appt"))
+  :group "Calendar"
+  "F" ("Fetch Calendar" org-gcal-fetch)
+  "C" ("Calendar" my/open-calendar)
+  "A" ("Refresh Appt" my/org-refresh-appt)
 
-     "Clock"
-     (("i" org-clock-in       "In")
-      ("o" org-clock-out      "Out")
-      ("r" org-clock-in-last  "Restart")
-      ("x" org-clock-cancel   "Cancel")
-      ("j" org-clock-goto     "Goto"))
+  :group "Clock"
+  "i" ("Clock In" org-clock-in)
+  "o" ("Clock Out" org-clock-out)
+  "r" ("Restart" org-clock-in-last)
+  "x" ("Cancel" org-clock-cancel)
+  "j" ("Goto" org-clock-goto)
 
-     "Roam"
-     ((";" org-roam-hydra/body "Menu"))
+  :group "Roam"
+  ";" ("Menu" kp/org-roam-popup)
 
-     "Pomodoro"
-     (("p" org-pomodoro "Pomodoro")))))
+  :group "Pomodoro"
+  "p" ("Pomodoro" org-pomodoro))
 #+end_src
 
 *** その他

@@ -5,7 +5,9 @@ draft = false
 
 ## 概要 {#概要}
 
-Ruby のコードを編集する上での設定をここには書いている。別の箇所で [rspec-mode]({{< relref "rspec-mode" >}}) などの設定も書いているのでいつか記述場所を統合した方が良さそうな気もする
+Ruby のコードを編集する上での設定をここには書いている。
+別の箇所で [rspec-mode]({{< relref "rspec-mode" >}}) などの設定も書いているので
+いつか記述場所を統合した方が良さそうな気もする
 
 
 ## rbenv.el {#rbenv-dot-el}
@@ -25,7 +27,9 @@ Emacs 上でもそれが使えるように [rbenv.el](https://github.com/senny/r
 
 ### 有効化 {#有効化}
 
-そして global に有効化している。というか global じゃない有効化ってあるのかなってのと、あるとしても意味があるのかな的な。
+そして global に有効化している。
+というか global じゃない有効化ってあるのかなってのと、
+あるとしても意味があるのかな的な。
 
 ```emacs-lisp
 (global-rbenv-mode)
@@ -44,7 +48,8 @@ Emacs 上でもそれが使えるように [rbenv.el](https://github.com/senny/r
 (el-get-bundle bundler)
 ```
 
-これ以外は特に設定していない。いずれ Ruby 用の Hydra に設定を突っ込む。
+これ以外は特に設定していない。
+いずれ Ruby 用の Hydra に設定を突っ込む。
 
 
 ## yard-mode {#yard-mode}
@@ -61,7 +66,8 @@ Emacs 上でもそれが使えるように [rbenv.el](https://github.com/senny/r
 
 ## ruby-refactor {#ruby-refactor}
 
-メソッド切り出しとかの機能を提供してくれるパッケージ。まだちゃんと試してないけど便利かもということでとりあえず入れてみている。
+メソッド切り出しとかの機能を提供してくれるパッケージ。
+まだちゃんと試してないけど便利かもということでとりあえず入れてみている。
 
 
 ### インストール {#インストール}
@@ -88,7 +94,9 @@ Emacs 上でもそれが使えるように [rbenv.el](https://github.com/senny/r
 
 ## enh-ruby-mode {#enh-ruby-mode}
 
-メジャーモードは [enhanced-ruby-mode](https://github.com/zenspider/enhanced-ruby-mode) を利用している。が、最近は `ruby-mode` の方がやっぱり良いみたいな話もどこかで見た気がするので戻ってみるのも手かもしれないと思っている。
+メジャーモードは [enhanced-ruby-mode](https://github.com/zenspider/enhanced-ruby-mode) を利用している。
+が、最近は `ruby-mode` の方がやっぱり良いみたいな話もどこかで見た気がするので
+戻ってみるのも手かもしれないと思っている。
 
 といいながら今は `ruby-ts-mode` も検証しているので、
 `enh-ruby-mode` 向けの設定に `ruby-ts-mode` の設定も混ぜている
@@ -121,11 +129,14 @@ enh-ruby-mode が読み込まれた後に setq で以下のように設定され
 `enh-ruby-add-encoding-comment-on-save` を nil にすることで
 encoding 設定のマジックコメントが入らないようにしている。
 
-これは昔は有効にしておいた方が良かったけど最近の Ruby では設定しなくても UTF-8 が前提になるからむしろ無い方が良いというお話だったはず。
+これは昔は有効にしておいた方が良かったけど
+最近の Ruby では設定しなくても UTF-8 が前提になるから
+むしろ無い方が良いというお話だったはず。
 
 そういう状況に変わったのも大分前なので詳細は忘れた。
 
-ただとりあえず [最新の enhanced-ruby-mode](https://github.com/zenspider/enhanced-ruby-mode/blob/e960bf941d9fa9d92eabf7c03a8bbb51ba1ac453/enh-ruby-mode.el#L74) を見るとデフォルトが nil なのでわざわざ設定しなくて良さそう。
+ただとりあえず [最新の enhanced-ruby-mode](https://github.com/zenspider/enhanced-ruby-mode/blob/e960bf941d9fa9d92eabf7c03a8bbb51ba1ac453/enh-ruby-mode.el#L74) を見るとデフォルトが nil なので
+わざわざ設定しなくて良さそう。
 
 
 #### インデントの調整 {#インデントの調整}
@@ -151,10 +162,12 @@ hoge = {
 
 #### インデントの切替 {#インデントの切替}
 
-インデントを深くしたくないといいつつ、全然それができないのも困りそうなので
+インデントを深くしたくないといいつつ、
+全然それができないのも困りそうなので
 `enh-ruby-bounce-deep-indent` を t に設定してタブを押すごとに切り替わるようにしている。
 
-ところでデフォルトで深い方になってるような気がするので今度設定の見直しした方が良さそう。
+ところでデフォルトで深い方になってるような気がするので
+今度設定の見直しした方が良さそう。
 
 
 ### hook {#hook}
@@ -209,7 +222,8 @@ hook 用の関数で補完などの機能を有効にしている
 ### SKK の調整 {#skk-の調整}
 
 `enh-ruby-mode` を `context-skk-programming-mode` に追加することで
-Ruby を使ってる時にコメント部分はクォートの外以外では自動的に日本語入力がオフになるようにしている
+Ruby を使ってる時にコメント部分はクォートの外以外では
+自動的に日本語入力がオフになるようにしている
 
 ```emacs-lisp
 (add-to-list 'context-skk-programming-mode 'enh-ruby-mode)
@@ -224,38 +238,63 @@ Ruby を使ってる時にコメント部分はクォートの外以外では自
 
 ### キーバインド {#キーバインド}
 
-キーバインドは覚えられないので [major-mode-hydra]({{< relref "hydra#major-mode-hydra-のインストール" >}}) でキーを定義している
+キーバインドは覚えられないので keymap-popup でキーを定義している。
+ruby-ts-mode と enh-ruby-mode で同じ設定だが、共通化できそうなのでどこかでやりたい
 
 ```emacs-lisp
-(with-eval-after-load 'major-mode-hydra
-  (let ((heads '("Ruby"
-                 (("{" enh-ruby-toggle-block               "Toggle block")
-                  ("e" enh-ruby-insert-end                 "Insert end")
-                  ("p" ruby-refactor-add-parameter         "Add param")
-                  ("i" ruby-refactor-convert-post-condition "if/unless block"))
+(my/keymap-popup-define kp/ruby-ts-mode
+  :description "Ruby"
+  :group "Edit"
+  "{" ("Toggle block"       enh-ruby-toggle-block)
+  "e" ("Insert end"        enh-ruby-insert-end)
+  "p" ("Add param"         ruby-refactor-add-parameter)
+  "i" ("if/unless block"   ruby-refactor-convert-post-condition)
 
-                 "Extract to"
-                 (("M" ruby-refactor-extract-to-method      "method")
-                  ("V" ruby-refactor-extract-local-variable "local variable")
-                  ("C" ruby-refactor-extract-constant       "constant"))
+  :group "Extract to"
+  "M" ("method"    ruby-refactor-extract-to-method)
+  "V" ("local var" ruby-refactor-extract-local-variable)
+  "C" ("constant"  ruby-refactor-extract-constant)
 
-                 "RSpec"
-                 (("l" ruby-refactor-extract-to-let "let")
-                  ("s" rspec-verify                 "Run associated spec")
-                  ("m" rspec-verify-method          "Run method spec")
-                  ("r" rspec-rerun                  "Rerun")
-                  ("f" rspec-run-last-failed        "Run last failed"))
+  :group "RSpec"
+  "l" ("Extract let"        ruby-refactor-extract-to-let)
+  "s" ("Run associated spec" rspec-verify)
+  "m" ("Run method spec"     rspec-verify-method)
+  "r" ("Rerun last spec"     rspec-rerun)
+  "f" ("Run last failed spec" rspec-run-last-failed)
 
-                 "REPL"
-                 (("I" inf-ruby "inf-ruby"))
+  :group "REPL"
+  "I" ("inf-ruby" inf-ruby)
 
-                 "Other"
-                 (("j" dumb-jump-go       "Dumb Jump")
-                  ("o" origami-hydra/body "Origami")))))
-    (eval `(major-mode-hydra-define enh-ruby-mode (:separator "-" :quit-key "q" :title (concat (nerd-icons-mdicon "nf-md-language_ruby") " Ruby commands"))
-             (,@heads)))
-    (eval `(major-mode-hydra-define ruby-ts-mode  (:separator "-" :quit-key "q" :title (concat (nerd-icons-mdicon "nf-md-language_ruby") " Ruby commands"))
-             (,@heads)))))
+  :group "Other"
+  "j" ("Dumb Jump" dumb-jump-go)
+  "o" ("Origami menu" kp/origami-popup))
+
+(my/keymap-popup-define kp/enh-ruby-mode
+  :description "Ruby"
+  :group "Edit"
+  "{" ("Toggle block"       enh-ruby-toggle-block)
+  "e" ("Insert end"        enh-ruby-insert-end)
+  "p" ("Add param"         ruby-refactor-add-parameter)
+  "i" ("if/unless block"   ruby-refactor-convert-post-condition)
+
+  :group "Extract to"
+  "M" ("method"    ruby-refactor-extract-to-method)
+  "V" ("local var" ruby-refactor-extract-local-variable)
+  "C" ("constant"  ruby-refactor-extract-constant)
+
+  :group "RSpec"
+  "l" ("Extract let"        ruby-refactor-extract-to-let)
+  "s" ("Run associated spec" rspec-verify)
+  "m" ("Run method spec"     rspec-verify-method)
+  "r" ("Rerun last spec"     rspec-rerun)
+  "f" ("Run last failed spec" rspec-run-last-failed)
+
+  :group "REPL"
+  "I" ("inf-ruby" inf-ruby)
+
+  :group "Other"
+  "j" ("Dumb Jump" dumb-jump-go)
+  "o" ("Origami menu" kp/origami-popup))
 ```
 
 | Key | 効果                                                |
@@ -290,7 +329,8 @@ YARD の文法をなかなか覚えられないのでとりあえず snippet を
 
 -  @param
 
-    YARD で一番使うけど params なのか param なのか分からなくなるやつ。というわけで真っ先に登録
+    YARD で一番使うけど params なのか param なのか分からなくなるやつ。
+    というわけで真っ先に登録
 
     ```text
     # key: #@p
@@ -334,7 +374,8 @@ YARD の文法をなかなか覚えられないのでとりあえず snippet を
 
 -  frozen_string_literal
 
-    frozen_string_literal のマジックコメントも使うことがあるけどよくスペルミスをするので入れておいている
+    frozen_string_literal のマジックコメントも使うことがあるけど
+    よくスペルミスをするので入れておいている
 
     ```text
     # -*- mode: snippet -*-

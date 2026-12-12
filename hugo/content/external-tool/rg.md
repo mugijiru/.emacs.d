@@ -30,9 +30,11 @@ el-get 本体にはレシピがないので自前で用意している。
 
 ## wgrep 連携の設定 {#wgrep-連携の設定}
 
-rg.el には [wgrep]({{< relref "wgrep" >}}) と連携するための wgrep-rg.el が付属しているので検索結果を直接編集して一括置換などができる。
+rg.el には [wgrep]({{< relref "wgrep" >}}) と連携するための wgrep-rg.el が付属しているので
+検索結果を直接編集して一括置換などができる。
 
-まず wgrep-rg から `wgrep-rg-setup` を autoload で呼び出すようにする。なんとなく `with-eval-after-load` で囲んでるが不要な気もする。
+まず wgrep-rg から `wgrep-rg-setup` を autoload で呼び出すようにする。
+なんとなく `with-eval-after-load` で囲んでるが不要な気もする。
 
 ```emacs-lisp
 (with-eval-after-load 'wgrep
@@ -51,12 +53,14 @@ rg.el には [wgrep]({{< relref "wgrep" >}}) と連携するための wgrep-rg.e
 
 ## キーバインド {#キーバインド}
 
-transient があるのでほぼ用意する必要はないけど最初の起動メニューのキーが覚えられないのでとりあえずそれを定義している。また、上で設定した wgrep も呼び出せるようにしている
+transient があるのでほぼ用意する必要はないけど
+最初の起動メニューのキーが覚えられないのでとりあえずそれを keymap-popup で定義している。
+また、上で設定した wgrep も呼び出せるようにしている
 
 ```emacs-lisp
-(with-eval-after-load 'major-mode-hydra
-  (major-mode-hydra-define rg-mode (:separator "-" :quit-key "q" :title "rg-mode")
-    ("General"
-     (("m" rg-menu                    "Transient menu")
-      ("w" wgrep-change-to-wgrep-mode "Wgrep")))))
+(my/keymap-popup-define kp/rg-mode
+  :description "rg-mode"
+  :group "general"
+  "m" ("Transient Menu" rg-menu)
+  "w" ("Wgrep" wgrep-change-to-wgrep-mode))
 ```

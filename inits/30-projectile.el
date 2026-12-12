@@ -17,43 +17,42 @@
 (setq projectile-completion-system 'ivy)
 (el-get-bundle counsel-projectile)
 
-(with-eval-after-load 'pretty-hydra
-  (pretty-hydra-define
-    projectile-hydra (:separator "-" :title (concat (nerd-icons-mdicon "nf-md-rocket_launch") " Projectile") :foreign-key warn :quit-key "q" :exit t)
-    ("Find"
-     (("f" counsel-projectile-find-file "Find File")
-      ("d" counsel-projectile-find-dir "Find Dir")
-      ("r" projectile-recentf "Recentf"))
+(my/keymap-popup-define kp/projectile
+  :description "Projectile"
+  :group "Find"
+  "f" ("Find File" counsel-projectile-find-file)
+  "d" ("Find Dir" counsel-projectile-find-dir)
+  "r" ("Recentf" projectile-recentf)
 
-     "Edit"
-     (("R" projectile-replace "Replace"))
+  :group "Edit"
+  "R" ("Replace" projectile-replace)
 
-     "Jump"
-     (("l" projectile-edit-dir-locals "dir-locals")
-      ("D" my/projectile-goto-docker-file "Dockerfile")
-      ("C" my/projectile-goto-circleci-config "CircleCI Config")
-      ("c" my/projectile-goto-rubocop-config ".rubocop.yml"))
+  :group "Jump"
+  "l" ("dir-locals" projectile-edit-dir-locals)
+  "D" ("Dockerfile" my/projectile-goto-dockerfile)
+  "C" ("CircleCI Config" my/projectile-goto-circleci-config)
+  "c" (".rubocop.yml" my/projectile-goto-rubocop-config)
 
-     "Search"
-     (("g" counsel-projectile-rg "RipGrep(Counsel)")
-      ("G" projectile-ripgrep    "RipGrep"))
+  :group "Search"
+  "g" ("RipGrep(Counsel)" counsel-projectile-rg)
+  "G" ("RipGrep" projectile-ripgrep)
 
-     "Other"
-     (("p" (counsel-projectile-switch-project 'counsel-projectile-switch-project-action-vc) "Switch Project")
-      ("o" counsel-projectile-org-capture "Capture")
-      ("SPC" my/project-hydra "Hydra")))))
+  :group "Other"
+  "p" ("Switch Project" (lambda () (interactive) (counsel-projectile-switch-project 'counsel-projectile-switch-project-action-vc)))
+  "o" ("Capture" counsel-projectile-org-capture)
+  "SPC" ("Hydra" my/project-keymap-popup))
 
-(defun my/project-hydra ()
-  "Call the project specific hydra."
+(defun my/project-keymap-popup ()
+  "Call the project specific keymap-popup."
   (interactive)
   (let* ((project-path (directory-file-name (projectile-acquire-root)))
          (project-dir-name (file-name-base project-path))
-         (hydra-body (intern (concat project-dir-name "-hydra/body"))))
+         (keymap-popup-body (intern (concat project-dir-name "-popup"))))
     (cond
-     ((fboundp hydra-body)
-      (funcall hydra-body))
+     ((fboundp keymap-popup-body)
+      (funcall keymap-popup-body))
      (t
-      (user-error "project hydra is not defined on %s." project-dir-name)))))
+      (user-error "project keymap-popup is not defined on %s." project-dir-name)))))
 
 (defun my/projectile-goto-file (file-path)
   "Go to the file path"

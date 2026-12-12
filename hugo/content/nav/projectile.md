@@ -19,7 +19,8 @@ draft = false
 
 ## 有効化 {#有効化}
 
-このあたりで有効化しておいている。この順序に意味があったかは忘れた……。
+このあたりで有効化しておいている。
+この順序に意味があったかは忘れた……。
 
 ```emacs-lisp
 (projectile-mode)
@@ -28,7 +29,8 @@ draft = false
 
 ## 無視リスト {#無視リスト}
 
-普段 Rails ばっかりやってるのでそれ関係のものを無視リストに入れている。けどあんまりメンテしてない。
+普段 Rails ばっかりやってるのでそれ関係のものを無視リストに入れている。
+けどあんまりメンテしてない。
 
 
 ### 無視するディレクトリ {#無視するディレクトリ}
@@ -54,51 +56,56 @@ node_modules もここに突っ込んでも良いかもしれない。
 (add-to-list 'projectile-globally-ignored-files "manifest.json")
 ```
 
-tags ファイルは昔は使っていたけど、最近は dumb-jump が優秀なのと、面倒で使ってないのでそろそろ gems.tags と project.tags は不要かもしれない。
+tags ファイルは昔は使っていたけど、
+最近は dumb-jump が優秀なのと、面倒で使ってないので
+そろそろ gems.tags と project.tags は不要かもしれない。
 
 
 ## ivy/counsel との連携 {#ivy-counsel-との連携}
 
-上の方で helm との連携処理を入れていたが今は大体 ivy に乗り換えているので ivy 連携もしている。
+上の方で helm との連携処理を入れていたが
+今は大体 ivy に乗り換えているので ivy 連携もしている。
 
 ```emacs-lisp
 (setq projectile-completion-system 'ivy)
 (el-get-bundle counsel-projectile)
 ```
 
-counsel-projectile はいくつかの絞り込み処理を提供してくれて便利。それでも足りなかったら自前で何か作ることになるのかなと思っている。
+counsel-projectile はいくつかの絞り込み処理を提供してくれて便利。
+それでも足りなかったら自前で何か作ることになるのかなと思っている。
 
 
 ## キーバインド {#キーバインド}
 
-デフォルトでいくつかのキーバインドが用意されてるようだけどそんなものさっぱり覚えられないのでとりあえずいくつかを Hydra で叩けるようにしている
+デフォルトでいくつかのキーバインドが用意されてるようだけど
+そんなものさっぱり覚えられないので
+とりあえずいくつかを keymap-popup で叩けるようにしている
 
 ```emacs-lisp
-(with-eval-after-load 'pretty-hydra
-  (pretty-hydra-define
-    projectile-hydra (:separator "-" :title (concat (nerd-icons-mdicon "nf-md-rocket_launch") " Projectile") :foreign-key warn :quit-key "q" :exit t)
-    ("Find"
-     (("f" counsel-projectile-find-file "Find File")
-      ("d" counsel-projectile-find-dir "Find Dir")
-      ("r" projectile-recentf "Recentf"))
+(my/keymap-popup-define kp/projectile
+  :description "Projectile"
+  :group "Find"
+  "f" ("Find File" counsel-projectile-find-file)
+  "d" ("Find Dir" counsel-projectile-find-dir)
+  "r" ("Recentf" projectile-recentf)
 
-     "Edit"
-     (("R" projectile-replace "Replace"))
+  :group "Edit"
+  "R" ("Replace" projectile-replace)
 
-     "Jump"
-     (("l" projectile-edit-dir-locals "dir-locals")
-      ("D" my/projectile-goto-docker-file "Dockerfile")
-      ("C" my/projectile-goto-circleci-config "CircleCI Config")
-      ("c" my/projectile-goto-rubocop-config ".rubocop.yml"))
+  :group "Jump"
+  "l" ("dir-locals" projectile-edit-dir-locals)
+  "D" ("Dockerfile" my/projectile-goto-dockerfile)
+  "C" ("CircleCI Config" my/projectile-goto-circleci-config)
+  "c" (".rubocop.yml" my/projectile-goto-rubocop-config)
 
-     "Search"
-     (("g" counsel-projectile-rg "RipGrep(Counsel)")
-      ("G" projectile-ripgrep    "RipGrep"))
+  :group "Search"
+  "g" ("RipGrep(Counsel)" counsel-projectile-rg)
+  "G" ("RipGrep" projectile-ripgrep)
 
-     "Other"
-     (("p" (counsel-projectile-switch-project 'counsel-projectile-switch-project-action-vc) "Switch Project")
-      ("o" counsel-projectile-org-capture "Capture")
-      ("SPC" my/project-hydra "Hydra")))))
+  :group "Other"
+  "p" ("Switch Project" (lambda () (interactive) (counsel-projectile-switch-project 'counsel-projectile-switch-project-action-vc)))
+  "o" ("Capture" counsel-projectile-org-capture)
+  "SPC" ("Hydra" my/project-keymap-popup))
 ```
 
 | Key | 効果                           |
@@ -126,31 +133,33 @@ counsel-projectile はいくつかの絞り込み処理を提供してくれて�
 ## projectile 用のコマンド/ヘルパー関数 {#projectile-用のコマンド-ヘルパー関数}
 
 
-### プロジェクト固有の Hydra 呼び出し {#プロジェクト固有の-hydra-呼び出し}
+### プロジェクト固有の keymap-popup 呼び出し {#プロジェクト固有の-keymap-popup-呼び出し}
 
-プロジェクト固有の Hydra を `{project-dir-name}-hydra` のように定義しておけばプロジェクトのディレクトリ名を用いてそれ用の Hydra を呼び出す関数。
+プロジェクト固有の keymap-popup を `{project-dir-name}-popup` のように定義しておけば
+プロジェクトのディレクトリ名を用いてそれ用の keymap-popup を呼び出す関数。
 
-プロジェクト固有の Hydra は .dir-locals で定義することを念頭に置いているが、
+プロジェクト固有の keymap-popup は .dir-locals で定義することを念頭に置いているが、
 Emacs の設定ファイルに直接埋め込んでいても特に問題はないはず。
 
 ```emacs-lisp
-(defun my/project-hydra ()
-  "Call the project specific hydra."
+(defun my/project-keymap-popup ()
+  "Call the project specific keymap-popup."
   (interactive)
   (let* ((project-path (directory-file-name (projectile-acquire-root)))
          (project-dir-name (file-name-base project-path))
-         (hydra-body (intern (concat project-dir-name "-hydra/body"))))
+         (keymap-popup-body (intern (concat project-dir-name "-popup"))))
     (cond
-     ((fboundp hydra-body)
-      (funcall hydra-body))
+     ((fboundp keymap-popup-body)
+      (funcall keymap-popup-body))
      (t
-      (user-error "project hydra is not defined on %s." project-dir-name)))))
+      (user-error "project keymap-popup is not defined on %s." project-dir-name)))))
 ```
 
 
 ### プロジェクト内のファイルを開く {#プロジェクト内のファイルを開く}
 
-プロジェクト内に1つしかないようなファイルは completing-read で絞り込む必要がないのでぱぱっと開けるようにするためのコマンドを用意した。
+プロジェクト内に1つしかないようなファイルは completing-read で絞り込む必要がないので
+ぱぱっと開けるようにするためのコマンドを用意した。
 
 ```emacs-lisp
 (defun my/projectile-goto-file (file-path)
@@ -166,7 +175,8 @@ Emacs の設定ファイルに直接埋め込んでいても特に問題はな�
 
 ### プロジェクト内の指定フォルダのファイルを検索 {#プロジェクト内の指定フォルダのファイルを検索}
 
-実装ファイルなどは特定のフォルダ以下に複数存在するのが一般形なので指定したフォルダ以下のファイルを completing-read で絞り込めるようにしている。
+実装ファイルなどは特定のフォルダ以下に複数存在するのが一般形なので
+指定したフォルダ以下のファイルを completing-read で絞り込めるようにしている。
 
 ```emacs-lisp
 (defun my/projectile-find-file-in-dir (dir-path)

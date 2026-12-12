@@ -9,8 +9,7 @@
 
 (setopt aidermacs-default-model "gemini-2.5-pro")
 
-(with-eval-after-load 'major-mode-hydra
-  (major-mode-hydra-define aidermacs-comint-mode
-    (:foreign-keys warn :title "Aidermacs" :quit-key "q" :color blue :separator "-")
-    ("Common"
-     (("m" aidermacs-transient-menu "Menu")))))
+(my/keymap-popup-define kp/aidermacs-comint-mode
+  :description "Aidermacs"
+  :group "Common"
+  "m" ("Menu" aidermacs-transient-menu))

@@ -6,12 +6,13 @@ draft = false
 ## 概要 {#概要}
 
 [all-the-icons](https://github.com/domtronn/all-the-icons.el) は Emacs で様々なアイコンを表示できるようにして華やかにしてくれるパッケージです。
-[Neotree]({{< relref "neotree" >}}) などでも対応していてアイコンでファイルの種類が表示されるようになってモダンな雰囲気が出ます。
+[Neotree]({{< relref "init.md#neotree" >}}) などでも対応していてアイコンでファイルの種類が表示されるようになってモダンな雰囲気が出ます。
 
 
 ## インストール <span class="tag"><span class="improvement">improvement</span></span> {#インストール}
 
-いつも通り el-get-bundle で入れている。明示的に require している理由は忘れました。
+いつも通り el-get-bundle で入れている。
+明示的に require している理由は忘れました。
 
 ```emacs-lisp
 (el-get-bundle all-the-icons)
@@ -34,19 +35,19 @@ all-the-icons の更新後は叩いた方がいいかもしれない
 ## キーバインド <span class="tag"><span class="improvement">improvement</span></span> {#キーバインド}
 
 キーバインドは覚えられないし、使えるキーも大分埋まってるので、
-pretty-hydra を使って all-the-icons 用の Hydra を用意している。
+keymap-popup を使って all-the-icons 用の入力メニューを用意している。
 
 ```emacs-lisp
-(with-eval-after-load 'pretty-hydra
-  (pretty-hydra-define all-the-icons-hydra (:separator "-" :title "All the icons" :exit t :quit-key "q")
-    ("Insert"
-     (("a" all-the-icons-insert-alltheicon "All the icons")
-      ("f" all-the-icons-insert-fileicon   "File icons")
-      ("F" all-the-icons-insert-faicons    "FontAwesome")
-      ("m" all-the-icons-insert-material   "Material")
-      ("o" all-the-icons-insert-octicon    "Octicon")
-      ("w" all-the-icons-insert-wicon      "Weather")
-      ("*" all-the-icons-insert            "All")))))
+(my/keymap-popup-define kp/all-the-icons
+  :description "All the icons"
+  :group "Insert"
+  "a" ("All the icons" all-the-icons-insert-alltheicon)
+  "f" ("File icons"    all-the-icons-insert-fileicon)
+  "F" ("FontAwesome"   all-the-icons-insert-faicons)
+  "m" ("Material"      all-the-icons-insert-material)
+  "o" ("Octicon"       all-the-icons-insert-octicon)
+  "w" ("Weather"       all-the-icons-insert-wicon)
+  "*" ("All"           all-the-icons-insert))
 ```
 
 | Key | 効果                             |

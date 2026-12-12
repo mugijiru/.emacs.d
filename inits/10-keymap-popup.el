@@ -1,3 +1,5 @@
+;;; 10-keymap-popup.el --- Keymap Popup Configuration -*- lexical-binding: t; -*-
+
 (el-get-bundle keymap-popup)
 
 (with-eval-after-load 'keymap-popup
@@ -54,9 +56,37 @@
 
 (setopt keymap-popup-backend #'my/keymap-popup-backend)
 
-(keymap-popup-define kp/text-scale
-  :description "Text Scale"
-  :group "Scale"
-  "+" ("Increase" text-scale-increase)
-  "-" ("Decrease" text-scale-decrease)
-  "0" ("Reset" (text-scale-set 0)))
+(defmacro my/keymap-popup-define (name &rest args)
+  (declare (indent 1))
+  `(progn
+     (makunbound ',name)
+     (keymap-popup-define ,name ,@args)))
+
+(defun kp/toggle-description (label predicate)
+  (lambda ()
+    (let ((enabled
+           (cond
+            ((and (symbolp predicate) (boundp predicate))
+             (symbol-value predicate))
+            ((functionp predicate)
+             (funcall predicate)))))
+      (concat label " "
+              (if enabled
+                  (propertize "[on]" 'face 'success)
+                (propertize "[off]" 'face 'shadow))))))
+
+(defun kp/major-mode-name-for (mode)
+  (intern (format "kp/%s-popup" mode)))
+
+(defun kp/major-mode-dispatch (mode)
+  (let ((keymap (kp/major-mode-name-for mode)))
+    (if (fboundp keymap)
+        (call-interactively keymap)
+      (message "No major mode keymap popup defined for %s" mode))))
+
+(defun kp/major-mode-popup ()
+  "Show the keymap popup for the current major mode."
+  (interactive)
+  (kp/major-mode-dispatch major-mode))
+
+(setopt keymap-popup-default-popup-key "?")
