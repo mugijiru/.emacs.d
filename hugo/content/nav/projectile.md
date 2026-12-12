@@ -133,26 +133,26 @@ counsel-projectile はいくつかの絞り込み処理を提供してくれて�
 ## projectile 用のコマンド/ヘルパー関数 {#projectile-用のコマンド-ヘルパー関数}
 
 
-### プロジェクト固有の Hydra 呼び出し {#プロジェクト固有の-hydra-呼び出し}
+### プロジェクト固有の keymap-popup 呼び出し {#プロジェクト固有の-keymap-popup-呼び出し}
 
-プロジェクト固有の Hydra を `{project-dir-name}-hydra` のように定義しておけば
-プロジェクトのディレクトリ名を用いてそれ用の Hydra を呼び出す関数。
+プロジェクト固有の keymap-popup を `{project-dir-name}-popup` のように定義しておけば
+プロジェクトのディレクトリ名を用いてそれ用の keymap-popup を呼び出す関数。
 
-プロジェクト固有の Hydra は .dir-locals で定義することを念頭に置いているが、
+プロジェクト固有の keymap-popup は .dir-locals で定義することを念頭に置いているが、
 Emacs の設定ファイルに直接埋め込んでいても特に問題はないはず。
 
 ```emacs-lisp
-(defun my/project-hydra ()
-  "Call the project specific hydra."
+(defun my/project-keymap-popup ()
+  "Call the project specific keymap-popup."
   (interactive)
   (let* ((project-path (directory-file-name (projectile-acquire-root)))
          (project-dir-name (file-name-base project-path))
-         (hydra-body (intern (concat project-dir-name "-hydra/body"))))
+         (keymap-popup-body (intern (concat project-dir-name "-popup"))))
     (cond
-     ((fboundp hydra-body)
-      (funcall hydra-body))
+     ((fboundp keymap-popup-body)
+      (funcall keymap-popup-body))
      (t
-      (user-error "project hydra is not defined on %s." project-dir-name)))))
+      (user-error "project keymap-popup is not defined on %s." project-dir-name)))))
 ```
 
 
