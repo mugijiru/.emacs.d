@@ -5,7 +5,8 @@ draft = false
 
 ## 概要 {#概要}
 
-Emacs Lisp を書くための設定。まあそんなにしっかり書いてないので、あんまり設定は入ってない
+Emacs Lisp を書くための設定。
+まあそんなにしっかり書いてないので、あんまり設定は入ってない
 
 
 ## Hook {#hook}
@@ -38,7 +39,8 @@ Hook 用の関数を定義してその中に色々書いている。
 
 ## アイコン挿入コマンドの用意 {#アイコン挿入コマンドの用意}
 
-時々 UI 設定目的で絵文字を使うことがあるので挿入できるコマンドを用意している。最近使った記憶ないけど。
+時々 UI 設定目的で絵文字を使うことがあるので
+挿入できるコマンドを用意している。最近使った記憶ないけど。
 
 ```emacs-lisp
 (defun my/insert-all-the-icons-code (family)
@@ -52,22 +54,28 @@ Hook 用の関数を定義してその中に色々書いている。
 
 ## キーバインド {#キーバインド}
 
-emacs-lisp-mode 用に major-mode-hydra を設定している。けどそんなにしっかり Emacs Lisp を書いてるわけではないのがバレバレな感じである。
+emacs-lisp-mode 用の keymap-popupを設定している。
+けどそんなにしっかり Emacs Lisp を書いてるわけではないのがバレバレな感じである。
 
 ```emacs-lisp
-(with-eval-after-load 'major-mode-hydra
-  (major-mode-hydra-define emacs-lisp-mode (:separator "-" :quit-key "q" :title (concat (all-the-icons-fileicon "elisp") " Emacs Lisp"))
-    ("Describe"
-     (("F" counsel-describe-function "Function")
-      ("V" counsel-describe-variable "Variable"))
+(my/keymap-popup-define kp/emacs-lisp-insert-icon
+  :description "Insert Icon Code"
+  :group "Insert"
+  "a" ("All the icons code" (lambda () (interactive) (my/insert-all-the-icons-code 'alltheicon)))
+  "f" ("File icons code" (lambda () (interactive) (my/insert-all-the-icons-code 'fileicon)))
+  "F" ("FontAwesome code" (lambda () (interactive) (my/insert-all-the-icons-code 'faicon)))
+  "m" ("Material code" (lambda () (interactive) (my/insert-all-the-icons-code 'material)))
+  "o" ("Octicon code" (lambda () (interactive) (my/insert-all-the-icons-code 'octicon)))
+  "w" ("Weather code" (lambda () (interactive) (my/insert-all-the-icons-code 'wicon))))
 
-     "Insert Icon Code"
-     (("@a" (my/insert-all-the-icons-code 'alltheicon) "All the icons")
-      ("@f" (my/insert-all-the-icons-code 'fileicon)   "File icons")
-      ("@F" (my/insert-all-the-icons-code 'faicon)     "FontAwesome")
-      ("@m" (my/insert-all-the-icons-code 'material)   "Material")
-      ("@o" (my/insert-all-the-icons-code 'octicon)    "Octicon")
-      ("@w" (my/insert-all-the-icons-code 'wicon)      "Weather")))))
+(my/keymap-popup-define kp/emacs-lisp-mode
+  :description "Emacs Lisp"
+  :group "Describe"
+  "F" ("Function" counsel-describe-function)
+  "V" ("Variable" counsel-describe-variable)
+
+  :group "Other"
+  "@" ("Insert Icon Code" :keymap kp/emacs-lisp-insert-icon))
 ```
 
 | Key | 効果                    |
