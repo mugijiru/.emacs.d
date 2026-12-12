@@ -12582,156 +12582,151 @@ Hydra を定義しておくことで様々なキーバインドを忘れるこ�
 :PROPERTIES:
 :ID:       29ba7be1-0c28-442f-b4d0-cc534299f27e
 :END:
-major-mode-hydra で、org-mode のファイルを開いている時によく使いそうなコマンドのキーバインドを定義している
+keymap-popup で、org-mode のファイルを開いている時によく使いそうなコマンドのキーバインドを定義している
 
 #+begin_src emacs-lisp :tangle inits/69-org-mode-hydra.el
-(with-eval-after-load 'major-mode-hydra
-  (major-mode-hydra-define org-mode (:separator "-" :quit-key "q" :title (concat (all-the-icons-fileicon "org") " Org commands"))
-    ("Navigation"
-     (("H" counsel-outline        "Outline")
-      ("B" org-mark-ring-goto     "Back link")
-      ("," org-cycle-agenda-files "Agenda Cycle"))
+(my/keymap-popup-define kp/org-mode
+  :description "Org Mode"
+  :group "Navigation"
+  "H" ("Outline"        counsel-outline)
+  "B" ("Back link"      org-mark-ring-goto)
+  "," ("Agenda Cycle"   org-cycle-agenda-files)
 
-     "Insert"
-     (("l" org-insert-link                     "Link")
-      ("T" org-insert-todo-heading             "Todo")
-      ("h" org-insert-heading-respect-content  "Heading")
-      ("P" org-set-property                    "Property")
-      ("." org-time-stamp                      "Timestamp")
-      ("!" org-time-stamp-inactive             "Timestamp(inactive)")
-      ("S" org-insert-structure-template       "Snippet"))
+  :group "Insert"
+  "l" ("Link"           org-insert-link)
+  "T" ("Todo"           org-insert-todo-heading)
+  "h" ("Heading"        org-insert-heading-respect-content)
+  "P" ("Property"       org-set-property)
+  "." ("Timestamp"      org-time-stamp)
+  "!" ("Timestamp(inactive)" org-time-stamp-inactive)
+  "S" ("Snippet"        org-insert-structure-template)
 
-     "Edit"
-     (("a" org-archive-subtree  "Archive")
-      ("r" org-refile           "Refile")
-      ("'" org-edit-special     "Edit")
-      ("Q" org-set-tags-command "Tag"))
+  :group "Edit"
+  "a" ("Archive"        org-archive-subtree)
+  "r" ("Refile"         org-refile)
+  "'" ("Edit"           org-edit-special)
+  "Q" ("Tag"            org-set-tags-command)
 
-     "View"
-     (("N" org-toggle-narrow-to-subtree "Toggle Subtree")
-      ("C" org-columns                  "Columns")
-      ("O" org-global-cycle             "Toggle open")
-      ("D" my/org-clock-toggle-display  "Toggle Display"))
+  :group "View"
+  "N" ("Toggle Subtree" org-toggle-narrow-to-subtree)
+  "C" ("Columns"        org-columns)
+  "o" ("Toggle open"    org-global-cycle)
+  "D" ("Toggle Display" my/org-clock-toggle-display)
 
-     "Task"
-     (("s" org-schedule         "Schedule")
-      ("d" org-deadline         "Deadline")
-      ("t" my/org-todo          "TODO state")
-      ("c" org-toggle-checkbox  "Toggle checkbox")
-      ("I" org-clock-in         "Clock In")
-      ("O" org-clock-out        "Clock Out")
-      ("E" org-set-effort       "Effort")
-      ("R" org-clock-report     "Report")
-      ("p" org-pomodoro         "Pomodoro"))
+  :group "Task"
+  "s" ("Schedule"       org-schedule)
+  "d" ("Deadline"       org-deadline)
+  "t" ("TODO state"     my/org-todo)
+  "c" ("Toggle checkbox" org-toggle-checkbox)
+  "I" ("Clock In"       org-clock-in)
+  "O" ("Clock Out"      org-clock-out)
+  "E" ("Effort"         org-set-effort)
+  "R" ("Report"         org-clock-report)
+  "p" ("Pomodoro"       org-pomodoro)
 
-     "Babel"
-     (("e" org-babel-confirm-evaluate "Eval")
-      ("x" org-babel-tangle "Export SRC"))
+  :group "Babel"
+  "e" ("Eval"           org-babel-confirm-evaluate)
+  "x" ("Export SRC"     org-babel-tangle)
 
-     "Trello"
-     (("K" org-trello-mode "On/Off" :toggle org-trello-mode)
-      ("k" (if org-trello-mode
-               (org-trello-hydra/body)
-             (message "org-trello-mode is not enabled")) "Menu"))))
+  ;; FIXME: org-trello の設定はエラーになるのと、最近使ってないので後回し
+  ;; :group "Trello"
+  ;; "K" ((kp/toggle-description
+  ;;       "Org Trello"
+  ;;       'org-trello-mode)
+  ;;      org-trello-mode)
+  ;; "k" ("Menu" (if org-trello-mode
+  ;;                 (kp/org-trello-popup)
+  ;;               (message "org-trello-mode is not enabled")))
+  )
 
-  (major-mode-hydra-define org-agenda-mode (:separator "-" :quit-key "q" :title (concat (all-the-icons-octicon "calendar") " Agenda commands"))
-    ("Edit"
-     (("a" org-agenda-archive  "Archive")
-      ("r" org-agenda-refile   "Refile")
-      ("t" org-agenda-todo     "TODO")
-      ("Q" org-agenda-set-tags "Tag")
-      ("s" org-agenda-schedule "Schedule")
-      ("d" org-agenda-deadline "Deadline"))
+(my/keymap-popup-define kp/org-agenda-mode
+  :description "Org Agenda"
+  :group "Edit"
+  "a" ("Archive"  org-agenda-archive)
+  "r" ("Refile"   org-agenda-refile)
+  "t" ("TODO"     org-agenda-todo)
+  "Q" ("Tag"      org-agenda-set-tags)
+  "s" ("Schedule" org-agenda-schedule)
+  "d" ("Deadline" org-agenda-deadline)
 
-     "Filter"
-     (("C" org-agenda-filter-by-category     "Category")
-      ("T" org-agenda-filter-by-tag          "Tag")
-      ("H" org-agenda-filter-by-top-headline "Headline")
-      ("E" org-agenda-filter-by-effort       "Effort")
-      ("R" org-agenda-filter-by-regex        "Regex")
-      ("z" org-agenda-filter-remove-all      "Clear"))
+  :group "Filter"
+  "C" ("Category"     org-agenda-filter-by-category)
+  "T" ("Tag"          org-agenda-filter-by-tag)
+  "H" ("Headline"     org-agenda-filter-by-top-headline)
+  "E" ("Effort"       org-agenda-filter-by-effort)
+  "R" ("Regex"        org-agenda-filter-by-regex)
+  "z" ("Clear"        org-agenda-filter-remove-all)
 
-     "Priority"
-     ((">" org-agenda-priority-up   "Up")
-      ("<" org-agenda-priority-down "Down")
-      ("," org-agenda-priority      "Set"))
+  :group "Priority"
+  ">" ("Up"   org-agenda-priority-up)
+  "<" ("Down" org-agenda-priority-down)
+  "," ("Set"  org-agenda-priority)
 
-     "Clock"
-     (("i" org-agenda-clock-in     "In")
-      ("o" org-agenda-clock-out    "Out")
-      ("p" org-pomodoro            "Pomodoro")
-      ("e" org-agenda-set-effort   "Set Effort")
-      ("g" org-agenda-clock-goto   "Go to")
-      ("x" org-agenda-clock-cancel "Cancel")))))
+  :group "Clock"
+  "i" ("In"         org-agenda-clock-in)
+  "o" ("Out"        org-agenda-clock-out)
+  "p" ("Pomodoro"   org-pomodoro)
+  "e" ("Set Effort" org-agenda-set-effort)
+  "g" ("Go to"      org-agenda-clock-goto)
+  "x" ("Cancel"     org-agenda-clock-cancel))
 #+end_src
 
-合わせて agenda 用の major-mode-hydra も定義しているが、
+合わせて agenda 用の keymap-popup も定義しているが、
 こちらは情報をまだまとめていない……。
 *** 検索用 Hydra
 :PROPERTIES:
 :ID:       71a3d529-c616-466f-aa6f-0245a20ff2e7
 :END:
-pretty-hydra を使って org のドキュメントを検索するための各コマンドを叩けるようにしている。
-これは後述の ~global-org-hydra~ から呼び出す想定である
+keymap-popup を使って org のドキュメントを検索するための各コマンドを叩けるようにしている。
+これは後述の ~kp/global-org~ から呼び出す想定である
 
 #+begin_src emacs-lisp :tangle inits/69-org-mode-hydra.el
-(with-eval-after-load 'pretty-hydra
-  (pretty-hydra-define
-    org-search-hydra
-    ( :separator "-"
-      :color teal
-      :foreign-key warn
-      :title (concat (nerd-icons-mdicon "nf-md-note_search") " Org Search")
-      :quit-key "q")
-    ("Heading"
-     (("h" org-search-view                  "Heading")
-      ("o" counsel-org-goto-all             "Outline"))
-     "RipGrep"
-     (("j" my/org-search-string-in-journals "Journal")
-      ("/" my/org-search-string             "All")
-      ("P" my/org-search-in-pointers        "Pointers")))))
+(my/keymap-popup-define kp/org-search
+  :description "Org Search"
+  :group "Heading"
+  "h" ("Heading" org-search-view)
+  "o" ("Outline" counsel-org-goto-all)
+
+  :group "RipGrep"
+  "j" ("Journal"  my/org-search-string-in-journals)
+  "/" ("All"      my/org-search-string)
+  "P" ("Pointers" my/org-search-in-pointers))
 #+end_src
-*** Global な Hydra
+*** Global な keymap-popup
 :PROPERTIES:
 :ID:       85c76d3b-7cdd-435b-839f-53693e69fa1b
 :END:
-pretty-hydra を使って Global に使える org-mode のコマンドを叩けるようにしている
+keymap-popup を使って Global に使える org-mode のコマンドを叩けるようにしている
 
 #+begin_src emacs-lisp :tangle inits/69-org-mode-hydra.el
-(with-eval-after-load 'pretty-hydra
-  (pretty-hydra-define
-    global-org-hydra
-    (:separator "-"
-                :color teal
-                :foreign-key warn
-                :title (concat (all-the-icons-fileicon "org") " Global Org commands")
-                :quit-key "q")
-    ("Main"
-     (("a" org-agenda                 "Agenda")
-      ("c" counsel-org-capture        "Capture")
-      ("l" org-store-link             "Store link")
-      ("J" org-journal-new-entry      "Journal")
-      ("R" my/org-reviews-execute     "Review")
-      ("t" my/org-tags-view-only-todo "Tagged Todo")
-      ("/" org-search-hydra/body      "Search"))
+(my/keymap-popup-define kp/global-org
+  :description "Global Org"
+  :group "Main"
+  "a" ("Agenda" org-agenda)
+  "c" ("Capture" counsel-org-capture)
+  "l" ("Store link" org-store-link)
+  "J" ("Journal" org-journal-new-entry)
+  "R" ("Review" my/org-reviews-execute)
+  "t" ("Tagged Todo" my/org-tags-view-only-todo)
+  "/" ("Search" kp/org-search-popup)
 
-     "Calendar"
-     (("F" org-gcal-fetch "Fetch Calendar")
-      ("C" my/open-calendar "Calendar")
-      ("A" my/org-refresh-appt "Appt"))
+  :group "Calendar"
+  "F" ("Fetch Calendar" org-gcal-fetch)
+  "C" ("Calendar" my/open-calendar)
+  "A" ("Refresh Appt" my/org-refresh-appt)
 
-     "Clock"
-     (("i" org-clock-in       "In")
-      ("o" org-clock-out      "Out")
-      ("r" org-clock-in-last  "Restart")
-      ("x" org-clock-cancel   "Cancel")
-      ("j" org-clock-goto     "Goto"))
+  :group "Clock"
+  "i" ("Clock In" org-clock-in)
+  "o" ("Clock Out" org-clock-out)
+  "r" ("Restart" org-clock-in-last)
+  "x" ("Cancel" org-clock-cancel)
+  "j" ("Goto" org-clock-goto)
 
-     "Roam"
-     ((";" org-roam-hydra/body "Menu"))
+  :group "Roam"
+  ";" ("Menu" kp/org-roam-popup)
 
-     "Pomodoro"
-     (("p" org-pomodoro "Pomodoro")))))
+  :group "Pomodoro"
+  "p" ("Pomodoro" org-pomodoro))
 #+end_src
 
 *** その他
