@@ -4900,7 +4900,7 @@ GUI で起動している時はアイコン表示し
 実際に今使ってるやつだともっとグラフィカルな表示なので
 all-the-icons の設定で上書きしている気がするので要確認
 
-*** major-mode-hydra
+*** keymap-popup
 :PROPERTIES:
 :ID:       45822234-de42-425c-90aa-59c53352ae26
 :END:

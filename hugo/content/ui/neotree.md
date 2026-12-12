@@ -63,7 +63,7 @@ GUI で起動している時はアイコン表示し
 all-the-icons の設定で上書きしている気がするので要確認
 
 
-## major-mode-hydra {#major-mode-hydra}
+## keymap-popup {#keymap-popup}
 
 いちいちキーバインドを覚えてられないので
 keymap-popup を使って主要なキーバインドを使えるようにしている。
