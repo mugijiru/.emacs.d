@@ -179,3 +179,304 @@ mode の toggle に利用するための関数を用意している。
 ```emacs-lisp
 (setopt keymap-popup-default-popup-key "?")
 ```
+
+そして各機能向けに keymap-popup でキーバインドを設定していて
+他の機能に属さないものはここでまとめてキーバインドを定義している。
+
+
+### el-get {#el-get}
+
+他の機能に属さないものは、と書いたな? ありゃ嘘だ。
+el-get の keymap-popup はここで定義してしまっている。
+その内 el-get 用の設定ファイルにでも移動したい気がする。
+
+```emacs-lisp
+(my/keymap-popup-define kp/el-get
+  :description "el-get"
+  :group "Install"
+  "i" ("Install"    el-get-install)
+  "I" ("Re-install" el-get-reinstall)
+  "D" ("Uninstall"  el-get-remove)
+
+  :group "Update"
+  "s" ("Self Update" el-get-self-update)
+  "u" ("Update"      el-get-update)
+  "A" ("Update All"  el-get-update-all)
+  "r" ("Reload"      el-get-reload)
+
+  :group "Recipe"
+  "f" ("Find recipe file"        el-get-find-recipe-file)
+  "E" ("Build ELPA recipes"      el-get-elpa-build-local-recipes)
+  "W" ("Build EmacsWiki recipes" el-get-emacswiki-build-local-recipes)
+
+  :group "Lock"
+  "C" ("Checkout lock" el-get-lock-checkout)
+  "U" ("Unlock lock"   el-get-lock-unlock))
+```
+
+| Key | 効果                                        |
+|-----|-------------------------------------------|
+| i   | パッケージの新規インストール。正直このキー叩いた記憶がない |
+| I   | パッケージの再インストール                  |
+| D   | パッケージの削除                            |
+| s   | el-get 自身のアップデート                   |
+| u   | 指定パッケージのアップデート                |
+| A   | 全パッケージのアップデート                  |
+| r   | パッケージの読み直し                        |
+| f   | パッケージのインストール用レシピファイルを開く |
+| C   | 指定したパッケージを el-get-lock でロックされたバージョンをチェックアウト |
+| U   | 指定したパッケージの el-get-lock のロックを解除 |
+
+
+### Toggle Switches {#toggle-switches}
+
+ここでは ON/OFF を切り替えるような機能のコントロールを行っている。
+
+```emacs-lisp
+(my/keymap-popup-define kp/toggle
+  :description "Toggle Switches"
+  :group "View"
+  "z" ((kp/toggle-description "zoom-mode" 'zoom-mode) zoom-mode)
+  "Z" ((kp/toggle-description "Fullscreen"
+                              (lambda () (memq (frame-parameter nil 'fullscreen)
+                                               '(fullscreen fullboth))))
+       toggle-frame-fullscreen)
+  "e" ((kp/toggle-description "Emojify" 'emojify-mode) emojify-mode)
+  "B" ((kp/toggle-description "Blamer" 'blamer-mode) blamer-mode)
+  "L" ((kp/toggle-description "Line Number" 'display-line-numbers-mode) display-line-numbers-mode)
+  "M" ((kp/toggle-description "Minimap" 'minimap-mode) minimap-mode)
+
+  :group "Mode Line"
+  "w" ((kp/toggle-description "Which func" 'which-function-mode) which-function-mode)
+  "b" ((kp/toggle-description "Battery" 'display-battery-mode) display-battery-mode)
+
+  :group "Behavior"
+  ;; "S" ("Notify Slack" :switch my/notify-slack-toggle)
+  "v" ((kp/toggle-description "Readonly" 'my/toggle-view-mode) my/toggle-view-mode)
+  "f" ((kp/toggle-description "Flycheck" 'flycheck-mode) flycheck-mode)
+  ;; "A" ("Auto fix"     :switch auto-fix-mode)
+  "C" ((kp/toggle-description "Copilot" 'copilot-mode) copilot-mode)
+  "^" ((kp/toggle-description "Subword" 'subword-mode) subword-mode)
+  "(" ((kp/toggle-description "strict parens" 'smartparens-strict-mode) smartparens-strict-mode)
+  "E" ((kp/toggle-description "Debug on error" 'debug-on-error) toggle-debug-on-error))
+```
+
+| Key | 効果                                                                                   |
+|-----|--------------------------------------------------------------------------------------|
+| z   | [zoom-mode]({{< relref "zoom" >}}) のON/OFF切替。狭いディスプレイの時は ON にするが、大きいディスプレイだと OFF にしている |
+| Z   | フルスクリーンの切替。狭いディスプレイの時は ON にするが、大きいディスプレイだと OFF にしている |
+| e   | 常に絵文字に変換されると厳しい時があるので toggle できるようにしている                 |
+| B   | コード横にそのコードのコミットメッセージを表示するやつを toggle できるようにしている   |
+| L   | 行番号表示の切替。邪魔になる時もあるので ON/OFF 切り替えている                         |
+| M   | minimap の表示切替。普段使ってないから存在忘れるな〜                                   |
+| T   | Treemacs の表示切替。たまには使おうかなって                                            |
+| N   | [Neotree]({{< relref "neotree" >}}) の表示切替。普段は邪魔なので OFF にしている        |
+| w   | 関数名の表示が邪魔になることもありそうなので toggle できるようにしている               |
+| b   | バッテリー表示モードの切替。OFF にしたことないな……                                     |
+| S   | Slack 通知の切替。org-clock-in とかのタイミングで Slack に通知を飛ばしているが切る時もある |
+| v   | view-mode にしたり戻したり。コードを眺めたい時などに ON にする                         |
+| f   | flycheck-mode の切替。たまに何かの原因でとても重くなる時があるので切れるようにしている |
+| A   | 保存時の自動補正するモードの切替。なんだけどこれ使ってないから消すかその内に。         |
+| C   | copilot-mode の切替。基本は ON だけど邪魔になる時があるので                            |
+| ^   | 単語区切の切替。特に切り替えたことはない気がする                                       |
+| (   | smartparens-strict-mode の切替。strict-mode だと面倒な時があるので。特に JS/TS で。    |
+| E   | エラー時のデバッグモードの切替。設定を弄ってる時はバックトレースある方が嬉しいよね     |
+
+
+### Sub Tools {#sub-tools}
+
+最初に起動した keymap-popup からは外してるけど、そこそこ使うコマンド群を適当に詰めてるやつ。
+
+```emacs-lisp
+(pretty-hydra-define
+  subtools-hydra
+  (:separator "-"
+              :color teal
+              :foreign-key warn
+              :title (concat (all-the-icons-material "build") " Sub tools")
+              :quit-key "q"
+              :exit t)
+  ("Describe"
+   (("b" counsel-descbinds "Keybind")
+    ("f" counsel-describe-function "Function")
+    ("v" counsel-describe-variable "Variable")
+    ("m" describe-minor-mode "Minor mode"))
+   "Other"
+   (("@" all-the-icons-hydra/body "List icons")
+    ("w" which-key-show-top-level "Which key")
+    ("P" my/copy-file-path        "Get path")
+    ("d" docker                   "Docker"))))
+```
+
+| Key | 効果                         |
+|-----|----------------------------|
+| b   | キーバインドを調べる         |
+| f   | Emacs Lisp の関数を調べる    |
+| v   | Emacs Lisp の変数を調べる    |
+| m   | minor-mode を調べる          |
+| @   | All the icons の Hydra を起動 |
+| w   | トップレベルのキーバインドを表示する |
+| P   | 現在のバッファの path をクリップボードにコピーする |
+| d   | docker.el の起動             |
+
+
+### Text Scale {#text-scale}
+
+文字サイズの切替用。たまに字を大きくしたりしたいので。
+
+```emacs-lisp
+(my/keymap-popup-define kp/text-scale
+  :description "Text Scale"
+  :group "Scale"
+  "+" ("Increase" text-scale-increase :stay-open t)
+  "-" ("Decrease" text-scale-decrease :stay-open t)
+  "0" ("Adjust"   text-scale-adjust   :stay-open t))
+```
+
+| Key | 効果        |
+|-----|-----------|
+| +   | 文字サイズを大きくする |
+| -   | 文字サイズを小さくする |
+| 0   | 文字サイズを元に戻す |
+
+
+### tab-bar-mode {#tab-bar-mode}
+
+まだ利用してないけど今後利用するつもりで tab-bar-mode 用にも定義している
+
+```emacs-lisp
+(my/keymap-popup-define kp/tab-bar
+  :description "Tab Bar"
+  :group "Tab"
+  "n" ("New Tab" tab-bar-new-tab)
+  "r" ("Rename Tab" tab-bar-rename-tab)
+  "k" ("Close Tab" tab-bar-close-tab)
+  "m" ("Move to New Window" tab-bar-move-tab-to)
+  "s" ("Next Tab" tab-bar-switch-to-next-tab)
+  "S" ("Prev Tab" tab-bar-switch-to-prev-tab))
+```
+
+
+### Main {#main}
+
+よく使うコマンドをまとめたやつ。
+[key-chord]({{< relref "key-chord" >}}) を使って `jk` 同時押しで起動できるようにしている。
+
+```emacs-lisp
+(my/keymap-popup-define kp/usefull-commands
+  :description "Usefull commands"
+  :group "File"
+  "p" ("Projectile" kp/projectile-popup)
+  "f" ("Find File"  counsel-find-file)
+  "d" ("Find Dir"   counsel-find-dir)
+  "r" ("Recentf"    counsel-recentf)
+  "L" ("Locate"     counsel-locate)
+
+  :group "Edit"
+  "a" ("Align Regexp" align-regexp)
+  "[" ("Origami"      kp/origami-popup)
+  ";" ("Comment"      comment-dwim)
+
+  :group "Code"
+  "G" ("Grep"      counsel-projectile-rg)
+  "j" ("Dumb jump" kp/dumb-jump-popup)
+  "g" ("Avy"       kp/avy-popup)
+  "l" ("LSP"       kp/lsp-popup)
+  "i" ("imenu"     counsel-imenu)
+  "y" ("Yasnippet" kp/yasnippet-popup)
+  "B" ("Browse"    browse-at-remote)
+  "C" ("Bramer"    blamer-show-posframe-commit-info)
+  "m" ("Magit"     magit-status)
+
+  :group "View"
+  "D" ("Only This Win"  delete-other-windows)
+  "W" ("Window Control" kp/window-control)
+  "+" ("Text Scale"     kp/text-scale-popup)
+  "w" ("Swap Window"    ace-swap-window)
+
+  :group "Tool"
+  "SPC" ("Hydra(Major)"  kp/major-mode-popup)
+  "H" ("Hydra(Project)"  my/project-keymap-popup)
+  "s" ("Toggle switches" kp/toggle-popup)
+  "c" ("Capture"         counsel-org-capture)
+  "A" ("Copilot Chat"    kp/copilot-chat-popup)
+  "o" ("Org"             kp/global-org-popup)
+  "e" ("el-get"          kp/el-get-popup)
+  "k" ("Kibela"          kp/kibela-popup)
+  "/" ("Google"          kp/google-popup)
+  "t" ("Sub Tools"       kp/subtools-popup))
+```
+
+| Key | 効果                                                                       |
+|-----|--------------------------------------------------------------------------|
+| p   | [projectile]({{< relref "projectile" >}}) 用の Hydra 起動                  |
+| f   | counsel でファイルを開く                                                   |
+| d   | counsel でフォルダ開く                                                     |
+| r   | counsel で最近使ったファイルを開く                                         |
+| l   | counsel で locate する。Mac だと mdfind だけど                             |
+| a   | 正規表現に基いて整形                                                       |
+| ;   | コメント挿入。 M-; を使ってるから要らないかも                              |
+| G   | projectile 内の検索。関係ないのがかかる時もあるので調整必要                |
+| j   | [dumb-jump]({{< relref "dumb-jump" >}}) 用の Hydra 起動                    |
+| g   | 画面上の好きな位置にジャンプする [avy]({{< relref "avy" >}}) の起動        |
+| i   | counsel-imenu 起動。使ってない気がする                                     |
+| y   | [yasnippet]({{< relref "yasnippet" >}}) 用の Hydra 起動                    |
+| B   | [browse-at-remote]({{< relref "browse-at-remote" >}}) で GitHub などのコード位置を開く |
+| m   | [magit]({{< relref "magit" >}}) を起動                                     |
+| D   | 他の Window を消す                                                         |
+| W   | フレームサイズや位置を弄るための Hydra を起動。ほぼ使ってない              |
+| +   | [文字サイズ変更用 Hydra](#text-scale) の起動                               |
+| w   | Window の入替                                                              |
+| SPC | [major-mode-hydra](https://github.com/jerrypnz/major-mode-hydra.el) の起動 |
+| h   | プロジェクト固有の Hydra があればそれを起動する                            |
+| s   | [ON/OFF 切替系の Hydra](#toggle-switches) を起動する                       |
+| c   | counsel-org-capture を呼び出す                                             |
+| A   | Copilot Chat 用の Hydra を起動する                                         |
+| o   | org-mode 用の Hydra を起動する                                             |
+| e   | el-get 用の Hydra を起動する                                               |
+| t   | [第一階層には入れてないけどまあまあ便利なコマンドを詰めた Hydra](#sub-tools) を起動する |
+
+
+### selecting {#selecting}
+
+テキストを選択している時に使うための keymap-popup を定義している
+
+今のところ org-mode 専用の物と、それ以外の major-mode で使うための物を用意している。
+org-mode 専用のやつは後者のやつに decoration 用のコマンドを追加しているだけである
+
+```emacs-lisp
+(my/keymap-popup-define kp/selecting
+  :description "Selecting"
+  :group "Operation"
+  "x" ("Cut"          kill-region)
+  "w" ("Copy"         kill-ring-save)
+  "a" ("Align Regexp" align-regexp)
+  "s" ("Google"       google-this-region)
+  "t" ("EN => JP"     google-translate-at-point)
+  "T" ("JP => EN"     google-translate-at-point-reverse)
+
+  :group "Other"
+  ";"   ("Usefull commands" kp/usefull-commands-popup)
+  "SPC" ("Major mode"       kp/major-mode-popup)
+  "P"   ("Projectile"       kp/projectile-popup)
+
+  :group ("Decoration" :if (lambda () (or (eq major-mode 'org-mode)
+                                          (eq major-mode 'org-journal-mode))))
+  "*" ("Bold"           (lambda () (org-emphasize ?*)))
+  "/" ("Italic"         (lambda () (org-emphasize ?/)))
+  "~" ("Code"           (lambda () (org-emphasize ?~)))
+  "_" ("Underline"      (lambda () (org-emphasize ?_)))
+  "=" ("Highlight"      (lambda () (org-emphasize ?=)))
+  "+" ("Strike-through" (lambda () (org-emphasize ?+)))
+  "z" ("Remove"         (lambda () (org-emphasize ?\s))))
+```
+
+そして選択範囲があるかないかでこれを起動するかどうかを判断して切り替えるコマンドを用意している
+
+```emacs-lisp
+(defun my/context-keymap-popup ()
+  (interactive)
+  (if (use-region-p)
+      (kp/selecting-popup)
+    (kp/usefull-commands-popup)))
+```
