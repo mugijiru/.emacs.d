@@ -8656,24 +8656,28 @@ kibela-note-show でバッファを開く"
 :ID:       b6bf2676-a708-407e-9e20-bd95720c836a
 :END:
 
-各コマンドは Hydra で起動するように設定している。
+各コマンドは keymap-popup で起動するように設定している。
 しれっと ivy-kibela のコマンドも混ぜちゃってるけど、
 使う分にはこの方がやりやすい。
 
 #+begin_src emacs-lisp :tangle inits/83-kibela.el
-(pretty-hydra-define kibela-hydra (:separator "-" :title "Kibela" :foreign-key warn :quit-key "q" :exit t)
-  ("ivy"
-   (("r" ivy-kibela-recent "Recent")
-    ("R" ivy-kibela-recent-browsing-notes "Recent brwosing notes")
-    ("S" ivy-kibela-search "Search"))
-   "Group"
-   (("g" kibela-group-notes "notes"))
-   "Note"
-   (("n" kibela-note-new "New")
-    ("s" my/kibela-show-recent-note "Show")
-    ("t" kibela-note-new-from-template "From template"))
-   "Team"
-   (("x" kibela-switch-team "Swtich"))))
+(my/keymap-popup-define kp/kibela
+  :description "Kibela"
+  :group "Ivy"
+  "r" ("Recent" ivy-kibela-recent)
+  "R" ("Recent brwosing notes" ivy-kibela-recent-browsing)
+  "S" ("Search" ivy-kibela-search)
+
+  :group "Group"
+  "g" ("Group notes" kibela-group-notes)
+
+  :group "Note"
+  "n" ("New" kibela-note-new)
+  "s" ("Show" my/kibela-show-recent-note)
+  "t" ("From template" kibela-note-new-from-template)
+
+  :group "Team"
+  "x" ("Swtich" kibela-switch-team))
 #+end_src
 
 ** emacs-w3m
