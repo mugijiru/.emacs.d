@@ -48,7 +48,7 @@
   :group "Explain"
   "e" ("Selected"         gh-copilot-chat-explain)
   "s" ("Symbol at line"   gh-copilot-chat-explain-symbol-at)
-  "f" ("Function"         gh-copilot-chat-explain-defun)
+  "F" ("Function"         gh-copilot-chat-explain-defun)
 
   :group "Commit message"
   "I" ("Insert"           gh-copilot-chat-insert-commit-message))
