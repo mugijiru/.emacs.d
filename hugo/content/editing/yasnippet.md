@@ -29,20 +29,19 @@ Emacs でそこそこ何かを書いている人なら大体知ってるよう�
 
 ## キーバインド {#キーバインド}
 
-基本的に覚えられないので Hydra を使って定義している
+基本的に覚えられないので keymap-popup を使って定義している
 
 ```emacs-lisp
-(with-eval-after-load 'pretty-hydra
-  (pretty-hydra-define
-    yasnippet-hydra (:separator "-" :title "Yasnippet" :foreign-key warn :quit-key "q" :exit t)
-    ("Edit"
-     (("n" yas-new-snippet        "New")
-      ("v" yas-visit-snippet-file "Visit"))
+(my/keymap-popup-define kp/yasnippet
+  :description "Yasnippet"
+  :group "Edit"
+  "n" ("New"   yas-new-snippet)
+  "v" ("Visit" yas-visit-snippet-file)
 
-     "Other"
-     (("i" yas-insert-snippet  "Insert")
-      ("l" yas-describe-tables "List")
-      ("r" yas-reload-all      "Reload all")))))
+  :group "Other"
+  "i" ("Insert"     yas-insert-snippet)
+  "l" ("List"       yas-describe-tables)
+  "r" ("Reload all" yas-reload-all))
 ```
 
 | Key | 効果                           |
@@ -59,7 +58,8 @@ Emacs でそこそこ何かを書いている人なら大体知ってるよう�
 実は、どういう snippet があれば便利なのかよくわかってなくて
 snippet をほとんど登録してない。
 
-[yasnippet-snippets](https://github.com/AndreaCrotti/yasnippet-snippets) などのよくある snippet 集は、そんなの省略形をまず覚えられないだろと思っている。
+[yasnippet-snippets](https://github.com/AndreaCrotti/yasnippet-snippets) などのよくある snippet 集は、
+そんなの省略形をまず覚えられないだろと思っている。
 ivy で選択可能なので省略形は長くていいので中身がわかりやすい方が良い。
 
 また導入はしてないが [ivy-yasnippet](https://github.com/mkcms/ivy-yasnippet) を入れるとさらにそのあたりがやりやすくなるんじゃないかと思う。

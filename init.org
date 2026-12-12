@@ -2774,24 +2774,23 @@ See URL `https://textlint.github.io/'."
     #+end_src
 
 *** キーバインド
-    :PROPERTIES:
-    :ID:       68a17443-78fd-4602-aa01-cb19cb449599
-    :END:
-    基本的に覚えられないので Hydra を使って定義している
+:PROPERTIES:
+:ID:       68a17443-78fd-4602-aa01-cb19cb449599
+:END:
+基本的に覚えられないので keymap-popup を使って定義している
 
-    #+begin_src emacs-lisp :tangle inits/20-yasnippet.el
-(with-eval-after-load 'pretty-hydra
-  (pretty-hydra-define
-    yasnippet-hydra (:separator "-" :title "Yasnippet" :foreign-key warn :quit-key "q" :exit t)
-    ("Edit"
-     (("n" yas-new-snippet        "New")
-      ("v" yas-visit-snippet-file "Visit"))
+#+begin_src emacs-lisp :tangle inits/20-yasnippet.el
+(my/keymap-popup-define kp/yasnippet
+  :description "Yasnippet"
+  :group "Edit"
+  "n" ("New"   yas-new-snippet)
+  "v" ("Visit" yas-visit-snippet-file)
 
-     "Other"
-     (("i" yas-insert-snippet  "Insert")
-      ("l" yas-describe-tables "List")
-      ("r" yas-reload-all      "Reload all")))))
-    #+end_src
+  :group "Other"
+  "i" ("Insert"     yas-insert-snippet)
+  "l" ("List"       yas-describe-tables)
+  "r" ("Reload all" yas-reload-all))
+#+end_src
 
     | Key | 効果                                                |
     | n   | 現在のメジャーモード用に新しい snippet を作る       |
