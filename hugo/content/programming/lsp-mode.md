@@ -13,7 +13,8 @@ draft = false
 ## インストール {#インストール}
 
 lsp-mode 本体と
-UI 周りを担当する lsp-ui-mode の両方をインストールしている。また lsp-mode が有効になる際に lsp-ui-mode も同時に有効になるようにしている。
+UI 周りを担当する lsp-ui-mode の両方をインストールしている。
+また lsp-mode が有効になる際に lsp-ui-mode も同時に有効になるようにしている。
 
 ```emacs-lisp
 (el-get-bundle lsp-mode)
@@ -26,7 +27,8 @@ UI 周りを担当する lsp-ui-mode の両方をインストールしている�
 
 lsp-ui-doc はカーソル位置にある変数や関数などの説明を child frame で表示してくれるやつ。
 
-これがデフォルトではフレーム基準で右上に表示するのだが大きめの画面を分割して使っていると大分遠くに表示されてしまうので
+これがデフォルトではフレーム基準で右上に表示するのだが
+大きめの画面を分割して使っていると大分遠くに表示されてしまうので
 window 基準で表示するように設定を変更している
 
 ```emacs-lisp
@@ -54,37 +56,37 @@ window 基準で表示するように設定を変更している
 ```
 
 
-## Hydra の設定 {#hydra-の設定}
+## keymap-popup の設定 {#keymap-popup-の設定}
 
 ```emacs-lisp
-(with-eval-after-load 'pretty-hydra
-  (pretty-hydra-define pretty-hydra-lsp (:separator "-" :color blue :foreign-keys warn :title "LSP" :quit-key "q")
-    ("Find"
-     (("t" lsp-find-type-definition "type")
-      ("x" lsp-find-definition      "definition")
-      ("r" lsp-find-references      "references")
-      ("i" lsp-find-implementation  "implementation")
-      ("d" lsp-find-declaration     "declaration"))
+(my/keymap-popup-define kp/lsp
+  :description "LSP"
+  :group "Find"
+  "t" ("Type"           lsp-find-type-definition)
+  "x" ("Definition"     lsp-find-definition)
+  "r" ("References"     lsp-find-references)
+  "i" ("Implementation" lsp-find-implementation)
+  "d" ("Declaration"    lsp-find-declaration)
 
-     "Code"
-     (("m" lsp-rename        "rename")
-      ("f" lsp-format-buffer "format buffer")
-      ("F" lsp-format-region "format region"))
+  :group "Code"
+  "m" ("Rename"        lsp-rename)
+  "f" ("Format buffer" lsp-format-buffer)
+  "F" ("Format region" lsp-format-region)
 
-     "UI"
-     (("M" lsp-ui-imenu                      "imenu")
-      ("E" lsp-treemacs-errors-list          "errors")
-      ("V" lsp-ui-flycheck-list              "flycheck list")
-      ("X" lsp-ui-peek-find-definitions      "def")
-      ("R" lsp-ui-peek-find-references       "refs")
-      ("I" lsp-ui-peek-find-implementations  "implementation")
-      ("S" lsp-ui-peek-find-workspace-symbol "symbol"))
+  :group "UI"
+  "M" ("Imenu"                  lsp-ui-imenu)
+  "E" ("Errors list"            lsp-treemacs-errors-list)
+  "V" ("Flycheck list"          lsp-ui-flycheck-list)
+  "X" ("Peek definitions"       lsp-ui-peek-find-definitions)
+  "R" ("Peek references"        lsp-ui-peek-find-references)
+  "I" ("Peek implementations"   lsp-ui-peek-find-implementations)
+  "S" ("Peek workspace symbols" lsp-ui-peek-find-workspace-symbol)
 
-     "Server"
-     (("W" lsp-workspace-restart  "Restart")
-      ("Q" lsp-workspace-shutdown "Shutdown")
-      ("d" lsp-describe-session   "Session")
-      ("D" lsp-disconnect         "Disconnect")))))
+  :group "Server"
+  "W" ("Restart server"    lsp-workspace-restart)
+  "Q" ("Shutdown server"   lsp-workspace-shutdown)
+  "d" ("Describe session"  lsp-describe-session)
+  "D" ("Disconnect server" lsp-disconnect))
 ```
 
 
@@ -97,7 +99,8 @@ indent-region を使えずにいた
 <https://github.com/emacs-lsp/lsp-mode/issues/2915#issuecomment-855156802>
 
 を参考に
-lsp--formatting-indent-aliat に web-mode と tsx-ts-mode の設定を追加することで良い感じにインデントできるように調整している
+lsp--formatting-indent-aliat に web-mode と tsx-ts-mode の設定を追加することで
+良い感じにインデントできるように調整している
 
 ```emacs-lisp
 (with-eval-after-load 'lsp-mode
