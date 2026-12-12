@@ -3313,6 +3313,12 @@ git-gutter ほどではないけど多少のカスタマイズはできるはず
 [[https://github.com/emacsmirror/keymap-popup/tree/master][keymap-popup]] は keymap を定義して popup 表示するやつ。
 Hydra みたいなもんだね。
 ELPA にも登録されている
+*** lexical-bidings
+これがある方が良さそうなので
+
+#+begin_src emacs-lisp :tangle inits/10-keymap-popup.el
+;;; 10-keymap-popup.el --- Keymap Popup Configuration -*- lexical-binding: t; -*-
+#+end_src
 *** インストール
 ELPA にもあるけど el-get-lock で扱いやすいので emacsmirror からインストールしている。
 そのために recipe も書いた。
@@ -3404,7 +3410,18 @@ pretty-hydra の使い勝手に近付けたかったので色々やってる。
 (setopt keymap-popup-backend #'my/keymap-popup-backend)
 #+end_src
 
-*** その他の独自関数
+*** その他の独自関数・マクロ
+**** my/keymap-popup-define
+オリジナルの ~keymap-popup-define~ は再評価しても追加したコマンドが動かないので
+unbound して再定義するマクロを用意した
+
+#+begin_src emacs-lisp :tangle inits/10-keymap-popup.el
+(defmacro my/keymap-popup-define (name &rest args)
+  (declare (indent 1))
+  `(progn
+     (makunbound ',name)
+     (keymap-popup-define ,name ,@args)))
+#+end_src
 **** kp/toggle-description
 mode の toggle に利用するための関数を用意している。
 

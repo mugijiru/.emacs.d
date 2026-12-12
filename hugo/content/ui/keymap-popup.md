@@ -10,6 +10,15 @@ Hydra みたいなもんだね。
 ELPA にも登録されている
 
 
+## lexical-bidings {#lexical-bidings}
+
+これがある方が良さそうなので
+
+```emacs-lisp
+;;; 10-keymap-popup.el --- Keymap Popup Configuration -*- lexical-binding: t; -*-
+```
+
+
 ## インストール {#インストール}
 
 ELPA にもあるけど el-get-lock で扱いやすいので emacsmirror からインストールしている。
@@ -106,7 +115,21 @@ pretty-hydra の使い勝手に近付けたかったので色々やってる。
 ```
 
 
-## その他の独自関数 {#その他の独自関数}
+## その他の独自関数・マクロ {#その他の独自関数-マクロ}
+
+
+### my/keymap-popup-define {#my-keymap-popup-define}
+
+オリジナルの `keymap-popup-define` は再評価しても追加したコマンドが動かないので
+unbound して再定義するマクロを用意した
+
+```emacs-lisp
+(defmacro my/keymap-popup-define (name &rest args)
+  (declare (indent 1))
+  `(progn
+     (makunbound ',name)
+     (keymap-popup-define ,name ,@args)))
+```
 
 
 ### kp/toggle-description {#kp-toggle-description}
