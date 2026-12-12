@@ -42,32 +42,56 @@
 
 (add-to-list 'context-skk-programming-mode 'ruby-ts-mode)
 
-(with-eval-after-load 'major-mode-hydra
-  (let ((heads '("Ruby"
-                 (("{" enh-ruby-toggle-block               "Toggle block")
-                  ("e" enh-ruby-insert-end                 "Insert end")
-                  ("p" ruby-refactor-add-parameter         "Add param")
-                  ("i" ruby-refactor-convert-post-condition "if/unless block"))
+(my/keymap-popup-define kp/ruby-ts-mode
+  :description "Ruby"
+  :group "Edit"
+  "{" ("Toggle block"       enh-ruby-toggle-block)
+  "e" ("Insert end"        enh-ruby-insert-end)
+  "p" ("Add param"         ruby-refactor-add-parameter)
+  "i" ("if/unless block"   ruby-refactor-convert-post-condition)
 
-                 "Extract to"
-                 (("M" ruby-refactor-extract-to-method      "method")
-                  ("V" ruby-refactor-extract-local-variable "local variable")
-                  ("C" ruby-refactor-extract-constant       "constant"))
+  :group "Extract to"
+  "M" ("method"    ruby-refactor-extract-to-method)
+  "V" ("local var" ruby-refactor-extract-local-variable)
+  "C" ("constant"  ruby-refactor-extract-constant)
 
-                 "RSpec"
-                 (("l" ruby-refactor-extract-to-let "let")
-                  ("s" rspec-verify                 "Run associated spec")
-                  ("m" rspec-verify-method          "Run method spec")
-                  ("r" rspec-rerun                  "Rerun")
-                  ("f" rspec-run-last-failed        "Run last failed"))
+  :group "RSpec"
+  "l" ("Extract let"        ruby-refactor-extract-to-let)
+  "s" ("Run associated spec" rspec-verify)
+  "m" ("Run method spec"     rspec-verify-method)
+  "r" ("Rerun last spec"     rspec-rerun)
+  "f" ("Run last failed spec" rspec-run-last-failed)
 
-                 "REPL"
-                 (("I" inf-ruby "inf-ruby"))
+  :group "REPL"
+  "I" ("inf-ruby" inf-ruby)
 
-                 "Other"
-                 (("j" dumb-jump-go     "Dumb Jump")
-                  ("o" kp/origami-popup "Origami")))))
-    (eval `(major-mode-hydra-define enh-ruby-mode (:separator "-" :quit-key "q" :title (concat (nerd-icons-mdicon "nf-md-language_ruby") " Ruby commands"))
-             (,@heads)))
-    (eval `(major-mode-hydra-define ruby-ts-mode  (:separator "-" :quit-key "q" :title (concat (nerd-icons-mdicon "nf-md-language_ruby") " Ruby commands"))
-             (,@heads)))))
+  :group "Other"
+  "j" ("Dumb Jump" dumb-jump-go)
+  "o" ("Origami menu" kp/origami-popup))
+
+(my/keymap-popup-define kp/enh-ruby-mode
+  :description "Ruby"
+  :group "Edit"
+  "{" ("Toggle block"       enh-ruby-toggle-block)
+  "e" ("Insert end"        enh-ruby-insert-end)
+  "p" ("Add param"         ruby-refactor-add-parameter)
+  "i" ("if/unless block"   ruby-refactor-convert-post-condition)
+
+  :group "Extract to"
+  "M" ("method"    ruby-refactor-extract-to-method)
+  "V" ("local var" ruby-refactor-extract-local-variable)
+  "C" ("constant"  ruby-refactor-extract-constant)
+
+  :group "RSpec"
+  "l" ("Extract let"        ruby-refactor-extract-to-let)
+  "s" ("Run associated spec" rspec-verify)
+  "m" ("Run method spec"     rspec-verify-method)
+  "r" ("Rerun last spec"     rspec-rerun)
+  "f" ("Run last failed spec" rspec-run-last-failed)
+
+  :group "REPL"
+  "I" ("inf-ruby" inf-ruby)
+
+  :group "Other"
+  "j" ("Dumb Jump" dumb-jump-go)
+  "o" ("Origami menu" kp/origami-popup))
