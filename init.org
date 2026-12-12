@@ -2057,47 +2057,52 @@ GitHub Copilot Chat を有効にするための認証コードとメッセージ
   (setopt gh-copilot-chat-commit-prompt (concat "description には英語 body には日本語を用いる。また1行は66文字以内に収めること。ただし日本語は1文字を2文字換算とする\n" my/gh-copilot-chat-commit-prompt-original)))
   #+end_src
 *** キーバインド
-色々な起動コマンドがあるので ~pretty-hydra~ を使って Hydra の定義をしてる。
+色々な起動コマンドがあるので ~keymap-popup~ を使って入力メニューの定義をしてる。
 使うのは偏るかもしれないけど、とりあえずこれで行ってみる
 
 #+begin_src emacs-lisp :tangle inits/30-copilot.el
-(with-eval-after-load 'pretty-hydra
-  (pretty-hydra-define copilot-chat-hydra
-    (:separator "-" :color teal :foreign-key warn :title (concat (nerd-icons-mdicon "nf-md-robot") " Copilot Chat") :quit-key "q")
-    ("Launch"
-     (("c" gh-copilot-chat-display             "Chat")
-      ("S" gh-copilot-chat-switch-to-buffer    "Switch")
-      ("d" gh-copilot-chat-doc                 "Doc")
-      ("r" gh-copilot-chat-review-whole-buffer "Review")
-      ("f" gh-copilot-chat-fix                 "Fix")
-      ("C" gh-copilot-chat-ask-and-insert      "Insert")
-      ("o" gh-copilot-chat-optimize            "Optimize")
-      ("t" gh-copilot-chat-test                "Write test"))
-     "Explain"
-     (("e" gh-copilot-chat-explain                "Selected")
-      ("s" gh-copilot-chat-explain-symbol-at-line "Symbol at line")
-      ("f" gh-copilot-chat-explain-defun          "Function"))
-     "Commit message"
-     (("I" gh-copilot-chat-insert-commit-message "Insert")))))
+(my/keymap-popup-define kp/copilot-chat
+  :description "Copilot Chat"
+  :group "Launch"
+  "c" ("Chat"             gh-copilot-chat-display)
+  "S" ("Switch"           gh-copilot-chat-switch-to-buffer)
+  "d" ("Doc"              gh-copilot-chat-doc)
+  "r" ("Review"           gh-copilot-chat-review-whole-buffer)
+  "f" ("Fix"              gh-copilot-chat-fix)
+  "C" ("Insert"           gh-copilot-chat-ask-and-insert)
+  "o" ("Optimize"         gh-copilot-chat-optimize)
+  "t" ("Write test"       gh-copilot-chat-test)
+
+  :group "Explain"
+  "e" ("Selected"         gh-copilot-chat-explain)
+  "s" ("Symbol at line"   gh-copilot-chat-explain-symbol-at)
+  "F" ("Function"         gh-copilot-chat-explain-defun)
+
+  :group "Commit message"
+  "I" ("Insert"           gh-copilot-chat-insert-commit-message))
 #+end_src
 
 transient も標準で定義されているので
-それを各 prompt-mode で [[id:1daf2240-355e-4ecf-8a7d-875062872207][major-mode-hydra]] 経由で起動できるようにしている。
+それを各 prompt-mode で ~kp/major-mode-popup~ 経由で起動できるようにしている。
 
 #+begin_src emacs-lisp :tangle inits/30-copilot.el
-(with-eval-after-load 'major-mode-hydra
-  (major-mode-hydra-define copilot-chat-org-prompt-mode (:separator "-" :quit-key "q" :title (concat (nerd-icons-mdicon "nf-md-robot") " Copilot Chat Org Prompt"))
-    ("Common"
-     (("m" gh-copilot-chat-transient "Menu"))))
-  (major-mode-hydra-define copilot-chat-markdown-prompt-mode (:separator "-" :quit-key "q" :title (concat (nerd-icons-mdicon "nf-md-robot") " Copilot Chat Markdown Prompt"))
-    ("Common"
-     (("m" gh-copilot-chat-transient "Menu"))))
-  (major-mode-hydra-define copilot-chat-shell-mode (:separator "-" :quit-key "q" :title (concat (nerd-icons-mdicon "nf-md-robot") " Copilot Chat Shell Prompt"))
-    ("Common"
-     (("m" gh-copilot-chat-transient "Menu")))))
+(my/keymap-popup-define kp/copilot-chat-org-prompt-mode
+  :description "Copilot Chat Org Prompt"
+  :group "Common"
+  "m" ("Menu" gh-copilot-chat-transient))
+
+(my/keymap-popup-define kp/copilot-chat-markdown-prompt-mode
+  :description "Copilot Chat Markdown Prompt"
+  :group "Common"
+  "m" ("Menu" gh-copilot-chat-transient))
+
+(my/keymap-popup-define kp/copilot-chat-shell-mode
+  :description "Copilot Chat Shell Prompt"
+  :group "Common"
+  "m" ("Menu" gh-copilot-chat-transient))
 #+end_src
 
-まあ pretty-hydra で定義されているやつを移植したりしても良さそうだけど
+まあ keymap-popup で定義されているやつを移植したりしても良さそうだけど
 一旦ミニマムに対応。頑張るのも面倒なので。
 ** dmacro
 :PROPERTIES:
