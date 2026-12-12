@@ -1665,13 +1665,6 @@ keycohrd は2つのキーを同時押しというキーバインドを実現す�
 #+begin_src emacs-lisp :tangle inits/80-global-keybinds.el
 (key-chord-define-global "jk" 'my/context-hydra)
 #+end_src
-
-あとは major-mode-hydra もすぐ起動できるようにするために
-~mn~ を叩くと起動するようにしている
-
-#+begin_src emacs-lisp :tangle inits/80-global-keybinds.el
-(key-chord-define-global "mn" 'major-mode-hydra)
-#+end_src
 *** yes or no ではなく y or n で質問する
 :PROPERTIES:
 :ID:       32fa9132-5975-42d5-b36f-5429e384081b

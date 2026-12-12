@@ -5,7 +5,9 @@ draft = false
 
 ## 概要 {#概要}
 
-Emacs では様々なグローバルマイナーモードが存在したりしていていつでも使えるようなコマンドが多数存在するのでここでまとめて定義している。
+Emacs では様々なグローバルマイナーモードが存在したりしていて
+いつでも使えるようなコマンドが多数存在するので
+ここでまとめて定義している。
 
 が、Hydra 関係もここに書くと項目が大きくなりすぎるので、それはまた別途定義している。
 
@@ -38,7 +40,8 @@ string-replace はよく使うのでそれなりに使いやすいキーにア�
 (keymap-global-set "M-g r" 'replace-string)
 ```
 
-replace-regexp もまあまあ使うけどそれはキーを当ててないのでどこかでなんとかしたい。
+replace-regexp もまあまあ使うけどそれはキーを当ててないので
+どこかでなんとかしたい。
 Hydra 使う?
 
 
@@ -51,7 +54,8 @@ C-x C-j の方も設定は生きているが使ってない。っていうか忘
 (keymap-global-set "C-\\" 'skk-mode)
 ```
 
-余談だけど org-mode とか commit message 書く時とかは自動で有効になるようにしたい気はする。
+余談だけど org-mode とか commit message 書く時とかは
+自動で有効になるようにしたい気はする。
 
 
 ## C-s を swiper に置き換え {#c-s-を-swiper-に置き換え}
@@ -71,7 +75,8 @@ swiper の方が絞り込みができて便利だしカッチョいいのでそ�
 
 C-x o はデフォルトだと順番に window を移動するコマンドだが
 ace-window を使えばたくさん画面分割している時の移動が楽だし
-2分割の時は元の挙動と同様に2つの window を行き来する感じになので完全に置き換えても大丈夫と判断して、置き換えている。
+2分割の時は元の挙動と同様に2つの window を行き来する感じになので
+完全に置き換えても大丈夫と判断して、置き換えている。
 
 ```emacs-lisp
 (keymap-global-set "C-x o" 'ace-window)
@@ -90,7 +95,8 @@ window を移動できるようにしている
 (windmove-default-keybindings)
 ```
 
-ただし org-mode のキーバインドとぶつかるので実はあまり使ってないしそろそろ無効にしてもいいんじゃないかなという気もしている
+ただし org-mode のキーバインドとぶつかるので実はあまり使ってないし
+そろそろ無効にしてもいいんじゃないかなという気もしている
 
 
 ## undo/redo {#undo-redo}
@@ -105,7 +111,9 @@ undo  と redo には undo-fu を使っている
 
 ## \\ を入力した時に円マークにならないようにする設定 {#を入力した時に円マークにならないようにする設定}
 
-Mac だとデフォルト状態だと \\ を入れると円マークになるのだがプログラムを書く上ではバックスラッシュであってほしいので円マークが入力された時はバックスラッシュが入力されたように扱われるようにしている。
+Mac だとデフォルト状態だと \\ を入れると円マークになるのだが
+プログラムを書く上ではバックスラッシュであってほしいので
+円マークが入力された時はバックスラッシュが入力されたように扱われるようにしている。
 
 ```emacs-lisp
 (define-key global-map [?¥] [?\\])
@@ -114,12 +122,14 @@ Mac だとデフォルト状態だと \\ を入れると円マークになるの
 (define-key global-map [?\C-\M-¥] [?\C-\M-\\])
 ```
 
-ただ、たまに円マークを出したくなる時があるのでその時はどうすべきかという課題がある。
+ただ、たまに円マークを出したくなる時があるので
+その時はどうすべきかという課題がある。
 
 
 ## multiple-cursors {#multiple-cursors}
 
-カーソルを複数表示できる [multiple-cursors](https://github.com/magnars/multiple-cursors.el) 用のキーバインド。基本的には公式 README に従って設定している。
+カーソルを複数表示できる [multiple-cursors](https://github.com/magnars/multiple-cursors.el) 用のキーバインド。
+基本的には公式 README に従って設定している。
 
 ```emacs-lisp
 ;; multiple-cursors
@@ -134,7 +144,9 @@ Ladicle さんの <https://ladicle.com/post/config/#multiple-cursor> の設定�
 
 ## Ivy {#ivy}
 
-Helm から乗り換えて今はこちらをメインで使っている。基本的には既存のキーバインドの持っていた機能が強化されるようなコマンドを代わりに割り当てている。デフォルトより良い感じで良い。
+Helm から乗り換えて今はこちらをメインで使っている。
+基本的には既存のキーバインドの持っていた機能が強化されるようなコマンドを代わりに割り当てている。
+デフォルトより良い感じで良い。
 
 ```emacs-lisp
 (keymap-global-set "M-x" 'counsel-M-x)
@@ -153,18 +165,21 @@ Helm から乗り換えて今はこちらをメインで使っている。基本
 
 ## zoom-window <span class="tag"><span class="unused">unused</span></span> {#zoom-window}
 
-[zoom-window](https://github.com/emacsorphanage/zoom-window) は tmux の zoom 機能のように選択している window だけを表示したり戻したりができるパッケージ。
+[zoom-window](https://github.com/emacsorphanage/zoom-window) は tmux の zoom 機能のように
+選択している window だけを表示したり戻したりができるパッケージ。
 
 ```emacs-lisp
 (keymap-global-set "C-x 1" 'zoom-window-zoom)
 ```
 
-実は戻すことがあんまりないので、このキーバインドは戻してもいいかもしれないなと思っていたりする。
+実は戻すことがあんまりないので、
+このキーバインドは戻してもいいかもしれないなと思っていたりする。
 
 
 ## neotree <span class="tag"><span class="unused">unused</span></span> {#neotree}
 
-Neotree は IDE みたいにファイルツリーを表示を表示するパッケージ。有効にしているとちょっぴりモダンな雰囲気になるぞい。
+Neotree は IDE みたいにファイルツリーを表示を表示するパッケージ。
+有効にしているとちょっぴりモダンな雰囲気になるぞい。
 
 ```emacs-lisp
 (keymap-global-set "<f8>" 'neotree-toggle)
@@ -176,7 +191,8 @@ Helm でも起動できるようにしているので、こっちの設定は外
 
 ## embark {#embark}
 
-まだ活用できてないが Embark 用に `C-;` を bind した。かつて Helm あたりで使っていたキーバインドだね、なつかしいね。
+まだ活用できてないが Embark 用に `C-;` を bind した。
+かつて Helm あたりで使っていたキーバインドだね、なつかしいね。
 
 ```emacs-lisp
 (keymap-global-set "C-;" 'embark-act)
@@ -194,24 +210,20 @@ Helm でも起動できるようにしているので、こっちの設定は外
 (keymap-global-set (concat my/org-mode-prefix-key "l") 'org-store-link)
 ```
 
-けど org-mode 用の Hydra も用意しているのでこれもそろそろ削除かな……
+けど org-mode 用の Hydra も用意しているので
+これもそろそろ削除かな……
 
 
 ## keychord {#keychord}
 
 keycohrd は2つのキーを同時押しというキーバインドを実現するパッケージ。
 
-とりあえず jk を入力するとグローバルに使いたいコマンドを載せた Hydra が起動するようにしている。めっちゃ使ってる。便利。
+とりあえず jk を入力すると
+グローバルに使いたいコマンドを載せた Hydra が起動するようにしている。
+めっちゃ使ってる。便利。
 
 ```emacs-lisp
 (key-chord-define-global "jk" 'my/context-hydra)
-```
-
-あとは major-mode-hydra もすぐ起動できるようにするために
-`mn` を叩くと起動するようにしている
-
-```emacs-lisp
-(key-chord-define-global "mn" 'major-mode-hydra)
 ```
 
 
@@ -225,4 +237,5 @@ y だけで済ませられるようにしている。
 (defalias 'yes-or-no-p 'y-or-n-p)
 ```
 
-一応 Emacs 的には重要なのは yes/no で回答するようになっていたはずなのでより安全に使いたい人はこの設定は入れない方が良いはず。
+一応 Emacs 的には重要なのは yes/no で回答するようになっていたはずなので
+より安全に使いたい人はこの設定は入れない方が良いはず。
