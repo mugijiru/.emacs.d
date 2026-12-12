@@ -5,7 +5,8 @@ draft = false
 
 ## 概要 {#概要}
 
-[org-roam](https://www.orgroam.com/) は記事同士のリンク周りを強化して、検索機能を提供したり繋がりを可視化したりしてくれるやつ。繋がりを可視化することでアイデア同士の結び付きを見つけたりとかに使えるっぽい
+[org-roam](https://www.orgroam.com/) は記事同士のリンク周りを強化して、検索機能を提供したり繋がりを可視化したりしてくれるやつ。
+繋がりを可視化することでアイデア同士の結び付きを見つけたりとかに使えるっぽい
 
 内部的には SQLite を使ってリンクを cache しているっぽい。
 
@@ -24,7 +25,8 @@ el-get 本体ではレシピを提供していないのでとりあえず自前�
        :depends (dash emacsql magit org-mode))
 ```
 
-依存関係として emacsql と pg が必要だがそれらのレシピは古かったりするので自前で用意している
+依存関係として emacsql と pg が必要だがそれらのレシピは古かったりするので
+自前で用意している
 
 ```emacs-lisp
 (:name emacsql
@@ -58,7 +60,8 @@ el-get 本体ではレシピを提供していないのでとりあえず自前�
 既存の org ファイル全てを対象にすると最初の DB 構築で無限に時間がかかるので
 org フォルダの下に roam というフォルダを掘ってその中だけを対象としている。
 
-また node を検索する時にデフォルト設定だと情報が足らないのでファイル名やタグも検索できるように調整している
+また node を検索する時にデフォルト設定だと情報が足らないので
+ファイル名やタグも検索できるように調整している
 
 ```emacs-lisp
 (setopt org-roam-directory (file-truename (concat org-directory "roam/")))
@@ -74,22 +77,16 @@ org フォルダの下に roam というフォルダを掘ってその中だけ�
 
 ## キーバインド {#キーバインド}
 
-とりあえず忘れても使えるように pretty-hydra で操作できるように設定している
+とりあえず忘れても使えるように keymap-popup で操作できるように設定している
 
 ```emacs-lisp
-(with-eval-after-load 'pretty-hydra
-  (pretty-hydra-define
-    org-roam-hydra
-    (:separator "-"
-                :color teal
-                :foreign-key warn
-                :title (concat (all-the-icons-material "graphic_eq") " Roam")
-                :quit-key "q")
-    ("Node"
-     (("f" org-roam-node-find "Find")
-      ("r" org-roam-node-random "Random"))
+(my/keymap-popup-define kp/org-roam
+  :description "Org Roam"
+  :group "Node"
+  "f" ("Find"   org-roam-node-find)
+  "r" ("Random" org-roam-node-random)
 
-     "DB"
-     (("S" org-roam-db-sync "Sync")
-      ("C" org-roam-db-clear-all "Clear")))))
+  :group "DB"
+  "S" ("Sync"  org-roam-db-sync)
+  "C" ("Clear" org-roam-db-clear-all))
 ```
