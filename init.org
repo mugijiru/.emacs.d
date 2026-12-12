@@ -8272,6 +8272,17 @@ Codex でいつも read-only で動かしているので、その設定だけ入
 (setopt agent-shell-openai-codex-environment '("INITIAL_AGENT_MODE=read-only"))
 (setopt agent-shell-openai-default-session-mode-id "read-only")
 #+end_src
+*** キーバインド
+keymap-popup を使って keybind を定義している
+
+#+begin_src emacs-lisp :tangle inits/50-agent-shell.el
+(my/keymap-popup-define kp/agent-shell-mode
+  :description "Agent Shell"
+  :group "Operation"
+  "!" ("Abort" agent-shell-abort)
+  "c" ("Clear" agent-shell-clear-buffer)
+  "r" ("Restart" agent-shell-restart))
+#+end_src
 ** aidermacs
 :PROPERTIES:
 :ID:       f4971222-a485-42ab-9035-26c5724a64ff

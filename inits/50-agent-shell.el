@@ -3,7 +3,7 @@
 (setopt agent-shell-openai-codex-environment '("INITIAL_AGENT_MODE=read-only"))
 (setopt agent-shell-openai-default-session-mode-id "read-only")
 
-(keymap-popup-define kp/agent-shell-mode
+(my/keymap-popup-define kp/agent-shell-mode
   :description "Agent Shell"
   :group "Operation"
   "!" ("Abort" agent-shell-abort)
