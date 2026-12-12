@@ -20,7 +20,8 @@ weight = 11
 
 ## 同期するコマンドの用意 {#同期するコマンドの用意}
 
-バッファと Trello との同期する関数はあるのだけどコマンドにはなっていなかったので同期するためのコマンドを用意している
+バッファと Trello との同期する関数はあるのだけど
+コマンドにはなっていなかったので同期するためのコマンドを用意している
 
 ```emacs-lisp
 (defun my/org-trello-fetch-buffer ()
@@ -31,27 +32,22 @@ weight = 11
 
 ## キーバインド設定 {#キーバインド設定}
 
-キーバインドは覚えられないので、いつも通り [pretty-hydra](https://github.com/jerrypnz/major-mode-hydra.el#pretty-hydra) で Hydra のやつを用意している
+キーバインドは覚えられないので、
+keymap-popup の定義を用意している
 
 ```emacs-lisp
-(with-eval-after-load 'pretty-hydra
-  (pretty-hydra-define
-    org-trello-hydra
-    (:separator "-"
-                :color teal
-                :foreign-key warn
-                :title (concat (all-the-icons-faicon "trello") "  Org Trello commands")
-                :quit-key "q")
-    ("Install"
-     (("i" org-trello-install-board-metadata "Board metadata")
-      ("I" org-trello-install-key-and-token "Setup"))
+(my/keymap-popup-define kp/org-trello
+  :description "Org Trello"
+  :group "Install"
+  "i" ("Board metadata" org-trello-install-board-metadata)
+  "I" ("Setup" org-trello-install-key-and-token)
 
-     "Sync"
-     (("s" my/org-trello-fetch-buffer "← Trello")
-      ("S" org-trello-sync-buffer "→ Trello"))
+  :group "Sync"
+  "s" ("← Trello" my/org-trello-fetch-buffer)
+  "S" ("→ Trello" org-trello-sync-buffer)
 
-     "Other"
-     (("V" org-trello-version "Version")))))
+  :group "Other"
+  "V" ("Version" org-trello-version))
 ```
 
 | Key | 効果                  |

@@ -11758,27 +11758,21 @@ nil だと移動先候補PATHの最後の部分しか表示されないので
 :ID:       c3b270b0-69dc-4ea0-a813-ef94ac879d8c
 :END:
 キーバインドは覚えられないので、
-いつも通り [[https://github.com/jerrypnz/major-mode-hydra.el#pretty-hydra][pretty-hydra]] で Hydra のやつを用意している
+keymap-popup の定義を用意している
 
 #+begin_src emacs-lisp :tangle inits/61-org-trello.el
-(with-eval-after-load 'pretty-hydra
-  (pretty-hydra-define
-    org-trello-hydra
-    (:separator "-"
-                :color teal
-                :foreign-key warn
-                :title (concat (all-the-icons-faicon "trello") "  Org Trello commands")
-                :quit-key "q")
-    ("Install"
-     (("i" org-trello-install-board-metadata "Board metadata")
-      ("I" org-trello-install-key-and-token "Setup"))
+(my/keymap-popup-define kp/org-trello
+  :description "Org Trello"
+  :group "Install"
+  "i" ("Board metadata" org-trello-install-board-metadata)
+  "I" ("Setup" org-trello-install-key-and-token)
 
-     "Sync"
-     (("s" my/org-trello-fetch-buffer "← Trello")
-      ("S" org-trello-sync-buffer "→ Trello"))
+  :group "Sync"
+  "s" ("← Trello" my/org-trello-fetch-buffer)
+  "S" ("→ Trello" org-trello-sync-buffer)
 
-     "Other"
-     (("V" org-trello-version "Version")))))
+  :group "Other"
+  "V" ("Version" org-trello-version))
 #+end_src
 
 | Key | 効果                                 |
