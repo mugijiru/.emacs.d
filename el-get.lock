@@ -111,7 +111,7 @@
                           "18d6641bba72cba3c00018cee737ea8b454f64a8")
         (nerd-icons :checksum
                     "760ea462e5edd431ec530e4d3a6abb7a4e05f95b")
-        (copilot :checksum "c6ba0b8d981bf785d79ef717a663f0e3060a176d")
+        (copilot :checksum "88fa69cf3707d7f30dd7dadf39f77ddc09f4c33a")
         (editorconfig :checksum
                       "b18fcf7fdea1ce84b7fdc60360ad8016b5c00d79")
         (emacs-sqlite3-api :checksum
