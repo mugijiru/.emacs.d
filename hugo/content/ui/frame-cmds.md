@@ -5,7 +5,9 @@ draft = false
 
 ## 概要 {#概要}
 
-[frame-cmds](https://www.emacswiki.org/emacs/frame-cmds.el) は Emacs のフレーム操作に関するコマンド集。上下左右に移動したり広げたりといったことができる。いや、他にもできそうなんだけど、私がそれを把握してない。
+[frame-cmds](https://www.emacswiki.org/emacs/frame-cmds.el) は Emacs のフレーム操作に関するコマンド集。
+上下左右に移動したり広げたりといったことができる。
+いや、他にもできそうなんだけど、私がそれを把握してない。
 
 
 ## インストール {#インストール}
@@ -40,21 +42,22 @@ draft = false
 
 ## キーバインド {#キーバインド}
 
-無論キーバインドは覚えられないので以下のように Hydra で定義している
+無論キーバインドは覚えられないので以下のように keymap-popup で定義している。
 
 ```emacs-lisp
-(pretty-hydra-define window-control-hydra (:separator "-" :title "Window Control" :exit nil :quit-key "q")
-  ("Move"
-   (("h" move-frame-left  "Left")
-    ("j" move-frame-down  "Down")
-    ("k" move-frame-up    "Up")
-    ("l" move-frame-right "Right"))
+(my/keymap-popup-define kp/window-control
+  :description "Window Control"
+  :group "Move"
+  "h" ("Left"  move-frame-left)
+  "j" ("Down"  move-frame-down)
+  "k" ("Up"    move-frame-up)
+  "l" ("Right" move-frame-right)
 
-   "Resize"
-   (("H" shrink-frame-horizontally "H-")
-    ("J" enlarge-frame "V+")
-    ("K" shrink-frame "V-")
-    ("L" enlarge-frame-horizontally "H+"))))
+  :group "Resize"
+  "H" ("H-" shrink-frame-horizontally)
+  "J" ("V+" enlarge-frame)
+  "K" ("V-" shrink-frame)
+  "L" ("H+" enlarge-frame-horizontally))
 ```
 
 | Key | 効果     |
