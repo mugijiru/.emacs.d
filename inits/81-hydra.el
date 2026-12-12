@@ -122,7 +122,7 @@
   "w" ("Swap Window"    ace-swap-window)
 
   :group "Tool"
-  "SPC" ("Hydra(Major)"  major-mode-hydra)
+  "SPC" ("Hydra(Major)"  kp/major-mode-popup)
   "H" ("Hydra(Project)"  my/project-hydra)
   "s" ("Toggle switches" kp/toggle-popup)
   "c" ("Capture"         counsel-org-capture)
@@ -145,7 +145,7 @@
 
   :group "Other"
   ";"   ("Usefull commands" kp/usefull-commands-popup)
-  "SPC" ("Major mode"       major-mode-hydra)
+  "SPC" ("Major mode"       kp/major-mode-popup)
   "P"   ("Projectile"       kp/projectile-popup)
 
   :group ("Decoration" :if (lambda () (or (eq major-mode 'org-mode)
