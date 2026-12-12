@@ -3339,7 +3339,7 @@ ELPA にもあるけど el-get-lock で扱いやすいので emacsmirror から�
 #+begin_src emacs-lisp :tangle inits/10-keymap-popup.el
 (el-get-bundle keymap-popup)
 #+end_src
-*** 設定
+*** 表示設定
 pretty-hydra の使い勝手に近付けたかったので色々やってる。
 
 まず description を title 扱いで header に表示するできるようにごにゃっと。
@@ -3411,20 +3411,72 @@ pretty-hydra の使い勝手に近付けたかったので色々やってる。
 #+begin_src emacs-lisp :tangle inits/10-keymap-popup.el
 (setopt keymap-popup-backend #'my/keymap-popup-backend)
 #+end_src
-*** キー設定
-Hydra で設定している中で最も小さい設定だった text-scale の定義を
-keymap-popup に移植した。
+
+*** その他の独自関数
+**** kp/toggle-description
+mode の toggle に利用するための関数を用意している。
+
+[[https://github.com/emacsmirror/keymap-popup/blob/master/docs/keymap-popup.org#72-toggles-with-switch][:switch]] というオプションもあるのだけど
+これは単に値を反転させるだけなので mode の切り替えにはあまり向いていない。
+というわけで独自関数で対応している
 
 #+begin_src emacs-lisp :tangle inits/10-keymap-popup.el
-(keymap-popup-define kp/text-scale
-  :description "Text Scale"
-  :group "Scale"
-  "+" ("Increase" text-scale-increase)
-  "-" ("Decrease" text-scale-decrease)
-  "0" ("Reset" (text-scale-set 0)))
+(defun kp/toggle-description (label predicate)
+  (lambda ()
+    (let ((enabled
+           (cond
+            ((and (symbolp predicate) (boundp predicate))
+             (symbol-value predicate))
+            ((functionp predicate)
+             (funcall predicate)))))
+      (concat label " "
+              (if enabled
+                  (propertize "[on]" 'face 'success)
+                (propertize "[off]" 'face 'shadow))))))
+#+end_src
+**** kp/major-mode-popup と関連関数
+[[https://github.com/jerrypnz/major-mode-hydra.el][major-mode-hydra]] の機能を置き換えるための関数群。
+
+まず ~kp/major-mode-name-for~ は指定された mode から
+~kp/hoge-mode-popup~ のような変数を取得するために定義している。
+
+#+begin_src emacs-lisp :tangle inits/10-keymap-popup.el
+(defun kp/major-mode-name-for (mode)
+  (intern (format "kp/%s-popup" mode)))
 #+end_src
 
-一旦これに置き換えてみている
+次に ~kp/major-mode-dispatch~ は
+指定された mode から keymap-popup の定義があるか確認して
+あればそれを起動する関数。
+この中で上記の関数を利用している。
+
+#+begin_src emacs-lisp :tangle inits/10-keymap-popup.el
+(defun kp/major-mode-dispatch (mode)
+  (let ((keymap (kp/major-mode-name-for mode)))
+    (if (fboundp keymap)
+        (call-interactively keymap)
+      (message "No major mode keymap popup defined for %s" mode))))
+#+end_src
+
+最後に ~kp/major-mode-popup~ は
+これは上記関数をただ呼ぶだけの interactive 関数。
+
+#+begin_src emacs-lisp :tangle inits/10-keymap-popup.el
+(defun kp/major-mode-popup ()
+  "Show the keymap popup for the current major mode."
+  (interactive)
+  (kp/major-mode-dispatch major-mode))
+#+end_src
+
+このあたりはもう少し整理とかした方が良さそう。
+
+*** キー設定
+~keymap-popup-default-popup-key~ はデフォルトだと ~h~ だけど
+~h~ は何かと使いたいのでとりあえず ~?~ に置き換えている
+
+#+begin_src emacs-lisp :tangle inits/10-keymap-popup.el
+(setopt keymap-popup-default-popup-key "?")
+#+end_src
 ** keypression
 :PROPERTIES:
 :EXPORT_FILE_NAME: keypression
