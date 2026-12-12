@@ -5561,34 +5561,33 @@ counsel-projectile はいくつかの絞り込み処理を提供してくれて�
 :END:
 デフォルトでいくつかのキーバインドが用意されてるようだけど
 そんなものさっぱり覚えられないので
-とりあえずいくつかを Hydra で叩けるようにしている
+とりあえずいくつかを keymap-popup で叩けるようにしている
 
 #+begin_src emacs-lisp :tangle inits/30-projectile.el
-(with-eval-after-load 'pretty-hydra
-  (pretty-hydra-define
-    projectile-hydra (:separator "-" :title (concat (nerd-icons-mdicon "nf-md-rocket_launch") " Projectile") :foreign-key warn :quit-key "q" :exit t)
-    ("Find"
-     (("f" counsel-projectile-find-file "Find File")
-      ("d" counsel-projectile-find-dir "Find Dir")
-      ("r" projectile-recentf "Recentf"))
+(my/keymap-popup-define kp/projectile
+  :description "Projectile"
+  :group "Find"
+  "f" ("Find File" counsel-projectile-find-file)
+  "d" ("Find Dir" counsel-projectile-find-dir)
+  "r" ("Recentf" projectile-recentf)
 
-     "Edit"
-     (("R" projectile-replace "Replace"))
+  :group "Edit"
+  "R" ("Replace" projectile-replace)
 
-     "Jump"
-     (("l" projectile-edit-dir-locals "dir-locals")
-      ("D" my/projectile-goto-docker-file "Dockerfile")
-      ("C" my/projectile-goto-circleci-config "CircleCI Config")
-      ("c" my/projectile-goto-rubocop-config ".rubocop.yml"))
+  :group "Jump"
+  "l" ("dir-locals" projectile-edit-dir-locals)
+  "D" ("Dockerfile" my/projectile-goto-dockerfile)
+  "C" ("CircleCI Config" my/projectile-goto-circleci-config)
+  "c" (".rubocop.yml" my/projectile-goto-rubocop-config)
 
-     "Search"
-     (("g" counsel-projectile-rg "RipGrep(Counsel)")
-      ("G" projectile-ripgrep    "RipGrep"))
+  :group "Search"
+  "g" ("RipGrep(Counsel)" counsel-projectile-rg)
+  "G" ("RipGrep" projectile-ripgrep)
 
-     "Other"
-     (("p" (counsel-projectile-switch-project 'counsel-projectile-switch-project-action-vc) "Switch Project")
-      ("o" counsel-projectile-org-capture "Capture")
-      ("SPC" my/project-hydra "Hydra")))))
+  :group "Other"
+  "p" ("Switch Project" (lambda () (interactive) (counsel-projectile-switch-project 'counsel-projectile-switch-project-action-vc)))
+  "o" ("Capture" counsel-projectile-org-capture)
+  "SPC" ("Hydra" my/project-keymap-popup))
 #+end_src
 
 | Key | 効果                                           |
