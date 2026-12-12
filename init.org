@@ -2311,52 +2311,48 @@ el-get のレシピは GitHub を見ているので安心
 (el-get-bundle origami)
     #+end_src
 *** キーバインド
-    :PROPERTIES:
-    :ID:       fe35c944-b5f0-4698-b26f-6e6667e58bd2
-    :END:
-    origami-mode-map では以下のように動くように設定している。
+:PROPERTIES:
+:ID:       fe35c944-b5f0-4698-b26f-6e6667e58bd2
+:END:
+origami-mode-map では以下のように動くように設定している。
 
-    | Key         | 効果                                                              |
-    | <backtab>   | 再帰的に折り畳んだり開いたりするやつ。org-mode の fold と似た感じ |
-    | M-<backtab> | そのノードだけ表示する                                            |
+| Key         | 効果                                                              |
+| <backtab>   | 再帰的に折り畳んだり開いたりするやつ。org-mode の fold と似た感じ |
+| M-<backtab> | そのノードだけ表示する                                            |
 
-    #+begin_src emacs-lisp :tangle inits/50-origami.el
+#+begin_src emacs-lisp :tangle inits/50-origami.el
 (with-eval-after-load 'origami
   (define-key origami-mode-map (kbd "<backtab>") 'origami-recursively-toggle-node)
   (define-key origami-mode-map (kbd "M-<backtab>") 'origami-show-only-node))
-    #+end_src
+#+end_src
 
-    ただこれだけだと多分足りないので Hydra で色々定義している。
+ただこれだけだと多分足りないので keymap-popup で色々定義している。
 
-    #+begin_src emacs-lisp :tangle inits/50-origami.el
-(with-eval-after-load 'pretty-hydra
-  (pretty-hydra-define origami-hydra
-    (:separator "-" :quit-key "q" :title "Origami")
-    ("Node"
-     (("o" origami-open-node "Open")
-      ("c" origami-close-node "Close")
-      ("s" origami-show-node "Show")
-      ("t" origami-toggle-node "Toggle")
-      ("S" origami-forward-toggle-node "Foward toggle")
-      ("r" origami-recursively-toggle-node "Recursive toggle"))
+#+begin_src emacs-lisp :tangle inits/50-origami.el
+(my/keymap-popup-define kp/origami
+  :description "Origami"
+  :group "Node"
+  "o" ("Open"             origami-open-node)
+  "c" ("Close"            origami-close-node)
+  "s" ("Show"             origami-show-node)
+  "t" ("Toggle"           origami-toggle-node)
+  "S" ("Foward toggle"    origami-forward-toggle-node)
+  "r" ("Recursive toggle" origami-recursively-toggle-node)
 
-     "All"
-     (("O" origami-open-all-nodes "Open")
-      ("C" origami-close-all-nodes "Close")
-      ("T" origami-toggle-all-nodes "Toggle"))
+  :group "All"
+  "O" ("Open"   origami-open-all-nodes)
+  "C" ("Close"  origami-close-all-nodes)
+  "T" ("Toggle" origami-toggle-all-nodes)
 
-     "Move"
-     (("n" origami-next-fold "Next")
-      ("p" origami-previous-fold "Previous"))
+  :group "Move"
+  "n" ("Next"     origami-next-fold)
+  "p" ("Previous" origami-previous-fold)
 
-     "Undo/Redo"
-     (("/" origami-undo "Undo")
-      ("?" origami-redo "Redo")
-      ("X" origami-reset "Reset")))))
-    #+end_src
-
-    この設定は [[id:befaa52b-d054-43bd-9445-fca7f5bd8be5][jk で起動する Hydra]] から呼び出せるようにしている
-
+  :group "Undo/Redo"
+  "/" ("Undo"  origami-undo)
+  "z" ("Redo"  origami-redo)
+  "X" ("Reset" origami-reset))
+#+end_src
 ** smartparens
    :PROPERTIES:
    :EXPORT_FILE_NAME: smartparens
