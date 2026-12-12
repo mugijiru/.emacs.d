@@ -3888,6 +3888,12 @@ custom-set-variables で設定した方がいいかもしれない。
 自分で定義した各 Hydra コマンドを実行すると
 それに紐付くサブコマンドとそれらのキーバインド一覧を表示させることができるというやつ。
 
+*** lexical-bindings
+これがある方が良さそうなので
+
+#+begin_src emacs-lisp :tangle inits/81-hydra.el
+;;; 81-hydra.el --- Hydra Configuration -*- lexical-binding: t; -*-
+#+end_src
 *** インストール
 Hydra 本体と関連パッケージをここでインスコしている
 
