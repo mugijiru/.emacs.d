@@ -5333,26 +5333,25 @@ el-get で普通にインストールしている。
 :END:
 
 グローバルなキーバインドを汚染したくなかったので
-ひとまず Hydra を定義している。
+ひとまず keymap-popup を定義している。
 
 #+begin_src emacs-lisp :tangle inits/50-avy.el
-(with-eval-after-load 'pretty-hydra
-  (pretty-hydra-define avy-hydra
-    (:separator "-" :title "avy" :foreign-key warn :quit-key "q" :exit t)
-    ("Char"
-     (("c" avy-goto-char       "Char")
-      ("C" avy-goto-char-2     "Char 2")
-      ("x" avy-goto-char-timer "Char Timer"))
+(my/keymap-popup-define kp/avy
+  :description "Avy"
+  :group "Char"
+  "c" ("Char"       avy-goto-char)
+  "C" ("Char 2"     avy-goto-char-2)
+  "x" ("Char Timer" avy-goto-char-timer)
 
-     "Word"
-     (("w" avy-goto-word-1 "Word")
-      ("W" avy-goto-word-0 "Word 0"))
+  :group "Word"
+  "w" ("Word"   avy-goto-word-1)
+  "W" ("Word 0" avy-goto-word-0)
 
-     "Line"
-     (("l" avy-goto-line "Line"))
+  :group "Line"
+  "l" ("Line" avy-goto-line)
 
-     "Other"
-     (("r" avy-resume "Resume")))))
+  :group "Other"
+  "r" ("Resume" avy-resume))
 #+end_src
 
 
