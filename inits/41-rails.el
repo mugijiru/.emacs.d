@@ -29,58 +29,59 @@
 
 (my/load-config "projectile-finders")
 
-(with-eval-after-load 'pretty-hydra
-  (pretty-hydra-define pretty-hydra-projectile-rails
-    (:separator "-" :color blue :foreign-keys warn :title (concat (nerd-icons-devicon "nf-dev-ruby_on_rails") " Projectile Rails") :quit-key "q")
-    ("Current"
-     (("M" projectile-rails-find-current-model      "Current model")
-      ("V" projectile-rails-find-current-view       "Current view")
-      ("C" projectile-rails-find-current-controller "Current controller")
-      ("H" projectile-rails-find-current-helper     "Current helper")
-      ("P" projectile-rails-find-current-spec       "Current spec")
-      ("J" projectile-rails-find-current-job        "Current Job")
-      ;; TODO: implement my/projectile-rails-find-current-decorator
-      ("Z" projectile-rails-find-current-serializer "Current serializer"))
+(my/keymap-popup-define kp/projectile-rails
+  :description "Rails"
+  :group "Current"
+  "M" ("Current model"      projectile-rails-find-current-model)
+  "V" ("Current view"       projectile-rails-find-current-view)
+  "C" ("Current controller" projectile-rails-find-current-controller)
+  "H" ("Current helper"     projectile-rails-find-current-helper)
+  "P" ("Current spec"       projectile-rails-find-current-spec)
+  "J" ("Current Job"        projectile-rails-find-current-job)
+  "Z" ("Current serializer" projectile-rails-find-current-serializer)
+  ;; TODO: implement my/projectile-rails-find-current-decorator
 
-     "App"
-     (("m" projectile-rails-find-model        "Model")
-      ("v" projectile-rails-find-view         "View")
-      ("c" projectile-rails-find-controller   "Controller")
-      ("h" projectile-rails-find-helper       "Helper")
-      ("@" projectile-rails-find-mailer       "Mailer")
-      ("j" projectile-rails-find-job          "Job")
-      ("d" my/projectile-rails-find-decorator "Decorator")
-      ("!" projectile-rails-find-validator    "Validator")
-      ("a" my/projectile-rails-find-gql       "GraphQL")
-      ("y" projectile-rails-find-layout       "Layout")
-      ("z" projectile-rails-find-serializer   "Serializer"))
+  :group "App"
+  "m" ("Model"        projectile-rails-find-model)
+  "v" ("View"         projectile-rails-find-view)
+  "c" ("Controller"   projectile-rails-find-controller)
+  "h" ("Helper"       projectile-rails-find-helper)
+  "@" ("Mailer"       projectile-rails-find-mailer)
+  "j" ("Job"          projectile-rails-find-job)
+  "d" ("Decorator"    my/projectile-rails-find-decorator)
+  "!" ("Validator"    projectile-rails-find-validator)
+  "a" ("GraphQL"      my/projectile-rails-find-gql)
+  "y" ("Layout"       projectile-rails-find-layout)
+  "z" ("Serializer"   projectile-rails-find-serializer)
 
-     "Assets"
-     (("x" my/projectile-rails-find-typescript      "TS/TSX")
-      ("X" my/projectile-rails-find-typescript-spec "TS/TSX spec")
-      ("s" projectile-rails-find-stylesheet         "CSS"))
+  :group "Assets"
+  "x" ("TS/TSX"      my/projectile-rails-find-typescript)
+  "X" ("TS/TSX spec" my/projectile-rails-find-typescript-spec)
+  "s" ("CSS"         projectile-rails-find-stylesheet)
 
-     "Other"
-     (("n" projectile-rails-find-migration   "Migration")
-      ("r" projectile-rails-find-rake-task   "Rake task")
-      ("i" projectile-rails-find-initializer "Initializer")
-      ("l" projectile-rails-find-lib         "Lib")
-      ("p" projectile-rails-find-spec        "Spec")
-      ("F" my/projectile-rails-find-factory  "Factory")
-      ("t" projectile-rails-find-locale      "Translation"))
+  :group "Other"
+  "n" ("Migration"   projectile-rails-find-migration)
+  "r" ("Rake task"   projectile-rails-find-rake-task)
+  "i" ("Initializer" projectile-rails-find-initializer)
+  "l" ("Lib"         projectile-rails-find-lib)
+  "p" ("Spec"        projectile-rails-find-spec)
+  "F" ("Factory"     my/projectile-rails-find-factory)
+  "t" ("Translation" projectile-rails-find-locale)
 
-     "Single Files"
-     (("R" projectile-rails-goto-routes      "Routes")
-      ("G" projectile-rails-goto-gemfile     "Gemfile")
-      ("T" projectile-rails-goto-schema      "Schema")
-      ("f" my/projectile-goto-rubocop-config "rubocop.yml"))
+  :group "Single Files"
+  "R" ("Routes"      projectile-rails-goto-routes)
+  "G" ("Gemfile"     projectile-rails-goto-gemfile)
+  "T" ("Schema"      projectile-rails-goto-schema)
+  "f" ("rubocop.yml" my/projectile-goto-rubocop-config)
 
-     "Commands"
-     (("1" projectile-rails-console   "Console")
-      ("2" projectile-rails-dbconsole "DB")
-      ("3" projectile-rails-generate  "Generate")
-      ("4" projectile-rails-rake      "Rake"))))
-  (define-key projectile-rails-mode-map (kbd "C-c r") 'pretty-hydra-projectile-rails/body))
+  :group "Commands"
+  "1" ("Console"   projectile-rails-console)
+  "2" ("DB"        projectile-rails-dbconsole)
+  "3" ("Generate"  projectile-rails-generate)
+  "4" ("Rake"      projectile-rails-rake))
+
+(with-eval-after-load 'projectile-rails
+  (define-key projectile-rails-mode-map (kbd "C-c r") 'kp/projectile-rails-popup))
 
 (with-eval-after-load 'lsp-mode
   (add-to-list 'lsp-language-id-configuration '(".*\\.html\\.erb$" . "html")))
