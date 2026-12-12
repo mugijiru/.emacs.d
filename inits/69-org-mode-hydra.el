@@ -1,51 +1,55 @@
-(with-eval-after-load 'major-mode-hydra
-  (major-mode-hydra-define org-mode (:separator "-" :quit-key "q" :title (concat (all-the-icons-fileicon "org") " Org commands"))
-    ("Navigation"
-     (("H" counsel-outline        "Outline")
-      ("B" org-mark-ring-goto     "Back link")
-      ("," org-cycle-agenda-files "Agenda Cycle"))
+(my/keymap-popup-define kp/org-mode
+  :description "Org Mode"
+  :group "Navigation"
+  "H" ("Outline"        counsel-outline)
+  "B" ("Back link"      org-mark-ring-goto)
+  "," ("Agenda Cycle"   org-cycle-agenda-files)
 
-     "Insert"
-     (("l" org-insert-link                     "Link")
-      ("T" org-insert-todo-heading             "Todo")
-      ("h" org-insert-heading-respect-content  "Heading")
-      ("P" org-set-property                    "Property")
-      ("." org-time-stamp                      "Timestamp")
-      ("!" org-time-stamp-inactive             "Timestamp(inactive)")
-      ("S" org-insert-structure-template       "Snippet"))
+  :group "Insert"
+  "l" ("Link"           org-insert-link)
+  "T" ("Todo"           org-insert-todo-heading)
+  "h" ("Heading"        org-insert-heading-respect-content)
+  "P" ("Property"       org-set-property)
+  "." ("Timestamp"      org-time-stamp)
+  "!" ("Timestamp(inactive)" org-time-stamp-inactive)
+  "S" ("Snippet"        org-insert-structure-template)
 
-     "Edit"
-     (("a" org-archive-subtree  "Archive")
-      ("r" org-refile           "Refile")
-      ("'" org-edit-special     "Edit")
-      ("Q" org-set-tags-command "Tag"))
+  :group "Edit"
+  "a" ("Archive"        org-archive-subtree)
+  "r" ("Refile"         org-refile)
+  "'" ("Edit"           org-edit-special)
+  "Q" ("Tag"            org-set-tags-command)
 
-     "View"
-     (("N" org-toggle-narrow-to-subtree "Toggle Subtree")
-      ("C" org-columns                  "Columns")
-      ("O" org-global-cycle             "Toggle open")
-      ("D" my/org-clock-toggle-display  "Toggle Display"))
+  :group "View"
+  "N" ("Toggle Subtree" org-toggle-narrow-to-subtree)
+  "C" ("Columns"        org-columns)
+  "o" ("Toggle open"    org-global-cycle)
+  "D" ("Toggle Display" my/org-clock-toggle-display)
 
-     "Task"
-     (("s" org-schedule         "Schedule")
-      ("d" org-deadline         "Deadline")
-      ("t" my/org-todo          "TODO state")
-      ("c" org-toggle-checkbox  "Toggle checkbox")
-      ("I" org-clock-in         "Clock In")
-      ("O" org-clock-out        "Clock Out")
-      ("E" org-set-effort       "Effort")
-      ("R" org-clock-report     "Report")
-      ("p" org-pomodoro         "Pomodoro"))
+  :group "Task"
+  "s" ("Schedule"       org-schedule)
+  "d" ("Deadline"       org-deadline)
+  "t" ("TODO state"     my/org-todo)
+  "c" ("Toggle checkbox" org-toggle-checkbox)
+  "I" ("Clock In"       org-clock-in)
+  "O" ("Clock Out"      org-clock-out)
+  "E" ("Effort"         org-set-effort)
+  "R" ("Report"         org-clock-report)
+  "p" ("Pomodoro"       org-pomodoro)
 
-     "Babel"
-     (("e" org-babel-confirm-evaluate "Eval")
-      ("x" org-babel-tangle "Export SRC"))
+  :group "Babel"
+  "e" ("Eval"           org-babel-confirm-evaluate)
+  "x" ("Export SRC"     org-babel-tangle)
 
-     "Trello"
-     (("K" org-trello-mode "On/Off" :toggle org-trello-mode)
-      ("k" (if org-trello-mode
-               (kp/org-trello-popup)
-             (message "org-trello-mode is not enabled")) "Menu"))))
+  ;; FIXME: org-trello の設定はエラーになるのと、最近使ってないので後回し
+  ;; :group "Trello"
+  ;; "K" ((kp/toggle-description
+  ;;       "Org Trello"
+  ;;       'org-trello-mode)
+  ;;      org-trello-mode)
+  ;; "k" ("Menu" (if org-trello-mode
+  ;;                 (kp/org-trello-popup)
+  ;;               (message "org-trello-mode is not enabled")))
   )
 
 (my/keymap-popup-define kp/org-agenda-mode
