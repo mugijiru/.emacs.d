@@ -2,7 +2,7 @@
       '((keymap-popup :checksum
                       "b3c692cb80c577d0149f16ef8d59a668c425a1a5")
         (agent-shell :checksum
-                     "e985589579cbe7851b9183caa6c285c2a9dc720b")
+                     "59d2cd72e0c176eb8cfed147e61fd23a9faaf678")
         (acp :checksum "041470ecff003630e03f061584d41071c36f0124")
         (gptel :checksum "9fdb9024906797dc650abe00d13305a2bf9bd88d")
         (web-server :checksum
