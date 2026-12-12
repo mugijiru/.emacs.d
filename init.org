@@ -7559,10 +7559,10 @@ scss を使う上で hook を使って色々有効化したりしている。
 設定しているけど使ってないなあ……。
 
 #+begin_src emacs-lisp :tangle inits/40-scss.el
-(with-eval-after-load 'major-mode-hydra
-  (major-mode-hydra-define scss-mode (:quit-key "q" :title (concat (all-the-icons-alltheicon "css3") " CSS"))
-    ("Edit"
-     (("v" my/replace-var "replace-var")))))
+(my/keymap-popup-define kp/scss-mode
+  :description "CSS"
+  :group "Edit"
+  "v" ("Replace var" my/replace-var))
 #+end_src
 
 | Key | 効果                                                                          |
