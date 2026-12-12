@@ -219,11 +219,11 @@ Helm でも起動できるようにしているので、こっちの設定は外
 keycohrd は2つのキーを同時押しというキーバインドを実現するパッケージ。
 
 とりあえず jk を入力すると
-グローバルに使いたいコマンドを載せた Hydra が起動するようにしている。
+グローバルに使いたいコマンドを載せた keymap-popup が起動するようにしている。
 めっちゃ使ってる。便利。
 
 ```emacs-lisp
-(key-chord-define-global "jk" 'my/context-hydra)
+(key-chord-define-global "jk" 'my/context-keymap-popup)
 ```
 
 
