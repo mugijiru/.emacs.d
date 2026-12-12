@@ -207,6 +207,15 @@ mode の toggle に利用するための関数を用意している。
 他の機能に属さないものはここでまとめてキーバインドを定義している。
 
 
+### lexical-bindings {#lexical-bindings}
+
+これはキーバインドそのものの定義じゃないけどこれがある方が良さそうなので書いておく
+
+```emacs-lisp
+;;; 80-keymap-popup-define.el --- Keymap popup define -*- lexical-binding: t; -*-
+```
+
+
 ### el-get {#el-get}
 
 他の機能に属さないものは、と書いたな? ありゃ嘘だ。
@@ -311,24 +320,19 @@ el-get の keymap-popup はここで定義してしまっている。
 最初に起動した keymap-popup からは外してるけど、そこそこ使うコマンド群を適当に詰めてるやつ。
 
 ```emacs-lisp
-(pretty-hydra-define
-  subtools-hydra
-  (:separator "-"
-              :color teal
-              :foreign-key warn
-              :title (concat (all-the-icons-material "build") " Sub tools")
-              :quit-key "q"
-              :exit t)
-  ("Describe"
-   (("b" counsel-descbinds "Keybind")
-    ("f" counsel-describe-function "Function")
-    ("v" counsel-describe-variable "Variable")
-    ("m" describe-minor-mode "Minor mode"))
-   "Other"
-   (("@" all-the-icons-hydra/body "List icons")
-    ("w" which-key-show-top-level "Which key")
-    ("P" my/copy-file-path        "Get path")
-    ("d" docker                   "Docker"))))
+(my/keymap-popup-define kp/subtools
+  :description "Sub tools"
+  :group "Describe"
+  "b" ("Keybind"    counsel-descbinds)
+  "f" ("Function"   counsel-describe-function)
+  "v" ("Variable"   counsel-describe-variable)
+  "m" ("Minor mode" describe-minor-mode)
+
+  :group "Other"
+  "@" ("List icons" kp/all-the-icons-popup)
+  "w" ("Which key"  which-key-show-top-level)
+  "P" ("Get path"   my/copy-file-path)
+  "d" ("Docker"     docker))
 ```
 
 | Key | 効果                         |
