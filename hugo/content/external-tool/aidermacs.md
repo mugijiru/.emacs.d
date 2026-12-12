@@ -32,7 +32,10 @@ el-get にはレシピがないので自前で用意している
 
 ## 設定 {#設定}
 
-今はひとまず Gemini を使っているので環境変数に Gemini や Groq, OpenRouter の API キーを設定してあとデフォルトで使うモデルの指定を行っている。まあモデルはプロジェクト内の .aider.conf.yml でも結局指定するんだけども
+今はひとまず Gemini を使っているので
+環境変数に Gemini や Groq, OpenRouter の API キーを設定して
+あとデフォルトで使うモデルの指定を行っている。
+まあモデルはプロジェクト内の .aider.conf.yml でも結局指定するんだけども
 
 ```emacs-lisp
 (setenv "GEMINI_API_KEY"
@@ -48,14 +51,13 @@ el-get にはレシピがないので自前で用意している
 
 ## キーバインド {#キーバインド}
 
-ひとまず major-mode-hydra で aidermacs の transient menu を表示できるようにしている。
+ひとまず keymap-popup で aidermacs の transient menu を表示できるようにしている。
 
 ```emacs-lisp
-(with-eval-after-load 'major-mode-hydra
-  (major-mode-hydra-define aidermacs-comint-mode
-    (:foreign-keys warn :title "Aidermacs" :quit-key "q" :color blue :separator "-")
-    ("Common"
-     (("m" aidermacs-transient-menu "Menu")))))
+(my/keymap-popup-define kp/aidermacs-comint-mode
+  :description "Aidermacs"
+  :group "Common"
+  "m" ("Menu" aidermacs-transient-menu))
 ```
 
 直接 transient menu を出せるとその方が良さそうだけど、今はこれでお茶を濁す
