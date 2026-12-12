@@ -2894,11 +2894,10 @@ Linux だと libnotify だったりを使って
 :EXPORT_FILE_NAME: all-the-icons
 :ID:       7a4f961b-905c-43ab-8650-db5c07af522b
 :END:
-
 *** 概要
 
 [[https://github.com/domtronn/all-the-icons.el][all-the-icons]] は Emacs で様々なアイコンを表示できるようにして華やかにしてくれるパッケージです。
-[[*Neotree][Neotree]] などでも対応していてアイコンでファイルの種類が表示されるようになってモダンな雰囲気が出ます。
+[[id:6e2189a7-8dad-4d50-b609-d6a1c29c2d10][Neotree]] などでも対応していてアイコンでファイルの種類が表示されるようになってモダンな雰囲気が出ます。
 
 *** インストール                                                :improvement:
 :PROPERTIES:
@@ -2930,19 +2929,19 @@ all-the-icons の更新後は叩いた方がいいかもしれない
 :END:
 
 キーバインドは覚えられないし、使えるキーも大分埋まってるので、
-pretty-hydra を使って all-the-icons 用の Hydra を用意している。
+keymap-popup を使って all-the-icons 用の入力メニューを用意している。
 
 #+begin_src emacs-lisp :tangle inits/21-all-the-icons.el
-(with-eval-after-load 'pretty-hydra
-  (pretty-hydra-define all-the-icons-hydra (:separator "-" :title "All the icons" :exit t :quit-key "q")
-    ("Insert"
-     (("a" all-the-icons-insert-alltheicon "All the icons")
-      ("f" all-the-icons-insert-fileicon   "File icons")
-      ("F" all-the-icons-insert-faicons    "FontAwesome")
-      ("m" all-the-icons-insert-material   "Material")
-      ("o" all-the-icons-insert-octicon    "Octicon")
-      ("w" all-the-icons-insert-wicon      "Weather")
-      ("*" all-the-icons-insert            "All")))))
+(my/keymap-popup-define kp/all-the-icons
+  :description "All the icons"
+  :group "Insert"
+  "a" ("All the icons" all-the-icons-insert-alltheicon)
+  "f" ("File icons"    all-the-icons-insert-fileicon)
+  "F" ("FontAwesome"   all-the-icons-insert-faicons)
+  "m" ("Material"      all-the-icons-insert-material)
+  "o" ("Octicon"       all-the-icons-insert-octicon)
+  "w" ("Weather"       all-the-icons-insert-wicon)
+  "*" ("All"           all-the-icons-insert))
 #+end_src
 
 |-----+----------------------------------------------------|
