@@ -8419,83 +8419,80 @@ el-get 本体にはレシピがないので自前で用意。
 #+end_src
 *** キーバインド
 デフォルトで transient を用いたキーバインドが定義されているけど
-自分は Hydra が好きなので pretty-hydra/major-mode-hydra を使って
-少しだけ Hydra で calibredb のコマンドを叩けるようにしている
+自分は keymap-popup が好きなのでそれを使って
+少しだけ calibredb のコマンドを叩けるようにしている
 
 #+begin_src emacs-lisp :tangle inits/50-calibredb.el
-(with-eval-after-load 'pretty-hydra
-  (pretty-hydra-define calibredb-filter-hydra (:separator "-" :exit t :quit-key "q" :title (concat (all-the-icons-material "filter_list") " calibredb filter"))
-    ("by"
-     (("t" calibredb-filter-by-tag           "Tag")
-      ("a" calibredb-filter-by-author-sort   "Author")
-      ("f" calibredb-filter-by-book-format   "Format")
-      ("d" calibredb-filter-by-last_modified "Updated at")
-      ("v" calibredb-virtual-library-list    "Virtual Library")
-      ("l" calibredb-library-list            "Library"))
+(my/keymap-popup-define kp/calibredb-filter
+  :description "CalibreDB Filter"
+  :group "by"
+  "t" ("Tag"             calibredb-filter-by-tag)
+  "a" ("Author"          calibredb-filter-by-author-sort)
+  "f" ("Format"          calibredb-filter-by-book-format)
+  "d" ("Updated at"      calibredb-filter-by-last_modified)
+  "v" ("Virtual Library" calibredb-virtual-library-list)
+  "l" ("Library"         calibredb-library-list)
 
-    "Other"
-    (("R" calibredb-search-clear-filter "Reset"))))
+  :group "Other"
+  "R" ("Reset"         calibredb-search-clear-filter))
 
-  (pretty-hydra-define calibredb-sort-hydra (:separator "-" :exit t :quit-key "q" :title (concat (all-the-icons-material "book") " calibredb sort"))
-    ("by"
-     (("i" calibredb-sort-by-id       "Id")
-      ("t" calibredb-sort-by-title    "Title")
-      ("f" calibredb-sort-by-format   "Format")
-      ("a" calibredb-sort-by-author   "Author")
-      ("d" calibredb-sort-by-date     "Created at")
-      ("p" calibredb-sort-by-pubdate  "Published at")
-      ("T" calibredb-sort-by-tag      "Tag")
-      ("s" calibredb-sort-by-size     "Size")
-      ("l" calibredb-sort-by-language "Language")
-      ;; 関数を定義したりしたら恐らく以下でも検索可能
-      ;; author_sort, cover, isbn, last_modified, publisher, rating, series, seried_index, template, uuid)
-     )
+(my/keymap-popup-define kp/calibredb-sort
+  :description "CalibreDB Sort"
+  :group "by"
+  "i" ("Id"        calibredb-sort-by-id)
+  "t" ("Title"     calibredb-sort-by-title)
+  "f" ("Format"    calibredb-sort-by-format)
+  "a" ("Author"    calibredb-sort-by-author)
+  "d" ("Created at" calibredb-sort-by-date)
+  "p" ("Published at" calibredb-sort-by-pubdate)
+  "T" ("Tag"       calibredb-sort-by-tag)
+  "s" ("Size"      calibredb-sort-by-size)
+  "l" ("Language"  calibredb-sort-by-language)
+  ;; 関数を定義したりしたら恐らく以下でも検索可能
+  ;; author_sort, cover, isbn, last_modified, publisher, rating, series, seried_index, template, uuid)
+  )
 
-    "ASC/DESC"
-    (("z" calibredb-toggle-order "Toggle"))))
+(my/keymap-popup-define kp/calibredb-metadata
+  :description "CalibreDB Metadata"
+  :group "Set"
+  "t" ("Title"       calibredb-set-metadata--title)
+  "g" ("Tags"        calibredb-set-metadata--tags)
+  "a" ("Author sort" calibredb-set-metadata--author_sort)
+  "A" ("Authors"     calibredb-set-metadata--authors)
+  "c" ("Comments"    calibredb-set-metadata--comments)
 
-  (pretty-hydra-define calibredb-metadata-hydra (:separator "-" :exit t :quit-key "q" :title (concat (all-the-icons-material "book") " calibredb metadata"))
-    ("Set"
-     (("t" calibredb-set-metadata--title       "Title")
-      ("g" calibredb-set-metadata--tags        "Tags")
-      ("a" calibredb-set-metadata--author_sort "Author sort")
-      ("A" calibredb-set-metadata--authors     "Authors")
-      ("c" calibredb-set-metadata--comments    "comments"))
+  :group "Fetch"
+  "A" ("Author/Title" calibredb-fetch-and-set-metadata-by-author-and-title)
+  "I" ("ISBN"         calibredb-fetch-and-set-metadata-by-isbn)
+  "D" ("ID"           calibredb-fetch-and-set-metadata-by-id)
 
-     "Fetch"
-     (("A" calibredb-fetch-and-set-metadata-by-author-and-title "Author/Title")
-      ("I" calibredb-fetch-and-set-metadata-by-isbn             "ISBN")
-      ("D" calibredb-fetch-and-set-metadata-by-id               "ID"))
+  :group "Other"
+  "." ("Dispatch"     calibredb-set-metadata-dispatch))
 
-     "Other"
-     (("." calibredb-set-metadata-dispatch "Dispatch"))))
+(my/keymap-popup-define kp/calibredb-search-mode
+  :description "CalibreDB Search Mode"
+  :group "File/Dir"
+  "a" ("Add"     calibredb-add)
+  "A" ("Add Dir" calibredb-add-dir)
+  "c" ("Clone"   calibredb-clone)
+  "r" ("Remove"  calibre-remove)
 
-  (major-mode-hydra-define calibredb-search-mode (:separator "-" :quit-key "q" :title (concat (all-the-icons-material "book") " calibredb-search"))
-    ("File/Dir"
-     (("a" calibredb-add     "Add")
-      ("A" calibredb-add-dir "Add dir")
-      ("c" calibredb-clone   "Clone")
-      ("r" calibre-remove    "Remove"))
+  :group "Nav"
+  "RET" ("Show" calibredb-view)
+  "o"   ("Open" calibredb-open-file-with-default-tool)
 
-     "Nav"
-     (("RET" calibredb-view "Show")
-      ("o"   calibredb-open-file-with-default-tool "Open")
-      ;; This feature only support macOS
-      ;; ("SPC" calibredb-quick-look "Quick")
-      )
+  :group "Index"
+  "f" ("Filter" kp/calibredb-filter-popup)
+  "s" ("Sort"   kp/calibredb-sort-popup)
+  "/" ("Live"   calibredb-search-live-filter)
 
-     "Index"
-     (("f" calibredb-filter-hydra/body "Filter")
-      ("s" calibredb-sort-hydra/body "Sort")
-      ("/" calibredb-search-live-filter "Live"))
+  :group "Virtual Library"
+  "l" ("List" calibredb-virtual-library-list)
+  "N" ("Next" calibredb-virtual-library-next)
+  "P" ("Prev" calibredb-virtual-library-previous)
 
-     "Virtual Library"
-     (("l" calibredb-virtual-library-list     "List")
-      ("N" calibredb-virtual-library-next     "Next")
-      ("P" calibredb-virtual-library-previous "Prev"))
-
-     "Other"
-     (("M" calibredb-metadata-hydra/body "Metadata")))))
+  :group "Other"
+  "M" ("Metadata" kp/calibredb-metadata-popup))
 #+end_src
 ** chatgpt-shell
 :PROPERTIES:
