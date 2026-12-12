@@ -50,7 +50,7 @@ See URL `http://stylelint.io/'."
     (delete-region point mark)
     (insert response)))
 
-(with-eval-after-load 'major-mode-hydra
-  (major-mode-hydra-define scss-mode (:quit-key "q" :title (concat (all-the-icons-alltheicon "css3") " CSS"))
-    ("Edit"
-     (("v" my/replace-var "replace-var")))))
+(my/keymap-popup-define kp/scss-mode
+  :description "CSS"
+  :group "Edit"
+  "v" ("Replace var" my/replace-var))
