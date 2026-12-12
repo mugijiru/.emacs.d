@@ -7446,6 +7446,9 @@ scss を使う上での設定をここではまとめている。
 
 ELPA に登録されているので package-install でもいける
 *** scss-mode
+:PROPERTIES:
+:ID:       c2d19ae1-9bfe-42fe-8749-e5918fc934c6
+:END:
 scss-mode は Emacs 組込みの css-mode の中で定義されているメジャーモード。
 なのでインストール不要で使えるし
 ~.scss~ という拡張子なら自動的に scss-mode で開いてくれるようになっている。
@@ -8074,7 +8077,7 @@ https://github.com/AdamNiederer/vue-mode/blob/031edd1f97db6e7d8d6c295c0e6d58dd12
 #+end_src
 
 見ての透り rainbow-mode と flycheck-checker の設定ぐらいしかしてない。
-[[*scss-mode][scss-mode]] の方ではもう少し手を入れているので
+[[id:c2d19ae1-9bfe-42fe-8749-e5918fc934c6][scss-mode]] の方ではもう少し手を入れているので
 同じようなのをここに反映してもいいかもしれない。
 
 もしくは設定を統合するという手もあるかも。
@@ -8104,10 +8107,10 @@ https://github.com/AdamNiederer/vue-mode/blob/031edd1f97db6e7d8d6c295c0e6d58dd12
 これもろくに設定してないし、ろくに使ってないもいないが、一応設定自体はある。
 
 #+begin_src emacs-lisp :tangle inits/41-vue.el
-(with-eval-after-load 'major-mode-hydra
-  (major-mode-hydra-define css-mode (:quit-key "q" :title (concat (all-the-icons-alltheicon "css3") " CSS"))
-    ("Edit"
-     (("v" my/replace-var "replace-var")))))
+(my/keymap-popup-define kp/css-mode
+  :description "CSS"
+  :group "Edit"
+  "v" ("replace-var" my/replace-var))
 #+end_src
 
 | Key | 効果                                                                          |

@@ -10,7 +10,8 @@ draft = false
 
 ## auto-insert の設定 {#auto-insert-の設定}
 
-Vue.js のコンポーネントファイルを新規作成する時にテンプレートが自動挿入できるようにしている
+Vue.js のコンポーネントファイルを新規作成する時に
+テンプレートが自動挿入できるようにしている
 
 
 ### テンプレート {#テンプレート}
@@ -36,7 +37,8 @@ export default {
 
 ### テンプレートを適用可能にする {#テンプレートを適用可能にする}
 
-`.vue` という拡張子のファイルを新規作成する時には上で定義したテンプレートが自動的に挿入されるようにする。
+`.vue` という拡張子のファイルを新規作成する時には
+上で定義したテンプレートが自動的に挿入されるようにする。
 
 ```emacs-lisp
 (define-auto-insert "\\.vue$" "template.vue")
@@ -110,7 +112,8 @@ el-get レシピは自前で用意している
 あまり更新は活発でなく微妙な挙動もあるので
 mmm-mode に乗り換えたり web-mode を使うようにしている人も多い様子。
 
-自分もそういった乗り換えを検討した方がいいかもと思いつつ最近あまり Vue.js 触ってないから、まあいいかという気持ちもある。
+自分もそういった乗り換えを検討した方がいいかもと思いつつ
+最近あまり Vue.js 触ってないから、まあいいかという気持ちもある。
 
 なお vue-mode では JS 部分は js2-mode は使えないはず。
 mmm-mode の方が何かの制限で使えないという話だったはずなので。
@@ -120,7 +123,8 @@ mmm-mode の方が何かの制限で使えないという話だったはずな�
 ### pug-mode {#pug-mode}
 
 [pug-mode](https://github.com/hlissner/emacs-pug-mode) は [pug](https://pugjs.org/api/getting-started.html) というテンプレートエンジンを使って記述するためのモード。
-Vue.js でテンプレートエンジンに pug を利用することが多いので入れている。麦汁さんは HTML をそのまま書くようなことは好きじゃないのです。
+Vue.js でテンプレートエンジンに pug を利用することが多いので入れている。
+麦汁さんは HTML をそのまま書くようなことは好きじゃないのです。
 
 
 #### インストール {#インストール}
@@ -153,7 +157,8 @@ css-mode の hook としている。
 ```
 
 見ての透り rainbow-mode と flycheck-checker の設定ぐらいしかしてない。
-[scss-mode]({{< relref "scss#scss-mode" >}}) の方ではもう少し手を入れているので同じようなのをここに反映してもいいかもしれない。
+[scss-mode]({{< relref "init.md#scss-mode" >}}) の方ではもう少し手を入れているので
+同じようなのをここに反映してもいいかもしれない。
 
 もしくは設定を統合するという手もあるかも。
 
@@ -173,8 +178,8 @@ css-mode の hook としている。
 -   lsp を有効化
 -   flyckeck-mode を有効化
 
-しているだけである。
-lsp-ui とか色々設定の余地はありそうな気がする。
+    しているだけである。
+    lsp-ui とか色々設定の余地はありそうな気がする。
 
 
 ## キーバインド {#キーバインド}
@@ -182,10 +187,10 @@ lsp-ui とか色々設定の余地はありそうな気がする。
 これもろくに設定してないし、ろくに使ってないもいないが、一応設定自体はある。
 
 ```emacs-lisp
-(with-eval-after-load 'major-mode-hydra
-  (major-mode-hydra-define css-mode (:quit-key "q" :title (concat (all-the-icons-alltheicon "css3") " CSS"))
-    ("Edit"
-     (("v" my/replace-var "replace-var")))))
+(my/keymap-popup-define kp/css-mode
+  :description "CSS"
+  :group "Edit"
+  "v" ("replace-var" my/replace-var))
 ```
 
 | Key | 効果                                      |
