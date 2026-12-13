@@ -94,7 +94,7 @@ el-get 本体にはレシピがないので自前で用意。
   "c" ("Comments"    calibredb-set-metadata--comments)
 
   :group "Fetch"
-  "A" ("Author/Title" calibredb-fetch-and-set-metadata-by-author-and-title)
+  "T" ("Author/Title" calibredb-fetch-and-set-metadata-by-author-and-title)
   "I" ("ISBN"         calibredb-fetch-and-set-metadata-by-isbn)
   "D" ("ID"           calibredb-fetch-and-set-metadata-by-id)
 

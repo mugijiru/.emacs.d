@@ -85,7 +85,7 @@ window 基準で表示するように設定を変更している
   :group "Server"
   "W" ("Restart server"    lsp-workspace-restart)
   "Q" ("Shutdown server"   lsp-workspace-shutdown)
-  "d" ("Describe session"  lsp-describe-session)
+  "s" ("Describe session"  lsp-describe-session)
   "D" ("Disconnect server" lsp-disconnect))
 ```
 
