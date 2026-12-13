@@ -22,22 +22,18 @@ el-get-bundle を使って GitHub のリポジトリから直で入れている�
        :description "Gives you an overview as you search for a regex."
        :type github
        :pkgname "abo-abo/swiper"
-       :depends (cl-lib avy hydra)
+       :depends (cl-lib)
        ;; swiper's optional files are byte-compiled in child Emacs
        ;; processes.  Pass the dependency directories to those processes;
        ;; the parent Emacs' load-path is not inherited by them.
        :build `(("make"
-                 ,(format "EMACS=%s -L %s -L %s"
-                          el-get-emacs
-                          (expand-file-name "avy" el-get-dir)
-                          (expand-file-name "hydra" el-get-dir))
+                 ,(format "EMACS=%s" el-get-emacs)
+                 "opt-elcs="
                  "compile")
                 ("makeinfo" "-o" "doc/ivy.info" "doc/ivy.texi"))
        :build/berkeley-unix `(("gmake"
-                               ,(format "EMACS=%s -L %s -L %s"
-                                        el-get-emacs
-                                        (expand-file-name "avy" el-get-dir)
-                                        (expand-file-name "hydra" el-get-dir))
+                               ,(format "EMACS=%s" el-get-emacs)
+                               "opt-elcs="
                                "compile")
                               ("gmakeinfo" "-o" "doc/ivy.info" "doc/ivy.texi"))
        :info "doc/ivy.info")
@@ -54,9 +50,6 @@ GitHub から直で入れる運用にしている。
 
 ```emacs-lisp
 (when (require 'ivy nil t)
-  ;; M-o を ivy-dispatching-done-hydra に割り当てる．
-  (require 'ivy-hydra)
-
   ;; `ivy-switch-buffer' (C-x b) のリストに recent files と bookmark を含める．
   (setq ivy-use-virtual-buffers t)
 
