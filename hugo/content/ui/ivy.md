@@ -54,9 +54,6 @@ GitHub から直で入れる運用にしている。
 
 ```emacs-lisp
 (when (require 'ivy nil t)
-  ;; M-o を ivy-dispatching-done-hydra に割り当てる．
-  (require 'ivy-hydra)
-
   ;; `ivy-switch-buffer' (C-x b) のリストに recent files と bookmark を含める．
   (setq ivy-use-virtual-buffers t)
 
