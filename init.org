@@ -1526,9 +1526,6 @@ ace-window を使えばたくさん画面分割している時の移動が楽だ
 #+begin_src emacs-lisp :tangle inits/80-global-keybinds.el
 (keymap-global-set "C-x o" 'ace-window)
 #+end_src
-
-ace-window は他にもコマンドがあって
-Hydra の方で ace-swap-window は使えるようにしている
 **** Shift+カーソルキーで window 移動
 :PROPERTIES:
 :ID:       3b921278-f3c1-441f-9aee-bba382d6a4b6
@@ -2834,7 +2831,6 @@ See URL `https://textlint.github.io/'."
 - [[id:56dae456-8344-47dc-ae3b-08da48961cb6][keymap-popup]] :: Hydra みたいに keymap を定義して popup 表示してくれるやつ
 - [[id:8851fab1-125b-48fc-861f-279cd87a86b0][keypression]] :: Emacs 上でのキー操作を可視化してくれるツール。
 - [[id:2f778f3d-4bdc-4966-8180-5002d23ba36c][highlight-indent-guides]] :: インデント毎にラインを引いたりして見易くしてくれるやつ
-- [[id:816021af-8b84-477d-a30f-4f65ae511756][hydra]] :: サブコマンドをビジュアル的に表示してくれるメニューを提供してくれるやつ
 - [[id:fcfad299-40f5-4a6f-b3e1-7babc4dc00f5][ido-mode]] :: Emacs 標準添付の補完インターフェース
 - [[id:6d6a67b2-b18f-4253-98ae-fc5fca740525][ivy]] :: 絞り込みインターフェーズを提供してくれるやつ。
 - [[id:909f18fe-b48d-41cd-b328-3675fbf66f7c][minimap]] :: ソースコード全体を俯瞰するためのやつ
@@ -3882,36 +3878,6 @@ responsive モードを有効にしている。
 
 defcustom で定義されてる変数なので
 custom-set-variables で設定した方がいいかもしれない。
-
-** hydra
-:PROPERTIES:
-:EXPORT_FILE_NAME: hydra
-:ID:       816021af-8b84-477d-a30f-4f65ae511756
-:END:
-*** 概要
-[[https://github.com/abo-abo/hydra][Hydra]] は Emacs の貴重なキーバインドを節約できる便利なパッケージ。
-
-自分で定義した各 Hydra コマンドを実行すると
-それに紐付くサブコマンドとそれらのキーバインド一覧を表示させることができるというやつ。
-
-*** lexical-bindings
-これがある方が良さそうなので
-
-#+begin_src emacs-lisp :tangle inits/81-hydra.el
-;;; 81-hydra.el --- Hydra Configuration -*- lexical-binding: t; -*-
-#+end_src
-*** インストール
-Hydra 本体と関連パッケージをここでインスコしている
-
-**** Hydra 本体のインストール
-:PROPERTIES:
-:ID:       babf7d50-35a7-4363-8a83-789c7ba7e4c8
-:END:
-Hydra 本体は el-get で普通に入れている
-
-#+begin_src emacs-lisp :tangle inits/81-hydra.el
-(el-get-bundle hydra)
-#+end_src
 
 ** ido-mode
 :PROPERTIES:
