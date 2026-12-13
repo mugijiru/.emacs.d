@@ -158,7 +158,7 @@ mode の toggle に利用するための関数を用意している。
 
 ### kp/major-mode-popup と関連関数 {#kp-major-mode-popup-と関連関数}
 
-[major-mode-hydra](https://github.com/jerrypnz/major-mode-hydra.el) の機能を置き換えるための関数群。
+major-mode-hydra の機能を置き換えるための関数群。
 
 まず `kp/major-mode-name-for` は指定された mode から
 `kp/hoge-mode-popup` のような変数を取得するために定義している。
@@ -436,7 +436,7 @@ el-get の keymap-popup はここで定義してしまっている。
 
 | Key | 効果                                                                       |
 |-----|--------------------------------------------------------------------------|
-| p   | [projectile]({{< relref "projectile" >}}) 用の Hydra 起動                  |
+| p   | [projectile]({{< relref "projectile" >}}) 用の keymap-popup 起動           |
 | f   | counsel でファイルを開く                                                   |
 | d   | counsel でフォルダ開く                                                     |
 | r   | counsel で最近使ったファイルを開く                                         |
@@ -444,24 +444,24 @@ el-get の keymap-popup はここで定義してしまっている。
 | a   | 正規表現に基いて整形                                                       |
 | ;   | コメント挿入。 M-; を使ってるから要らないかも                              |
 | G   | projectile 内の検索。関係ないのがかかる時もあるので調整必要                |
-| j   | [dumb-jump]({{< relref "dumb-jump" >}}) 用の Hydra 起動                    |
+| j   | [dumb-jump]({{< relref "dumb-jump" >}}) 用の keymap-popup 起動             |
 | g   | 画面上の好きな位置にジャンプする [avy]({{< relref "avy" >}}) の起動        |
 | i   | counsel-imenu 起動。使ってない気がする                                     |
-| y   | [yasnippet]({{< relref "yasnippet" >}}) 用の Hydra 起動                    |
+| y   | [yasnippet]({{< relref "yasnippet" >}}) 用の keymap-popup 起動             |
 | B   | [browse-at-remote]({{< relref "browse-at-remote" >}}) で GitHub などのコード位置を開く |
 | m   | [magit]({{< relref "magit" >}}) を起動                                     |
 | D   | 他の Window を消す                                                         |
-| W   | フレームサイズや位置を弄るための Hydra を起動。ほぼ使ってない              |
-| +   | [文字サイズ変更用 Hydra](#text-scale) の起動                               |
+| W   | フレームサイズや位置を弄るための keymap-popup を起動。ほぼ使ってない       |
+| +   | 文字サイズ変更用の keymap-popup の起動                                     |
 | w   | Window の入替                                                              |
-| SPC | [major-mode-hydra](https://github.com/jerrypnz/major-mode-hydra.el) の起動 |
-| h   | プロジェクト固有の Hydra があればそれを起動する                            |
-| s   | [ON/OFF 切替系の Hydra](#toggle-switches) を起動する                       |
+| SPC | Major mode 用の keymap-popup の起動                                        |
+| h   | プロジェクト固有の keymap-popup があればそれを起動する                     |
+| s   | ON/OFF 切り替えの keymap-popup を起動する                                  |
 | c   | counsel-org-capture を呼び出す                                             |
-| A   | Copilot Chat 用の Hydra を起動する                                         |
-| o   | org-mode 用の Hydra を起動する                                             |
-| e   | el-get 用の Hydra を起動する                                               |
-| t   | [第一階層には入れてないけどまあまあ便利なコマンドを詰めた Hydra](#sub-tools) を起動する |
+| A   | Copilot Chat 用の keymap-popup を起動する                                  |
+| o   | org-mode 用の keymap-popup を起動する                                      |
+| e   | el-get 用の keymap-popup を起動する                                        |
+| t   | それなりに使うコマンドを詰めた keymap-popup を起動する                     |
 
 
 ### selecting {#selecting}

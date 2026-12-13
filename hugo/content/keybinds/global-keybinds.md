@@ -82,9 +82,6 @@ ace-window を使えばたくさん画面分割している時の移動が楽だ
 (keymap-global-set "C-x o" 'ace-window)
 ```
 
-ace-window は他にもコマンドがあって
-Hydra の方で ace-swap-window は使えるようにしている
-
 
 ### Shift+カーソルキーで window 移動 {#shift-plus-カーソルキーで-window-移動}
 

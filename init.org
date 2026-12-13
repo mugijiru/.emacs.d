@@ -1526,9 +1526,6 @@ ace-window を使えばたくさん画面分割している時の移動が楽だ
 #+begin_src emacs-lisp :tangle inits/80-global-keybinds.el
 (keymap-global-set "C-x o" 'ace-window)
 #+end_src
-
-ace-window は他にもコマンドがあって
-Hydra の方で ace-swap-window は使えるようにしている
 **** Shift+カーソルキーで window 移動
 :PROPERTIES:
 :ID:       3b921278-f3c1-441f-9aee-bba382d6a4b6
@@ -1692,29 +1689,29 @@ y だけで済ませられるようにしている。
 
 ここにはファイル編集や入力補助の設定をまとめている
 
-- [[#editing-base-config][基本設定]] :: 編集周りの基本的な設定
-- [[*auto-insert][auto-insert]] :: ファイル新規作成時にテンプレートを挿入する機能
-- [[*company-mode][company-mode]] :: プラグイン拡張方式を採用した、入力補完インターフェースを提供してくれるやつ
+- [[id:78d1013d-c1e8-44e2-bd10-e3088aba1662][基本設定]] :: 編集周りの基本的な設定
+- [[id:66bad022-d793-4d86-adc7-9a0836c41a5b][auto-insert]] :: ファイル新規作成時にテンプレートを挿入する機能
+- [[id:37d1ec70-38b5-451f-8873-d59aa1103c9a][company-mode]] :: プラグイン拡張方式を採用した、入力補完インターフェースを提供してくれるやつ
 - [[id:549f0212-8e33-4ab8-bc84-418dd45bf92d][copilot]] :: GitHub Copilot を使えるようにするパッケージ
 - [[id:4890ce37-7e02-46c2-a6b0-4dd1fb559f99][copilot-chat]] :: GitHub Copilot Chat を使えるようにするパッケージ
 - [[id:2949a866-839d-4b83-acda-70c4a8309e99][dmacro]] :: 繰り返し作業を自動的にマクロとして記録してくれるパッケージ
-- [[*emojify][emojify]] :: Slack や GitHub みたいに ~:smile:~ とか入れると笑顔の絵文字を表示する、みたいなやつ
+- [[id:5608cd9c-4be8-4077-b695-cf0cb1f1f757][emojify]] :: Slack や GitHub みたいに ~:smile:~ とか入れると笑顔の絵文字を表示する、みたいなやつ
 - [[id:3140f1e1-c1ee-4098-adc5-ddc695d5ea9d][flyspell]] :: スペルチェックをしてくれるパッケージ
 - [[id:1e135071-8d60-4435-8819-3572c031f787][moccur-edit]] :: color-moccur でディレクトリごと検索した後にそのバッファでそのまま編集できるようにするやつ
-- [[*multiple-cursors][multiple-cursors]] :: カーソルを増やして複数箇所を同時に編集できるようになるやつ
+- [[id:4a18a5d4-7a83-4764-bee7-184e2497697b][multiple-cursors]] :: カーソルを増やして複数箇所を同時に編集できるようになるやつ
 - [[id:f309e8bd-8e1d-4a91-ae4d-9a960373969b][origami]] :: コードの折り畳みができるようになるやつ
-- [[*smartparens][smartparens]] :: カッコや引用符などのペアになるやつの入力補助をしてくれるやつ
+- [[id:62586c55-6455-4d41-a74a-a040739c51aa][smartparens]] :: カッコや引用符などのペアになるやつの入力補助をしてくれるやつ
 - [[id:6cb0b825-528c-49a1-ab97-9ac79b3a9019][textlint]] :: 文章校正に便利なやつ
-- [[*undo-fu][undo-fu]] :: シンプルな undo/redo の機能を提供してくれるやつ
-- [[*view-mode][view-mode]] :: Emacs に組込まれてる閲覧専用のモード。コードリーディングの時に有効にすると便利
-- [[*whitespace][whitespace]] :: 空白文字を可視化したり自動的に消したりする便利なやつ
+- [[id:63ef096f-f7a1-4074-a54d-43c678d1993e][undo-fu]] :: シンプルな undo/redo の機能を提供してくれるやつ
+- [[id:082e2a31-d5d1-4e12-bde1-20a0ea136cbc][view-mode]] :: Emacs に組込まれてる閲覧専用のモード。コードリーディングの時に有効にすると便利
+- [[id:32caf9db-8f8b-46a1-9175-8c8db043b0ab][whitespace]] :: 空白文字を可視化したり自動的に消したりする便利なやつ
 - [[id:acdfb708-1ada-430c-a500-715f0cc978aa][wgrep]] :: grep などで検索した結果バッファで直接編集できるようにするやつ
-- [[*yasnippet][yasnippet]] :: テンプレート挿入機能を提供してくれるやつ
+- [[id:75c2737a-e8e6-4048-8ebd-9722dd110e41][yasnippet]] :: テンプレート挿入機能を提供してくれるやつ
 ** 基本設定
 :PROPERTIES:
 :EXPORT_FILE_NAME: editing-base
-:CUSTOM_ID: editing-base-config
 :EXPORT_HUGO_CUSTOM_FRONT_MATTER: :weight 1
+:ID:       78d1013d-c1e8-44e2-bd10-e3088aba1662
 :END:
 *** 概要
 なんか編集周りの基本的な設定としてまとめられていたのでここに置いとく
@@ -1746,6 +1743,7 @@ save-place-mode を有効にしていると
 ** auto-insert
 :PROPERTIES:
 :EXPORT_FILE_NAME: auto-insert
+:ID:       66bad022-d793-4d86-adc7-9a0836c41a5b
 :END:
 *** 概要
 auto-insert はファイルを新規作成した時に
@@ -2136,6 +2134,7 @@ super key は使ってないのでデフォルトのキーバインドから変�
 ** emojify
 :PROPERTIES:
 :EXPORT_FILE_NAME: emojify
+:ID:       5608cd9c-4be8-4077-b695-cf0cb1f1f757
 :END:
 *** 概要
 [[https://github.com/iqbalansari/emacs-emojify][emojify]] は ~:smile:~ のような入力を笑顔の絵文字が表示されたりするようにするパッケージ。
@@ -2253,6 +2252,7 @@ el-get のレシピは GitHub を見ているので安心
 ** multiple-cursors
    :PROPERTIES:
    :EXPORT_FILE_NAME: multiple-cursors
+   :ID:       4a18a5d4-7a83-4764-bee7-184e2497697b
    :END:
 
 *** 概要
@@ -2275,10 +2275,10 @@ el-get のレシピは GitHub を見ているので安心
     もうちょっと真面目に定義したい
 
 ** origami
-   :PROPERTIES:
-   :EXPORT_FILE_NAME: origami
-   :ID:       f309e8bd-8e1d-4a91-ae4d-9a960373969b
-   :END:
+:PROPERTIES:
+:EXPORT_FILE_NAME: origami
+:ID:       f309e8bd-8e1d-4a91-ae4d-9a960373969b
+:END:
 *** 概要
     [[https://github.com/elp-revive/origami.el][origami]] はコードの折り畳み機能を提供するやつ。
     メジャーな言語は大体サポートしている感じ。
@@ -2464,6 +2464,7 @@ See URL `https://textlint.github.io/'."
 ** undo-fu
    :PROPERTIES:
    :EXPORT_FILE_NAME: undo-fu
+   :ID:       63ef096f-f7a1-4074-a54d-43c678d1993e
    :END:
 
 *** 概要
@@ -2505,6 +2506,7 @@ See URL `https://textlint.github.io/'."
 ** view-mode
    :PROPERTIES:
    :EXPORT_FILE_NAME: view-mode
+   :ID:       082e2a31-d5d1-4e12-bde1-20a0ea136cbc
    :END:
 *** 概要
     [[https://www.emacswiki.org/emacs/ViewMode][view-mode]] は Emacs に標準で組込まれているモードで、バッファを閲覧専用にする機能を提供してくれるやつ。
@@ -2597,6 +2599,7 @@ See URL `https://textlint.github.io/'."
 ** whitespace
    :PROPERTIES:
    :EXPORT_FILE_NAME: whitespace
+   :ID:       32caf9db-8f8b-46a1-9175-8c8db043b0ab
    :END:
 *** 概要
     whitespace-mode は Emacs に標準添付されている、
@@ -2828,7 +2831,6 @@ See URL `https://textlint.github.io/'."
 - [[id:56dae456-8344-47dc-ae3b-08da48961cb6][keymap-popup]] :: Hydra みたいに keymap を定義して popup 表示してくれるやつ
 - [[id:8851fab1-125b-48fc-861f-279cd87a86b0][keypression]] :: Emacs 上でのキー操作を可視化してくれるツール。
 - [[id:2f778f3d-4bdc-4966-8180-5002d23ba36c][highlight-indent-guides]] :: インデント毎にラインを引いたりして見易くしてくれるやつ
-- [[id:816021af-8b84-477d-a30f-4f65ae511756][hydra]] :: サブコマンドをビジュアル的に表示してくれるメニューを提供してくれるやつ
 - [[id:fcfad299-40f5-4a6f-b3e1-7babc4dc00f5][ido-mode]] :: Emacs 標準添付の補完インターフェース
 - [[id:6d6a67b2-b18f-4253-98ae-fc5fca740525][ivy]] :: 絞り込みインターフェーズを提供してくれるやつ。
 - [[id:909f18fe-b48d-41cd-b328-3675fbf66f7c][minimap]] :: ソースコード全体を俯瞰するためのやつ
@@ -3444,7 +3446,7 @@ mode の toggle に利用するための関数を用意している。
                 (propertize "[off]" 'face 'shadow))))))
 #+end_src
 **** kp/major-mode-popup と関連関数
-[[https://github.com/jerrypnz/major-mode-hydra.el][major-mode-hydra]] の機能を置き換えるための関数群。
+major-mode-hydra の機能を置き換えるための関数群。
 
 まず ~kp/major-mode-name-for~ は指定された mode から
 ~kp/hoge-mode-popup~ のような変数を取得するために定義している。
@@ -3719,7 +3721,7 @@ el-get の keymap-popup はここで定義してしまっている。
 #+end_src
 
 | Key | 効果                                                                      |
-| p   | [[id:5db31aa2-759b-48c6-853c-6dceddfcfc8a][projectile]] 用の Hydra 起動                                                |
+| p   | [[id:5db31aa2-759b-48c6-853c-6dceddfcfc8a][projectile]] 用の keymap-popup 起動                                                |
 | f   | counsel でファイルを開く                                                  |
 | d   | counsel でフォルダ開く                                                    |
 | r   | counsel で最近使ったファイルを開く                                        |
@@ -3727,25 +3729,25 @@ el-get の keymap-popup はここで定義してしまっている。
 | a   | 正規表現に基いて整形                                                      |
 | ;   | コメント挿入。 M-; を使ってるから要らないかも                             |
 | G   | projectile 内の検索。関係ないのがかかる時もあるので調整必要               |
-| j   | [[id:dd88faa0-4266-4552-8d37-f38597eaf83f][dumb-jump]] 用の Hydra 起動                                                 |
+| j   | [[id:dd88faa0-4266-4552-8d37-f38597eaf83f][dumb-jump]] 用の keymap-popup 起動                                                 |
 | g   | 画面上の好きな位置にジャンプする [[id:78f84004-9a76-46ce-9176-6b0c0721b05e][avy]] の起動                               |
 | i   | counsel-imenu 起動。使ってない気がする                                    |
-| y   | [[id:75c2737a-e8e6-4048-8ebd-9722dd110e41][yasnippet]] 用の Hydra 起動                                                 |
+| y   | [[id:75c2737a-e8e6-4048-8ebd-9722dd110e41][yasnippet]] 用の keymap-popup 起動                                                 |
 | B   | [[id:b2f7eac2-2438-46fb-94e3-b8ff3ec23691][browse-at-remote]] で GitHub などのコード位置を開く                         |
 | m   | [[id:8e0d3e97-c1b6-4e23-bd9d-9bc5c1c9b99c][magit]] を起動                                                              |
 | D   | 他の Window を消す                                                        |
-| W   | フレームサイズや位置を弄るための Hydra を起動。ほぼ使ってない             |
-| +   | [[*Text Scale][文字サイズ変更用 Hydra]] の起動                                             |
+| W   | フレームサイズや位置を弄るための keymap-popup を起動。ほぼ使ってない             |
+| +   | 文字サイズ変更用の keymap-popup の起動                                               |
 | w   | Window の入替                                                             |
-| SPC | [[https://github.com/jerrypnz/major-mode-hydra.el][major-mode-hydra]] の起動                                                   |
-| h   | プロジェクト固有の Hydra があればそれを起動する                           |
-| s   | [[*Toggle Switches][ON/OFF 切替系の Hydra]] を起動する                                          |
+| SPC | Major mode 用の keymap-popup の起動                          |
+| h   | プロジェクト固有の keymap-popup があればそれを起動する                           |
+| s   | ON/OFF 切り替えの keymap-popup を起動する                     |
 | c   | counsel-org-capture を呼び出す                                            |
-| A   | Copilot Chat 用の Hydra を起動する                                        |
-| o   | org-mode 用の Hydra を起動する                                            |
-| e   | el-get 用の Hydra を起動する                                              |
-| /   | [[*Google 連携][Google 連携用 Hydra]] を起動する                                            |
-| t   | [[*Sub Tools][第一階層には入れてないけどまあまあ便利なコマンドを詰めた Hydra]] を起動する |
+| A   | Copilot Chat 用の keymap-popup を起動する                                        |
+| o   | org-mode 用の keymap-popup を起動する                                            |
+| e   | el-get 用の keymap-popup を起動する                                       |
+| /   | Google 連携用の keymap-popup を起動する                       |
+| t   | それなりに使うコマンドを詰めた keymap-popup を起動する |
 
 **** selecting
 テキストを選択している時に使うための keymap-popup を定義している
@@ -3876,120 +3878,6 @@ responsive モードを有効にしている。
 
 defcustom で定義されてる変数なので
 custom-set-variables で設定した方がいいかもしれない。
-
-** hydra
-:PROPERTIES:
-:EXPORT_FILE_NAME: hydra
-:ID:       816021af-8b84-477d-a30f-4f65ae511756
-:END:
-*** 概要
-[[https://github.com/abo-abo/hydra][Hydra]] は Emacs の貴重なキーバインドを節約できる便利なパッケージ。
-
-自分で定義した各 Hydra コマンドを実行すると
-それに紐付くサブコマンドとそれらのキーバインド一覧を表示させることができるというやつ。
-
-*** lexical-bindings
-これがある方が良さそうなので
-
-#+begin_src emacs-lisp :tangle inits/81-hydra.el
-;;; 81-hydra.el --- Hydra Configuration -*- lexical-binding: t; -*-
-#+end_src
-*** インストール
-Hydra 本体と関連パッケージをここでインスコしている
-
-**** Hydra 本体のインストール
-:PROPERTIES:
-:ID:       babf7d50-35a7-4363-8a83-789c7ba7e4c8
-:END:
-Hydra 本体は el-get で普通に入れている
-
-#+begin_src emacs-lisp :tangle inits/81-hydra.el
-(el-get-bundle hydra)
-#+end_src
-
-**** hydra-posframe のインストール
-:PROPERTIES:
-:ID:       48cbdab1-313c-41c4-b925-313cadf1602b
-:END:
-Hydra は通常だと minibuffer あたりに表示されるけど
-画面の真ん中に表示される方が視線移動が少なくて便利なので
-hydra-posframe を使って画面中央に表示されるようにしている。
-
-インストールは el-get でやっているが recipe がないのでまずそれを用意。
-
-#+begin_src emacs-lisp :tangle recipes/hydra-posframe.rcp
-(:name hydra-posframe
-       :description "a hydra extension which shows hydra hints on posframe."
-       :type github
-       :pkgname "Ladicle/hydra-posframe")
-#+end_src
-
-そして ~el-get-bundle~ でインストール
-
-#+begin_src emacs-lisp :tangle inits/81-hydra.el
-(el-get-bundle hydra-posframe)
-#+end_src
-
-そして Emacs の初期化処理が完了したタイミングで
-それが使われるように after-init-hook で hydra-posframe を有効化している
-
-#+begin_src emacs-lisp :tangle inits/81-hydra.el
-(add-hook 'after-init-hook 'hydra-posframe-enable)
-#+end_src
-**** major-mode-hydra のインストール
-:PROPERTIES:
-:ID:       1daf2240-355e-4ecf-8a7d-875062872207
-:END:
-自分以外で使っている人を見たことはないけど
-麦汁さんは [[https://github.com/jerrypnz/major-mode-hydra.el][major-mode-hydra]] というものを利用している。
-
-これは major mode 用に簡単に Hydra の設定ができるというやつ。
-なので emacs-lisp-mode 用の Hydra とか
-js2-mode 用の Hydra などを定義できて便利。
-
-どちらの場合も ~M-x major-mode-hydra~ で起動するので迷わないで済むのも良い。
-
-内部では同じリポジトリにある pretty-hydra というのを利用していて
-そいつが UI の定義をせずともそれなりの感じに Hydra のメニューを構築してくれるようになっている。
-これもズボラな麦汁さんは気に入っている。
-導入していても表示にこだわりたい場合は直接 ~defhydra~ したらいいだけだしね。
-
-ってことでそれを el-get を使って GitHub からインストールしている。
-
-#+begin_src emacs-lisp :tangle inits/81-hydra.el
-(el-get-bundle major-mode-hydra.el)
-#+end_src
-
-また pretty-hydra の表示フォーマットを変えるために
-~pretty-hydra-default-title-body-format-spec~ を使うようにしている
-
-#+begin_src emacs-lisp :tangle inits/81-hydra.el
-(setopt pretty-hydra-default-title-body-format-spec "%s\n%s")
-#+end_src
-
-なおレシピは自前で用意している
-
-#+begin_src emacs-lisp :tangle recipes/major-mode-hydra.el.rcp
-(:name major-mode-hydra.el
-       :website "https://github.com/jerrypnz/major-mode-hydra.el"
-       :description "this package offers an alternative way to manage your major mode specific key bindings."
-       :type github
-       :pkgname "jerrypnz/major-mode-hydra.el")
-#+end_src
-
-また major-mode-hydra の定義用に snippet も用意している
-
-#+begin_src emacs-lisp :tangle snippets/emacs-lisp-mode/define-major-mode-hydra
-# -*- mode: snippet -*-
-# name: define-major-mode-hydra
-# key: defhydram
-# --
-
-(with-eval-after-load 'major-mode-hydra
-  (major-mode-hydra-define $1-mode (:separator "-" :quit-key "q" :title $1-mode)
-  ("${2:type}"
-   (("${3:key}" ${4:command} "${5:name}")))))
-#+end_src
 
 ** ido-mode
 :PROPERTIES:
@@ -6019,7 +5907,7 @@ Handlebars を書くためのモード。
 syntax highlight と、いくつかの編集機能を備えている。
 が、今のところ麦汁さんは syntax highlight しか使えてない。
 
-編集コマンドは [[https://github.com/jerrypnz/major-mode-hydra.el][major-mode-hydra]] で使えるようにしてあげれば良さそう
+編集コマンドは keymap-popup で使えるようにしてあげれば良さそう
 
 #+begin_src emacs-lisp :tangle inits/40-ember.el
 (el-get-bundle handlebars-mode)
@@ -8939,7 +8827,7 @@ git-messenger は el-get のレシピに登録されているのでそのまま 
 magit を利用しているので ~git-messenger:use-magit-popup~ も有効にしても良いかもしれない
 *** キーバインド
 
-起動には [[id:befaa52b-d054-43bd-9445-fca7f5bd8be5][pretty-hydra-usefull-commands]] で ~C~ を叩くと起動するようにしている。
+起動には kp/usefull-commandsで ~C~ を叩くと起動するようにしている。
 
 起動後は、デフォルトでキーバインドが定義されているので
 https://github.com/emacsorphanage/git-messenger#key-bindings
@@ -12579,7 +12467,7 @@ journal ファイルから検索するコマンドも別途用意した。
 
 Hydra を定義しておくことで様々なキーバインドを忘れることができるし
 左手小指を酷使しなくて済むので便利ということで Hydra で設定している。
-*** major-mode-hydra
+*** keymap-popup
 :PROPERTIES:
 :ID:       29ba7be1-0c28-442f-b4d0-cc534299f27e
 :END:

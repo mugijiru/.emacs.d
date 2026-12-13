@@ -13,7 +13,7 @@ Hydra を定義しておくことで様々なキーバインドを忘れるこ�
 左手小指を酷使しなくて済むので便利ということで Hydra で設定している。
 
 
-## major-mode-hydra {#major-mode-hydra}
+## keymap-popup {#keymap-popup}
 
 keymap-popup で、org-mode のファイルを開いている時によく使いそうなコマンドのキーバインドを定義している
 

@@ -278,9 +278,6 @@
         (handlebars-mode :checksum
                          "81f6b73fea8f397807781a1b51568397af21a6ef")
         (ht :checksum "1c49aad1c820c86f7ee35bf9fff8429502f60fef")
-        (hydra :checksum "59a2a45a35027948476d1d7751b0f0215b1e61aa")
-        (hydra-posframe :checksum
-                        "142a04dd588af6c725e331863c3ca7bd5dda13ec")
         (inf-ruby :checksum "274398a24288a7db430a656b580ffbf889ca02aa")
         (init-loader :checksum
                      "1837769c872b6453c7c02490f50a6eb322156c2c")
@@ -290,8 +287,6 @@
         (jump :checksum "55caa66a7cc6e0b1a76143fd40eff38416928941")
         (lsp-mode :checksum "0670e5531bb8caaafd58dc2c2aa228ea36b5a78d")
         (lsp-ui :checksum "176eca71d1c5498ed6258b5b27d73293ff7cd7ed")
-        (major-mode-hydra.el :checksum
-                             "d0a5dadee97c3752fcdef113cf2ba1923972a480")
         (magit :checksum "f9c65385873925ce2b626b994af972c90c27caaa")
         (markdown-mode :checksum
                        "6a3ba88f18e0b3d4a736e2490d795a9b03967d85")
