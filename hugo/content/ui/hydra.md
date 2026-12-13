@@ -34,35 +34,6 @@ Hydra 本体は el-get で普通に入れている
 ```
 
 
-### hydra-posframe のインストール {#hydra-posframe-のインストール}
-
-Hydra は通常だと minibuffer あたりに表示されるけど
-画面の真ん中に表示される方が視線移動が少なくて便利なので
-hydra-posframe を使って画面中央に表示されるようにしている。
-
-インストールは el-get でやっているが recipe がないのでまずそれを用意。
-
-```emacs-lisp
-(:name hydra-posframe
-       :description "a hydra extension which shows hydra hints on posframe."
-       :type github
-       :pkgname "Ladicle/hydra-posframe")
-```
-
-そして `el-get-bundle` でインストール
-
-```emacs-lisp
-(el-get-bundle hydra-posframe)
-```
-
-そして Emacs の初期化処理が完了したタイミングで
-それが使われるように after-init-hook で hydra-posframe を有効化している
-
-```emacs-lisp
-(add-hook 'after-init-hook 'hydra-posframe-enable)
-```
-
-
 ### major-mode-hydra のインストール {#major-mode-hydra-のインストール}
 
 自分以外で使っている人を見たことはないけど
