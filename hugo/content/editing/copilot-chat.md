@@ -100,9 +100,9 @@ GitHub Copilot Chat を有効にするための認証コードとメッセージ
 使うのは偏るかもしれないけど、とりあえずこれで行ってみる
 
 ```emacs-lisp
-(my/keymap-popup-define kp/copilot-chat
-  :description "Copilot Chat"
-  :group "Launch"
+(my/keymap-popup-define kp/ai
+  :description "AI Tools"
+  :group "Copilot Chat"
   "c" ("Chat"             gh-copilot-chat-display)
   "S" ("Switch"           gh-copilot-chat-switch-to-buffer)
   "d" ("Doc"              gh-copilot-chat-doc)
@@ -112,10 +112,13 @@ GitHub Copilot Chat を有効にするための認証コードとメッセージ
   "o" ("Optimize"         gh-copilot-chat-optimize)
   "t" ("Write test"       gh-copilot-chat-test)
 
-  :group "Explain"
+  :group "Explain(Copilot Chat)"
   "e" ("Selected"         gh-copilot-chat-explain)
   "s" ("Symbol at line"   gh-copilot-chat-explain-symbol-at)
   "F" ("Function"         gh-copilot-chat-explain-defun)
+
+  :group "Agent shell"
+  "a" ("Agent Shell"      agent-shell)
 
   :group "Commit message"
   "I" ("Insert"           gh-copilot-chat-insert-commit-message))

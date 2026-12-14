@@ -33,9 +33,9 @@
   (setq my/gh-copilot-chat-commit-prompt-original gh-copilot-chat-commit-prompt)
   (setopt gh-copilot-chat-commit-prompt (concat "description には英語 body には日本語を用いる。また1行は66文字以内に収めること。ただし日本語は1文字を2文字換算とする\n" my/gh-copilot-chat-commit-prompt-original)))
 
-(my/keymap-popup-define kp/copilot-chat
-  :description "Copilot Chat"
-  :group "Launch"
+(my/keymap-popup-define kp/ai
+  :description "AI Tools"
+  :group "Copilot Chat"
   "c" ("Chat"             gh-copilot-chat-display)
   "S" ("Switch"           gh-copilot-chat-switch-to-buffer)
   "d" ("Doc"              gh-copilot-chat-doc)
@@ -45,10 +45,13 @@
   "o" ("Optimize"         gh-copilot-chat-optimize)
   "t" ("Write test"       gh-copilot-chat-test)
 
-  :group "Explain"
+  :group "Explain(Copilot Chat)"
   "e" ("Selected"         gh-copilot-chat-explain)
   "s" ("Symbol at line"   gh-copilot-chat-explain-symbol-at)
   "F" ("Function"         gh-copilot-chat-explain-defun)
+
+  :group "Agent shell"
+  "a" ("Agent Shell"      agent-shell)
 
   :group "Commit message"
   "I" ("Insert"           gh-copilot-chat-insert-commit-message))
