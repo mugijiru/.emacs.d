@@ -113,3 +113,79 @@ Thinking 有/無 の両方を backend として登録している
 ```emacs-lisp
 (setopt gptel-default-mode 'org-mode)
 ```
+
+
+## 関連パッケージ {#関連パッケージ}
+
+
+### gptel-magit {#gptel-magit}
+
+
+### 概要 {#概要}
+
+[gptel-magit](https://github.com/ragnard/gptel-magit) は gptel と magit を使って
+diff を説明させたり commit message を生成させたりするパッケージ。
+
+自分 commit message の生成目的に導入している。
+
+なお類似パッケージに [gptel-commit](https://github.com/lakkiy/gptel-commit) というのもあるが
+Claude Code を使う部分のコードが多かったり
+カスタマイズ変数があまり定義されていなかったりで
+あまり自分には合わなさそうなので gptel-magit を選択した。
+
+
+### インストール {#インストール}
+
+el-get のレシピは自前で用意している。
+
+```emacs-lisp
+( :name gptel-magit
+  :website "https://github.com/ragnard/gptel-magit"
+  :description "LLM functionality for magit"
+  :type github
+  :pkgname "ragnard/gptel-magit"
+  :depends (magit gptel)
+  :minimum-emacs-version "28.1"
+  :branch "main")
+```
+
+そしてそれを `el-get-bundle` でインストールしている。
+
+```emacs-lisp
+(el-get-bundle gptel-magit)
+```
+
+
+### 設定 {#設定}
+
+magit が読み込まれた後に読み込まれれば良いので
+`with-eval-after-load` を使って magit の読み込みの後に
+`gptel-magit-install` を動かしている。
+
+そのタイミングでコミットメッセージ用のプロンプトも設定している。
+オリジナルのプロンプトを活かしつつ
+本文を日本語にするよう指示を与えている。
+
+```emacs-lisp
+(with-eval-after-load 'magit
+  (gptel-magit-install)
+  (setopt gptel-magit-commit-prompt
+          (concat
+           "IMPORTANT LANGUAGE REQUIREMENTS:
+- The subject line MUST be in English.
+- The commit body MUST be in Japanese (日本語).
+
+"
+           gptel-magit-prompt-conventional-commits
+           "
+
+Example of a valid commit message:
+
+fix: Prevent duplicate user registration
+
+ユーザー登録時の重複チェックを追加した
+同一メールアドレスでの登録を防止する
+
+Return only the commit message.
+Do not include explanations or Markdown code fences.")))
+```
