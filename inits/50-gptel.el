@@ -59,3 +59,27 @@
 (setopt gptel-model 'qwen3.5-9b)
 
 (setopt gptel-default-mode 'org-mode)
+
+(el-get-bundle gptel-magit)
+
+(with-eval-after-load 'magit
+  (gptel-magit-install)
+  (setopt gptel-magit-commit-prompt
+          (concat
+           "IMPORTANT LANGUAGE REQUIREMENTS:
+- The subject line MUST be in English.
+- The commit body MUST be in Japanese (日本語).
+
+"
+           gptel-magit-prompt-conventional-commits
+           "
+
+Example of a valid commit message:
+
+fix: Prevent duplicate user registration
+
+ユーザー登録時の重複チェックを追加した
+同一メールアドレスでの登録を防止する
+
+Return only the commit message.
+Do not include explanations or Markdown code fences.")))

@@ -1,5 +1,7 @@
 (setq el-get-lock-package-versions
-      '((keymap-popup :checksum
+      '((gptel-magit :checksum
+                     "f27c01821b67ed99ddf705c2b995f78b71394d8b")
+        (keymap-popup :checksum
                       "b3c692cb80c577d0149f16ef8d59a668c425a1a5")
         (agent-shell :checksum
                      "e985589579cbe7851b9183caa6c285c2a9dc720b")

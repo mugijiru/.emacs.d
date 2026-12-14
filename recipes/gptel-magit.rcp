@@ -1,0 +1,8 @@
+( :name gptel-magit
+  :website "https://github.com/ragnard/gptel-magit"
+  :description "LLM functionality for magit"
+  :type github
+  :pkgname "ragnard/gptel-magit"
+  :depends (magit gptel)
+  :minimum-emacs-version "28.1"
+  :branch "main")
