@@ -8162,9 +8162,13 @@ keymap-popup を使って keybind を定義している
 (my/keymap-popup-define kp/agent-shell-mode
   :description "Agent Shell"
   :group "Operation"
-  "!" ("Abort" agent-shell-abort)
+  "!" ("Interrrupt" agent-shell-interrupt)
   "c" ("Clear" agent-shell-clear-buffer)
-  "r" ("Restart" agent-shell-restart))
+  "r" ("Restart" agent-shell-restart)
+
+  :group "Session"
+  "m" ("Model" agent-shell-set-session-model)
+  "t" ("Thought" agent-shell-set-session-thought-level))
 #+end_src
 ** aidermacs
 :PROPERTIES:
