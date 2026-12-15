@@ -9084,7 +9084,7 @@ Thinking 有/無 の両方を backend として登録している
 #+end_src
 *** 関連パッケージ
 **** gptel-magit
-**** 概要
+***** 概要
 [[https://github.com/ragnard/gptel-magit][gptel-magit]] は gptel と magit を使って
 diff を説明させたり commit message を生成させたりするパッケージ。
 
@@ -9094,7 +9094,7 @@ diff を説明させたり commit message を生成させたりするパッケ�
 Claude Code を使う部分のコードが多かったり
 カスタマイズ変数があまり定義されていなかったりで
 あまり自分には合わなさそうなので gptel-magit を選択した。
-**** インストール
+***** インストール
 el-get のレシピは自前で用意している。
 
 #+begin_src emacs-lisp :tangle recipes/gptel-magit.rcp
@@ -9113,7 +9113,7 @@ el-get のレシピは自前で用意している。
 #+begin_src emacs-lisp :tangle inits/50-gptel.el
 (el-get-bundle gptel-magit)
 #+end_src
-**** 設定
+***** 設定
 magit が読み込まれた後に読み込まれれば良いので
 ~with-eval-after-load~ を使って magit の読み込みの後に
 ~gptel-magit-install~ を動かしている。
@@ -9145,7 +9145,36 @@ fix: Prevent duplicate user registration
 Return only the commit message.
 Do not include explanations or Markdown code fences.")))
 #+end_src
+**** gptel-forge-prs
+***** 概要
+[[https://github.com/ArthurHeymans/gptel-forge-prs][gptel-forge-prs]] は Forge を gptel で強化するやつ。
+具体的には PR 作成の際の文書を作ってくれる。
+***** インストール
+いつものように自前で el-get の recipe を用意している
 
+#+begin_src emacs-lisp :tangle recipes/gptel-forge-prs.rcp
+( :name gptel-forge-prs
+  :website "https://github.com/ArthurHeymans/gptel-forge-prs"
+  :description "LLM functionality for pull request using forge"
+  :type github
+  :pkgname "ArthurHeymans/gptel-forge-prs"
+  :depends (magit forge gptel)
+  :minimum-emacs-version "28.1"
+  :branch "master")
+#+end_src
+
+そしてそれを ~el-get-bundle~ でインストール
+
+#+begin_src emacs-lisp :tangle inits/50-gptel.el
+(el-get-bundle gptel-forge-prs)
+#+end_src
+***** 設定
+読み込みは forge が読み込まれてからにしたいので ~with-eval-after-load~ で読み込んでいる
+
+#+begin_src emacs-lisp :tangle inits/50-gptel.el
+(with-eval-after-load 'forge
+  (gptel-forge-prs-install))
+#+end_src
 ** magit
 :PROPERTIES:
 :EXPORT_FILE_NAME: magit
