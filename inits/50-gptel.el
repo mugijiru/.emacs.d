@@ -83,3 +83,8 @@ fix: Prevent duplicate user registration
 
 Return only the commit message.
 Do not include explanations or Markdown code fences.")))
+
+(el-get-bundle gptel-forge-prs)
+
+(with-eval-after-load 'forge
+  (gptel-forge-prs-install))
