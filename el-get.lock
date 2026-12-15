@@ -3,6 +3,7 @@
                          "f2ad7157c52e12ff038e2a639a33c1c1b1b18829")
         (gptel-magit :checksum
                      "f27c01821b67ed99ddf705c2b995f78b71394d8b")
+        (whisper :checksum "dfec03903fe57a99e9e1df3bb0d67395e7a53b8d")
         (keymap-popup :checksum
                       "b3c692cb80c577d0149f16ef8d59a668c425a1a5")
         (agent-shell :checksum
