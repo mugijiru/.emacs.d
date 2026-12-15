@@ -1,0 +1,7 @@
+( :name whisper
+  :website "https://github.com/natrys/whisper.el"
+  :description "Speech-to-Text interface for Emacs using OpenAI's Whisper model"
+  :type github
+  :pkgname "natrys/whisper.el"
+  :minimum-emacs-version "27.1"
+  :branch "master")
