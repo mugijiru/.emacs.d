@@ -1,0 +1,8 @@
+( :name gptel-forge-prs
+  :website "https://github.com/ArthurHeymans/gptel-forge-prs"
+  :description "LLM functionality for pull request using forge"
+  :type github
+  :pkgname "ArthurHeymans/gptel-forge-prs"
+  :depends (magit forge gptel)
+  :minimum-emacs-version "28.1"
+  :branch "master")
