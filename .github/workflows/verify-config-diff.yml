@@ -9,7 +9,7 @@ jobs:
     steps:
       - uses: purcell/setup-emacs@master
         with:
-          version: 30.2
+          version: 31.1
 
       - uses: actions/checkout@v7
 
