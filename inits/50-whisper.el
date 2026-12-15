@@ -15,6 +15,7 @@
 (advice-add 'whisper-command :override #'my/whisper-command)
 
 (setopt whisper-install-whispercpp nil)
+
 (setopt whisper-language "ja")
 (setopt whisper-model "large-v3-turbo")
 (setopt whisper-use-threads 8)
