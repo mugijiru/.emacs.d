@@ -41,7 +41,7 @@
 
   :group "Behavior"
   ;; "S" ("Notify Slack" :switch my/notify-slack-toggle)
-  "v" ((kp/toggle-description "Readonly" 'my/toggle-view-mode) my/toggle-view-mode)
+  "v" ((kp/toggle-description "Readonly" 'view-mode) my/toggle-view-mode)
   "f" ((kp/toggle-description "Flycheck" 'flycheck-mode) flycheck-mode)
   ;; "A" ("Auto fix"     :switch auto-fix-mode)
   "C" ((kp/toggle-description "Copilot" 'copilot-mode) copilot-mode)
