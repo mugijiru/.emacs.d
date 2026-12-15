@@ -93,6 +93,7 @@
   "a" ("Align Regexp" align-regexp)
   "[" ("Origami"      kp/origami-popup)
   ";" ("Comment"      comment-dwim)
+  "h" ("Whisper"      whisper-run)
 
   :group "Code"
   "G" ("Grep"      counsel-projectile-rg)
