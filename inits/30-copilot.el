@@ -50,8 +50,9 @@
   "s" ("Symbol at line"   gh-copilot-chat-explain-symbol-at)
   "F" ("Function"         gh-copilot-chat-explain-defun)
 
-  :group "Agent shell"
+  :group "Other tools"
   "a" ("Agent Shell"      agent-shell)
+  "g" ("GPTel"            gptel)
 
   :group "Commit message"
   "I" ("Insert"           gh-copilot-chat-insert-commit-message))
