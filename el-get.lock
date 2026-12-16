@@ -9,7 +9,7 @@
         (agent-shell :checksum
                      "e985589579cbe7851b9183caa6c285c2a9dc720b")
         (acp :checksum "041470ecff003630e03f061584d41071c36f0124")
-        (gptel :checksum "9fdb9024906797dc650abe00d13305a2bf9bd88d")
+        (gptel :checksum "ebb1fa72149996d260e94b521489c3f3bd9d1390")
         (web-server :checksum
                     "6357a1c2d1718778503f7ee0909585094117525b")
         (protobuf-mode :checksum
