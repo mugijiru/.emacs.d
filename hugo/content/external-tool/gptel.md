@@ -33,7 +33,7 @@ el-get 本体にもレシピはあるけどちょっと古そうなので自前�
 
 ## 設定 {#設定}
 
-ひとまず Qwen を動かしているのでそれらの定義を入れている。
+ひとまず Qwen をいくつかと追加のモデルの定義を入れている。
 
 ```emacs-lisp
 (defconst my/gptel-local-models
@@ -53,6 +53,20 @@ el-get 本体にもレシピはあるけどちょっと古そうなので自前�
 
     (qwen3.8-27b
      :description "高度な推論・夜間処理"
+     :context-window 8.192
+     :capabilities (tool-use)
+     :input-cost 0
+     :output-cost 0)
+
+    (gpt-oss-20b
+     :description "高度な推論・夜間処理"
+     :context-window 8.192
+     :capabilities (tool-use)
+     :input-cost 0
+     :output-cost 0)
+
+    (gemma4-12b
+     :description "日常的な対話・コーディング"
      :context-window 8.192
      :capabilities (tool-use)
      :input-cost 0
