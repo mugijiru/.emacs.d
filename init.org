@@ -10106,6 +10106,97 @@ whisper.el はそれ自身で whisper をダウンロードしてくれるが
 (setopt whisper-use-threads 8)
 (setopt whisper-return-cursor 'end)
 #+end_src
+**** 音声入力自動停止
+入力が完了した後にそれを停止するコマンドを送信するのが面倒だったので
+黙ってから2秒経過したら自動で止まるようにするための関数を用意している
+
+#+begin_src emacs-lisp :tangle inits/50-whisper.el
+(defun my/whisper-record-command (orig-fun output-file)
+  "Use SoX for microphone recording with automatic silence detection."
+  (if whisper--ffmpeg-input-file
+      (funcall orig-fun output-file)
+    (list "env" "AUDIODRIVER=pulseaudio"
+          "/usr/bin/rec" "-q"
+          "-r" "16000"
+          "-c" "1"
+          "-b" "16"
+          output-file
+          "silence" "-l"
+          "1" "0.05" "0.3%"
+          "1" "2.0" "0.5%")))
+#+end_src
+
+これを内部関数の ~whisper--record-command~ の arround advice に設定している。
+
+#+begin_src emacs-lisp :tangle inits/50-whisper.el
+(advice-add 'whisper--record-command :around #'my/whisper-record-command)
+#+end_src
+**** Wake word による起動
+"Hey emacs" と呼ぶことで入力待機状態になるように設定している。
+
+まずは今 whisper が作業中かどうかを判定する関数
+
+#+begin_src emacs-lisp :tangle inits/50-whisper.el
+(defun my/whisper-busy-p ()
+  (or (process-live-p whisper--recording-process)
+      (process-live-p whisper--transcribing-process)))
+#+end_src
+
+次にそれを利用して二重起動しないようにする起動関数の用意。
+これは外部プロセスから emacsclient 経由で呼び出す想定。
+
+#+begin_src emacs-lisp :tangle inits/50-whisper.el
+(defun my/whisper-wake ()
+  (unless (my/whisper-busy-p)
+    (with-current-buffer (window-buffer (selected-window))
+      (whisper-run))
+    t))
+#+end_src
+
+そして openWakeWord を使った listener process を格納する変数を用意。
+
+#+begin_src emacs-lisp :tangle inits/50-whisper.el
+(defvar my/whisper-listener-process nil)
+#+end_src
+
+そして openWakeWord のプロセスを動かすためのコマンドを定義
+
+#+begin_src emacs-lisp :tangle inits/50-whisper.el
+(defun my/whisper-listener-start ()
+  (interactive)
+  (unless (process-live-p my/whisper-listener-process)
+    (let ((default-directory
+           (expand-file-name "~/.local/share/openwakeword/")))
+      (setq my/whisper-listener-process
+            (make-process
+             :name "whisper-listener"
+             :buffer "*whisper-listener*"
+             :command (list
+                       (expand-file-name ".venv/bin/python")
+                       "listener.py")
+             :connection-type 'pipe
+             :noquery t)))))
+#+end_src
+
+Emacs を終了する時はそのプロセスを止めたいので止めるための関数も用意
+
+#+begin_src emacs-lisp :tangle inits/50-whisper.el
+(defun my/whisper-listener-stop ()
+  (interactive)
+  (when (process-live-p my/whisper-listener-process)
+    (delete-process my/whisper-listener-process))
+  (setq my/whisper-listener-process nil))
+#+end_src
+
+そしてそれらを startup hook と kill hook に設定している
+
+#+begin_src emacs-lisp :tangle inits/50-whisper.el
+(add-hook 'emacs-startup-hook #'my/whisper-listener-start)
+(add-hook 'kill-emacs-hook #'my/whisper-listener-stop)
+#+end_src
+
+listener process については今度どこかに書くね……
+
 ** ブラウザ設定                                                      :unused:
 :PROPERTIES:
 :EXPORT_FILE_NAME: browse-url
