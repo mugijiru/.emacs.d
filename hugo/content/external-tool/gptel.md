@@ -33,7 +33,7 @@ el-get 本体にもレシピはあるけどちょっと古そうなので自前�
 
 ## 設定 {#設定}
 
-ひとまず Qwen を動かしているのでそれらの定義を入れている。
+ひとまず Qwen をいくつかと追加のモデルの定義を入れている。
 
 ```emacs-lisp
 (defconst my/gptel-local-models
@@ -53,6 +53,20 @@ el-get 本体にもレシピはあるけどちょっと古そうなので自前�
 
     (qwen3.8-27b
      :description "高度な推論・夜間処理"
+     :context-window 8.192
+     :capabilities (tool-use)
+     :input-cost 0
+     :output-cost 0)
+
+    (gpt-oss-20b
+     :description "高度な推論・夜間処理"
+     :context-window 8.192
+     :capabilities (tool-use)
+     :input-cost 0
+     :output-cost 0)
+
+    (gemma4-12b
+     :description "日常的な対話・コーディング"
      :context-window 8.192
      :capabilities (tool-use)
      :input-cost 0
@@ -158,6 +172,13 @@ el-get のレシピは自前で用意している。
 
 #### 設定 {#設定}
 
+コミットメッセージ用のモデルは少し生成に時間がかかっても良いので
+会話モデルよりもちょっとだけ重い `Gemma 4 12B` を指定している。
+
+```emacs-lisp
+(setopt gptel-magit-model 'gemma4-12b)
+```
+
 magit が読み込まれた後に読み込まれれば良いので
 `with-eval-after-load` を使って magit の読み込みの後に
 `gptel-magit-install` を動かしている。
@@ -223,6 +244,12 @@ Do not include explanations or Markdown code fences.")))
 
 
 #### 設定 {#設定}
+
+こちらも会話よりは待てるので `Gemma 4 12B` を指定している
+
+```emacs-lisp
+(setopt gptel-forge-prs-model 'gemma4-12b)
+```
 
 読み込みは forge が読み込まれてからにしたいので `with-eval-after-load` で読み込んでいる
 

@@ -20,6 +20,20 @@
      :context-window 8.192
      :capabilities (tool-use)
      :input-cost 0
+     :output-cost 0)
+
+    (gpt-oss-20b
+     :description "高度な推論・夜間処理"
+     :context-window 8.192
+     :capabilities (tool-use)
+     :input-cost 0
+     :output-cost 0)
+
+    (gemma4-12b
+     :description "日常的な対話・コーディング"
+     :context-window 8.192
+     :capabilities (tool-use)
+     :input-cost 0
      :output-cost 0)))
 
 (gptel-make-openai "Local Fast"
@@ -62,6 +76,8 @@
 
 (el-get-bundle gptel-magit)
 
+(setopt gptel-magit-model 'gemma4-12b)
+
 (with-eval-after-load 'magit
   (gptel-magit-install)
   (setopt gptel-magit-commit-prompt
@@ -85,6 +101,8 @@ Return only the commit message.
 Do not include explanations or Markdown code fences.")))
 
 (el-get-bundle gptel-forge-prs)
+
+(setopt gptel-forge-prs-model 'gemma4-12b)
 
 (with-eval-after-load 'forge
   (gptel-forge-prs-install))
