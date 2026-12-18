@@ -271,7 +271,7 @@
         (forge :checksum "03a764463ec231ce799a87e6f17848b26a09a803")
         (fringe-helper :checksum
                        "ef4a9c023bae18ec1ddd7265f1f2d6d2e775efdd")
-        (ghub :checksum "70dd359e81fdf242eada02f8f7ba976165b5e70b")
+        (ghub :checksum "7bf53e548ffccd441580716edc8470423ea96539")
         (git-gutter :checksum
                     "101b1e29ec4f4609b29a17877990f95993452188")
         (git-gutter-fringe :checksum
