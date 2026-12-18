@@ -1,4 +1,5 @@
 (el-get-bundle whisper)
+(require 'whisper)
 
 (defun my/whisper-command (input-file)
   (list "/usr/bin/whisper-cli"
@@ -62,13 +63,21 @@
                        (expand-file-name ".venv/bin/python")
                        "listener.py")
              :connection-type 'pipe
-             :noquery t)))))
+             :noquery t))
+      (message "Whisper listener started."))))
 
 (defun my/whisper-listener-stop ()
   (interactive)
   (when (process-live-p my/whisper-listener-process)
     (delete-process my/whisper-listener-process))
-  (setq my/whisper-listener-process nil))
+  (setq my/whisper-listener-process nil)
+  (message "Whisper listener stopped."))
+
+(defun my/toggle-whisper-listener ()
+  (interactive)
+  (if (process-live-p my/whisper-listener-process)
+      (my/whisper-listener-stop)
+    (my/whisper-listener-start)))
 
 (add-hook 'emacs-startup-hook #'my/whisper-listener-start)
 (add-hook 'kill-emacs-hook #'my/whisper-listener-stop)

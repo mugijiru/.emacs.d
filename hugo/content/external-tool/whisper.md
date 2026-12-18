@@ -23,10 +23,12 @@ el-get のレシピは自前で用意している。
   :branch "master")
 ```
 
-そして `el-get-bundle` でインストールしている
+そして `el-get-bundle` でインストールしている。
+また、内部で定義されている関数を触ってるのですぐ require もしている。
 
 ```emacs-lisp
 (el-get-bundle whisper)
+(require 'whisper)
 ```
 
 
@@ -152,7 +154,8 @@ whisper.el はそれ自身で whisper をダウンロードしてくれるが
                        (expand-file-name ".venv/bin/python")
                        "listener.py")
              :connection-type 'pipe
-             :noquery t)))))
+             :noquery t))
+      (message "Whisper listener started."))))
 ```
 
 Emacs を終了する時はそのプロセスを止めたいので止めるための関数も用意
@@ -162,10 +165,22 @@ Emacs を終了する時はそのプロセスを止めたいので止めるた�
   (interactive)
   (when (process-live-p my/whisper-listener-process)
     (delete-process my/whisper-listener-process))
-  (setq my/whisper-listener-process nil))
+  (setq my/whisper-listener-process nil)
+  (message "Whisper listener stopped."))
 ```
 
-そしてそれらを startup hook と kill hook に設定している
+更に toggle 操作するためのコマンドも用意している。
+これは [toggle 用の keymap-popup]({{< relref "init.md#toggle-switches" >}}) から呼び出すように設定している
+
+```emacs-lisp
+(defun my/toggle-whisper-listener ()
+  (interactive)
+  (if (process-live-p my/whisper-listener-process)
+      (my/whisper-listener-stop)
+    (my/whisper-listener-start)))
+```
+
+そして start, stop の両コマンドをそれぞれ startup hook と kill hook に設定している
 
 ```emacs-lisp
 (add-hook 'emacs-startup-hook #'my/whisper-listener-start)

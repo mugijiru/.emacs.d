@@ -288,6 +288,9 @@ el-get の keymap-popup はここで定義してしまっている。
   "f" ((kp/toggle-description "Flycheck" 'flycheck-mode) flycheck-mode)
   ;; "A" ("Auto fix"     :switch auto-fix-mode)
   "C" ((kp/toggle-description "Copilot" 'copilot-mode) copilot-mode)
+  "H" ((kp/toggle-description "Handsfree"
+                              (lambda () (process-live-p my/whisper-listener-process)))
+       my/toggle-whisper-listener)
   "^" ((kp/toggle-description "Subword" 'subword-mode) subword-mode)
   "(" ((kp/toggle-description "strict parens" 'smartparens-strict-mode) smartparens-strict-mode)
   "E" ((kp/toggle-description "Debug on error" 'debug-on-error) toggle-debug-on-error))
