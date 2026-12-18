@@ -8,7 +8,7 @@
                       "b3c692cb80c577d0149f16ef8d59a668c425a1a5")
         (agent-shell :checksum
                      "e985589579cbe7851b9183caa6c285c2a9dc720b")
-        (acp :checksum "041470ecff003630e03f061584d41071c36f0124")
+        (acp :checksum "d88257acea098a4777366a42c177a27f0b2ca103")
         (gptel :checksum "ebb1fa72149996d260e94b521489c3f3bd9d1390")
         (web-server :checksum
                     "6357a1c2d1718778503f7ee0909585094117525b")
