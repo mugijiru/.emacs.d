@@ -8157,10 +8157,14 @@ el-get のレシピは自前で用意している。
 (el-get-bundle agent-shell)
 #+end_src
 *** 設定
-Codex でいつも read-only で動かしているので、その設定だけ入れている
+Codex でいつも read-only で動かしているので、その設定を入れている
+
+それとセッションをrestoreした時にどのセッションか分からなくて困るので
+restore時にセッションの最初と最後だけ表示されるようにしている。
 #+begin_src emacs-lisp :tangle inits/50-agent-shell.el
 (setopt agent-shell-openai-codex-environment '("INITIAL_AGENT_MODE=read-only"))
 (setopt agent-shell-openai-default-session-mode-id "read-only")
+(setopt agent-shell-session-restore-verbosity 'first-last)
 #+end_src
 *** キーバインド
 keymap-popup を使って keybind を定義している
@@ -8172,10 +8176,20 @@ keymap-popup を使って keybind を定義している
   "!" ("Interrrupt" agent-shell-interrupt)
   "c" ("Clear" agent-shell-clear-buffer)
   "r" ("Restart" agent-shell-restart)
+  "R" ("Reload" agent-shell-reload)
+  "z" ("Resume" agent-shell-resume-session)
+
+  :group "Copy"
+  "w" ("Last Output" agent-shell-copy-last-output)
+  "s" ("Session ID"  agent-shell-copy-session-id)
 
   :group "Session"
   "m" ("Model" agent-shell-set-session-model)
-  "t" ("Thought" agent-shell-set-session-thought-level))
+  "t" ("Thought" agent-shell-set-session-thought-level)
+
+  :group "Transcript"
+  "o" ("Open" agent-shell-open-transcript)
+  "S" ("Save" agent-shell-save-transcript))
 #+end_src
 ** aidermacs
 :PROPERTIES:
