@@ -38,6 +38,9 @@ disableToc = true
 [esa.el]({{< relref "esa" >}})
 : [esa.io](https://esa.io/) と連携するためのパッケージ
 
+[epa]({{< relref "epa" >}})
+: GnuPG を使って暗号化してくれるやつ
+
 [forge]({{< relref "forge" >}})
 : [magit]({{< relref "magit" >}}) と GitHub を連携して Emacs 上で PR を眺めたりできるようにするパッケージ
 
