@@ -42,6 +42,13 @@
      :context-window 8.192
      :capabilities (tool-use)
      :input-cost 0
+     :output-cost 0)
+
+    (gemma4-12b-long
+     :description "日常的な対話・コーディング"
+     :context-window 32.768
+     :capabilities (tool-use)
+     :input-cost 0
      :output-cost 0)))
 
 (gptel-make-openai "Local Fast"
