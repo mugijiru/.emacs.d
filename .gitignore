@@ -36,11 +36,17 @@ kkcrc
 *~
 projectile-bookmarks.eld
 projectile.cache
+projectile-frecency.eld
+projects.eld
+.chatgpt-shell.el
 places
 history
 rake.cache
 forge-database*.sqlite
+forge-database*.db
+tramp
 oauth2-auto.plist
 org-roam.db
 projects
 .aider*
+.cecli*
