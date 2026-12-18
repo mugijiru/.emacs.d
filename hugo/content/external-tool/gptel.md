@@ -51,12 +51,13 @@ el-get 本体にもレシピはあるけどちょっと古そうなので自前�
      :input-cost 0
      :output-cost 0)
 
-    (qwen3.8-27b
-     :description "高度な推論・夜間処理"
-     :context-window 8.192
-     :capabilities (tool-use)
-     :input-cost 0
-     :output-cost 0)
+    ;; 今使っている llama.cpp で動かせないのでコメントアウト
+    ;; (qwen3.8-27b
+    ;;  :description "高度な推論・夜間処理"
+    ;;  :context-window 8.192
+    ;;  :capabilities (tool-use)
+    ;;  :input-cost 0
+    ;;  :output-cost 0)
 
     (gpt-oss-20b
      :description "高度な推論・夜間処理"
