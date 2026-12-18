@@ -154,7 +154,8 @@ whisper.el はそれ自身で whisper をダウンロードしてくれるが
                        (expand-file-name ".venv/bin/python")
                        "listener.py")
              :connection-type 'pipe
-             :noquery t)))))
+             :noquery t))
+      (message "Whisper listener started."))))
 ```
 
 Emacs を終了する時はそのプロセスを止めたいので止めるための関数も用意
@@ -164,7 +165,8 @@ Emacs を終了する時はそのプロセスを止めたいので止めるた�
   (interactive)
   (when (process-live-p my/whisper-listener-process)
     (delete-process my/whisper-listener-process))
-  (setq my/whisper-listener-process nil))
+  (setq my/whisper-listener-process nil)
+  (message "Whisper listener stopped."))
 ```
 
 そしてそれらを startup hook と kill hook に設定している

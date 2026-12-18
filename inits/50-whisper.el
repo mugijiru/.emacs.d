@@ -63,13 +63,15 @@
                        (expand-file-name ".venv/bin/python")
                        "listener.py")
              :connection-type 'pipe
-             :noquery t)))))
+             :noquery t))
+      (message "Whisper listener started."))))
 
 (defun my/whisper-listener-stop ()
   (interactive)
   (when (process-live-p my/whisper-listener-process)
     (delete-process my/whisper-listener-process))
-  (setq my/whisper-listener-process nil))
+  (setq my/whisper-listener-process nil)
+  (message "Whisper listener stopped."))
 
 (add-hook 'emacs-startup-hook #'my/whisper-listener-start)
 (add-hook 'kill-emacs-hook #'my/whisper-listener-stop)
