@@ -8,8 +8,8 @@
                       "b3c692cb80c577d0149f16ef8d59a668c425a1a5")
         (agent-shell :checksum
                      "439f06176ce7429fd29405fa7766b8fddaeecce7")
-        (acp :checksum "041470ecff003630e03f061584d41071c36f0124")
-        (gptel :checksum "9fdb9024906797dc650abe00d13305a2bf9bd88d")
+        (acp :checksum "d88257acea098a4777366a42c177a27f0b2ca103")
+        (gptel :checksum "ebb1fa72149996d260e94b521489c3f3bd9d1390")
         (web-server :checksum
                     "6357a1c2d1718778503f7ee0909585094117525b")
         (protobuf-mode :checksum
@@ -28,15 +28,15 @@
         (emacs-eat :checksum
                    "c8d54d649872bfe7b2b9f49ae5c2addbf12d3b99")
         (aidermacs :checksum
-                   "e362cb00219f9813df589c663861111824833832")
+                   "68f55244b2013afe090c9b78c61c38177ea38d63")
         (embark :checksum "87e53827cf6659dcc4ac4e54be9af34aeca44f6e")
         (polymode :checksum "b313feab15a83e2ab8dfa2be92b3f0481af192ad")
         (svelte-mode :checksum
                      "3002fc9839f4c28aa233d0bbbdb45157274fa0b8")
         (llama :checksum "6850d0c91b629da14fdff2300c222289d1a0029a")
         (leaf-keywords :checksum
-                       "7c9982be626618155341675d211c74438c15c453")
-        (leaf :checksum "064fe1b078e7171ca096f7e57295a000db3e0b38")
+                       "4387e1e50b0936f1a4ce0fd6cbb027a86fd231bc")
+        (leaf :checksum "c918629a47182994c550e03e8106f02ff0a1db7f")
         (yaml-pro :checksum "9b9509188e5b88bb933e98ab36ab992519b9554b")
         (lsp-tailwindcss :checksum
                          "c90c3fece5eaf8725fa957ada8aafae9c461ad2b")
@@ -75,7 +75,7 @@
                       "c8be2611786d1d8d666b7b4f73582de1093f25ac")
         (engine-mode :checksum
                      "e7f317f1b284853b6df4dfd37ab7715b248e0ebd")
-        (mistty :checksum "53e5b96ecc8d87151887dc2484d7986de4190295")
+        (mistty :checksum "958228e8067372b2c24b19ff626d2ed3594e7188")
         (key-chord :checksum
                    "cb646e815c61f253ad9fdfbe058049dda4e2b32b")
         (minimap :checksum "8bc9a65825925a7c58b83ad389f07a93f22d60f3")
@@ -116,7 +116,7 @@
                           "18d6641bba72cba3c00018cee737ea8b454f64a8")
         (nerd-icons :checksum
                     "760ea462e5edd431ec530e4d3a6abb7a4e05f95b")
-        (copilot :checksum "c6ba0b8d981bf785d79ef717a663f0e3060a176d")
+        (copilot :checksum "aaaf9add9fc617a8426c20523335db084d131ed3")
         (editorconfig :checksum
                       "b18fcf7fdea1ce84b7fdc60360ad8016b5c00d79")
         (emacs-sqlite3-api :checksum
@@ -247,10 +247,10 @@
         (dash :checksum "d746dd9edcb67a108818beb0cdc78dc1cb466832")
         (ddskk :checksum "e8bf68b27021c29781dbfa6a8ef7b770565bdb5b")
         (ddskk-posframe.el :checksum
-                           "4791d48b0eece14a3eb73ccba87311b6d5f77420")
+                           "e0787a232a73f4b6ff7d64d81025511613e5e022")
         (deferred :checksum "2239671d94b38d92e9b28d4e12fd79814cfb9c16")
         (doom-modeline :checksum
-                       "3362ce3ee3365e84ff88292cc5d6ff0038034250")
+                       "f725a941db9b3cc180c30eb53a6820e6029259d6")
         (el-get-lock :checksum
                      "df8cfe55441695865a64b97946750b6413a40425")
         (eldoc-eval :checksum
