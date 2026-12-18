@@ -169,7 +169,18 @@ Emacs を終了する時はそのプロセスを止めたいので止めるた�
   (message "Whisper listener stopped."))
 ```
 
-そしてそれらを startup hook と kill hook に設定している
+更に toggle 操作するためのコマンドも用意している。
+これは [toggle 用の keymap-popup]({{< relref "init.md#toggle-switches" >}}) から呼び出すように設定している
+
+```emacs-lisp
+(defun my/toggle-whisper-listener ()
+  (interactive)
+  (if (process-live-p my/whisper-listener-process)
+      (my/whisper-listener-stop)
+    (my/whisper-listener-start)))
+```
+
+そして start, stop の両コマンドをそれぞれ startup hook と kill hook に設定している
 
 ```emacs-lisp
 (add-hook 'emacs-startup-hook #'my/whisper-listener-start)

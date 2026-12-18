@@ -3575,6 +3575,9 @@ el-get の keymap-popup はここで定義してしまっている。
   "f" ((kp/toggle-description "Flycheck" 'flycheck-mode) flycheck-mode)
   ;; "A" ("Auto fix"     :switch auto-fix-mode)
   "C" ((kp/toggle-description "Copilot" 'copilot-mode) copilot-mode)
+  "H" ((kp/toggle-description "Handsfree"
+                              (lambda () (process-live-p my/whisper-listener-process)))
+       my/toggle-whisper-listener)
   "^" ((kp/toggle-description "Subword" 'subword-mode) subword-mode)
   "(" ((kp/toggle-description "strict parens" 'smartparens-strict-mode) smartparens-strict-mode)
   "E" ((kp/toggle-description "Debug on error" 'debug-on-error) toggle-debug-on-error))
@@ -10215,7 +10218,18 @@ Emacs を終了する時はそのプロセスを止めたいので止めるた�
   (message "Whisper listener stopped."))
 #+end_src
 
-そしてそれらを startup hook と kill hook に設定している
+更に toggle 操作するためのコマンドも用意している。
+これは [[id:ff1539f7-39b2-4985-80e2-e7eb18dd817d][toggle 用の keymap-popup]] から呼び出すように設定している
+
+#+begin_src emacs-lisp :tangle inits/50-whisper.el
+(defun my/toggle-whisper-listener ()
+  (interactive)
+  (if (process-live-p my/whisper-listener-process)
+      (my/whisper-listener-stop)
+    (my/whisper-listener-start)))
+#+end_src
+
+そして start, stop の両コマンドをそれぞれ startup hook と kill hook に設定している
 
 #+begin_src emacs-lisp :tangle inits/50-whisper.el
 (add-hook 'emacs-startup-hook #'my/whisper-listener-start)

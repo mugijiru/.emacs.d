@@ -73,5 +73,11 @@
   (setq my/whisper-listener-process nil)
   (message "Whisper listener stopped."))
 
+(defun my/toggle-whisper-listener ()
+  (interactive)
+  (if (process-live-p my/whisper-listener-process)
+      (my/whisper-listener-stop)
+    (my/whisper-listener-start)))
+
 (add-hook 'emacs-startup-hook #'my/whisper-listener-start)
 (add-hook 'kill-emacs-hook #'my/whisper-listener-stop)
