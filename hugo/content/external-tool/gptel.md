@@ -51,12 +51,20 @@ el-get 本体にもレシピはあるけどちょっと古そうなので自前�
      :input-cost 0
      :output-cost 0)
 
-    (qwen3.8-27b
-     :description "高度な推論・夜間処理"
-     :context-window 8.192
+    (qwen3.5-9b-long
+     :description "日常的な対話・コーディング(cecli 併用)"
+     :context-window 32.768
      :capabilities (tool-use)
      :input-cost 0
      :output-cost 0)
+
+    ;; 今使っている llama.cpp で動かせないのでコメントアウト
+    ;; (qwen3.8-27b
+    ;;  :description "高度な推論・夜間処理"
+    ;;  :context-window 8.192
+    ;;  :capabilities (tool-use)
+    ;;  :input-cost 0
+    ;;  :output-cost 0)
 
     (gpt-oss-20b
      :description "高度な推論・夜間処理"
@@ -68,6 +76,13 @@ el-get 本体にもレシピはあるけどちょっと古そうなので自前�
     (gemma4-12b
      :description "日常的な対話・コーディング"
      :context-window 8.192
+     :capabilities (tool-use)
+     :input-cost 0
+     :output-cost 0)
+
+    (gemma4-12b-long
+     :description "日常的な対話・コーディング"
+     :context-window 32.768
      :capabilities (tool-use)
      :input-cost 0
      :output-cost 0)))
@@ -116,13 +131,15 @@ Thinking 有/無 の両方を backend として登録している
 (setopt gptel-backend (gptel-get-backend "Local Fast"))
 ```
 
-あとはとりあえず model として `qwen3.5-9b` を指定したり
+今は model として `gemma4-12b-long` を指定しています。
+というのも llama.cpp で同時に読み込むモデルを1つに制限しているので
+普段使いするのはこれに固定しようかなと。
 
 ```emacs-lisp
-(setopt gptel-model 'qwen3.5-9b)
+(setopt gptel-model 'gemma4-12b-long)
 ```
 
-会話時に org-mode 形式になるようにしている
+会話時には org-mode 形式になるようにしている
 
 ```emacs-lisp
 (setopt gptel-default-mode 'org-mode)
@@ -172,11 +189,11 @@ el-get のレシピは自前で用意している。
 
 #### 設定 {#設定}
 
-コミットメッセージ用のモデルは少し生成に時間がかかっても良いので
-会話モデルよりもちょっとだけ重い `Gemma 4 12B` を指定している。
+少し生成に時間がかかっても良いので
+ちょっとだけ重い `Gemma 4 12B` の長めのコンテキストのものを指定している。
 
 ```emacs-lisp
-(setopt gptel-magit-model 'gemma4-12b)
+(setopt gptel-magit-model 'gemma4-12b-long)
 ```
 
 magit が読み込まれた後に読み込まれれば良いので
@@ -245,10 +262,10 @@ Do not include explanations or Markdown code fences.")))
 
 #### 設定 {#設定}
 
-こちらも会話よりは待てるので `Gemma 4 12B` を指定している
+こちらも生成は多少待てるので `Gemma 4 12B` のコンテキストが長いやつを指定している
 
 ```emacs-lisp
-(setopt gptel-forge-prs-model 'gemma4-12b)
+(setopt gptel-forge-prs-model 'gemma4-12b-long)
 ```
 
 読み込みは forge が読み込まれてからにしたいので `with-eval-after-load` で読み込んでいる

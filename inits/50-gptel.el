@@ -15,12 +15,20 @@
      :input-cost 0
      :output-cost 0)
 
-    (qwen3.8-27b
-     :description "高度な推論・夜間処理"
-     :context-window 8.192
+    (qwen3.5-9b-long
+     :description "日常的な対話・コーディング(cecli 併用)"
+     :context-window 32.768
      :capabilities (tool-use)
      :input-cost 0
      :output-cost 0)
+
+    ;; 今使っている llama.cpp で動かせないのでコメントアウト
+    ;; (qwen3.8-27b
+    ;;  :description "高度な推論・夜間処理"
+    ;;  :context-window 8.192
+    ;;  :capabilities (tool-use)
+    ;;  :input-cost 0
+    ;;  :output-cost 0)
 
     (gpt-oss-20b
      :description "高度な推論・夜間処理"
@@ -32,6 +40,13 @@
     (gemma4-12b
      :description "日常的な対話・コーディング"
      :context-window 8.192
+     :capabilities (tool-use)
+     :input-cost 0
+     :output-cost 0)
+
+    (gemma4-12b-long
+     :description "日常的な対話・コーディング"
+     :context-window 32.768
      :capabilities (tool-use)
      :input-cost 0
      :output-cost 0)))
@@ -70,13 +85,13 @@
 
 (setopt gptel-backend (gptel-get-backend "Local Fast"))
 
-(setopt gptel-model 'qwen3.5-9b)
+(setopt gptel-model 'gemma4-12b-long)
 
 (setopt gptel-default-mode 'org-mode)
 
 (el-get-bundle gptel-magit)
 
-(setopt gptel-magit-model 'gemma4-12b)
+(setopt gptel-magit-model 'gemma4-12b-long)
 
 (with-eval-after-load 'magit
   (gptel-magit-install)
@@ -102,7 +117,7 @@ Do not include explanations or Markdown code fences.")))
 
 (el-get-bundle gptel-forge-prs)
 
-(setopt gptel-forge-prs-model 'gemma4-12b)
+(setopt gptel-forge-prs-model 'gemma4-12b-long)
 
 (with-eval-after-load 'forge
   (gptel-forge-prs-install))
