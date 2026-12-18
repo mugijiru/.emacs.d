@@ -2130,10 +2130,11 @@ super key は使ってないのでデフォルトのキーバインドから変�
 (setopt dmacro-key (kbd "C-M-y"))
 #+end_src
 *** 有効化
-とりあえずどこで動いても問題なさそうなので global に有効化している
+とりあえずどこで動いても問題なさそうなので global に有効化し……てたんだけど
+なんか起動時にエラーが起きるようになったので一旦コメントアウトしている
 
 #+begin_src emacs-lisp :tangle inits/80-dmacro.el
-(global-dmacro-mode 1)
+;; (global-dmacro-mode 1)
 #+end_src
 ** emojify
 :PROPERTIES:

@@ -2,4 +2,4 @@
 
 (setopt dmacro-key (kbd "C-M-y"))
 
-(global-dmacro-mode 1)
+;; (global-dmacro-mode 1)
