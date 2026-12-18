@@ -8097,6 +8097,7 @@ yaml-ts-mode はインデント周りの挙動が気に入らないので
 - [[id:e141c62d-fbdc-4129-ac55-043366632213][emacs-w3m]] :: 和製テキストブラウザである w3m を Emacs で使えるようにするパッケージ
 - [[id:6cdbff91-2870-4630-962c-6a35906a9db7][engine-mode]] :: Emacs からささっと色々な検索エンジンで検索できるようにするパッケージ
 - [[id:13087648-d09a-4754-bf5d-27359c0863f3][esa.el]] ::  [[https://esa.io/][esa.io]] と連携するためのパッケージ
+- [[id:777264dc-03cd-4e39-8585-b42b0ba959e4][epa]] :: GnuPG を使って暗号化してくれるやつ
 - [[id:c01f3fef-7ac0-4f80-946d-3d74647defd9][forge]] :: [[id:8e0d3e97-c1b6-4e23-bd9d-9bc5c1c9b99c][magit]] と GitHub を連携して Emacs 上で PR を眺めたりできるようにするパッケージ
 - [[id:ce83e9b8-ef96-4a27-bcfb-a2b437ca5a28][git-messenger]] :: 現在の行の最終コミットの情報を表示してくれるパッケージ
 - [[id:ce8bc262-0fd2-4a0f-aa19-da7ad3f15894][google-this]] :: Google 検索機能を提供してくれるパッケージ
@@ -8714,6 +8715,28 @@ Emacs 内で完結する方が便利かもと思って今は [[id:e141c62d-fbdc-
 w3m-filter の機能を使ってそれらの表示を抑制している。
 
 そのあたりは [[id:e141c62d-fbdc-4129-ac55-043366632213][emacs-w3m の設定ページ]] に記述している
+** epa
+:PROPERTIES:
+:ID:       777264dc-03cd-4e39-8585-b42b0ba959e4
+:EXPORT_FILE_NAME: epa
+:END:
+*** 概要
+GnuPG あたりと連携して暗号化するためのもの。
+Emacs 組込みなのでインストール不要
+**** 設定
+***** 公開鍵の識別子登録
+2マシンで gpg ファイルを開けるようにしたいので
+それぞれで鍵を作って公開鍵を互いに共有し
+それを使って鍵をかけるようにするため。
+
+それを設定しているから鍵選択はしないで良いのでそれは問われないようにしている。
+
+#+begin_src emacs-lisp :tangle inits/50-epa.el
+(setq epa-file-encrypt-to
+      '("90A8E04A29AD3817B13C8922E9018DB64B13746C"
+        "76A4A0C9217E62E42351044DCF92ED42C90E2039"))
+(setq epa-file-select-keys 'never)
+#+end_src
 ** esa.el
 :PROPERTIES:
 :EXPORT_FILE_NAME: esa.el
