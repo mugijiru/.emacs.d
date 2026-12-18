@@ -10086,9 +10086,11 @@ el-get のレシピは自前で用意している。
   :branch "master")
 #+end_src
 
-そして ~el-get-bundle~ でインストールしている
+そして ~el-get-bundle~ でインストールしている。
+また、内部で定義されている関数を触ってるのですぐ require もしている。
 #+begin_src emacs-lisp :tangle inits/50-whisper.el
 (el-get-bundle whisper)
+(require 'whisper)
 #+end_src
 *** 設定
 **** 自前の whisper.cpp を利用

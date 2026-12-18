@@ -1,4 +1,5 @@
 (el-get-bundle whisper)
+(require 'whisper)
 
 (defun my/whisper-command (input-file)
   (list "/usr/bin/whisper-cli"

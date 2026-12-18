@@ -23,10 +23,12 @@ el-get のレシピは自前で用意している。
   :branch "master")
 ```
 
-そして `el-get-bundle` でインストールしている
+そして `el-get-bundle` でインストールしている。
+また、内部で定義されている関数を触ってるのですぐ require もしている。
 
 ```emacs-lisp
 (el-get-bundle whisper)
+(require 'whisper)
 ```
 
 
