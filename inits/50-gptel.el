@@ -15,9 +15,9 @@
      :input-cost 0
      :output-cost 0)
 
-    (qwen3.8-27b
-     :description "高度な推論・夜間処理"
-     :context-window 8.192
+    (qwen3.5-9b-long
+     :description "日常的な対話・コーディング(cecli 併用)"
+     :context-window 32.768
      :capabilities (tool-use)
      :input-cost 0
      :output-cost 0)
