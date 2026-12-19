@@ -1,5 +1,10 @@
 (setq el-get-lock-package-versions
-      '((gptel-forge-prs :checksum
+      '((circe :checksum "50ac3bc96a0db359a877162a1033b41ba0d01bb8")
+        (websocket :checksum
+                   "7fb3686dd02aed5bd52bc847ef26a4346f149456")
+        (emacs-slack :checksum
+                     "f14f74fd6b071eb4e376ccde7aa6b30683e006e4")
+        (gptel-forge-prs :checksum
                          "f2ad7157c52e12ff038e2a639a33c1c1b1b18829")
         (gptel-magit :checksum
                      "f27c01821b67ed99ddf705c2b995f78b71394d8b")
