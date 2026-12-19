@@ -77,6 +77,9 @@ disableToc = true
 [rg]({{< relref "rg" >}})
 : [ripgrep](https://github.com/BurntSushi/ripgrep) を使って高速に検索するためのパッケージ
 
+[Slack]({{< relref "emacs-slack" >}})
+: Emacs で動く Slack クライアント
+
 [todoist]({{< relref "todoist" >}})
 : Todoist と連携して org-mode で扱えるようにするパッケージ
 
