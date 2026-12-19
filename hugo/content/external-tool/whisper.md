@@ -170,7 +170,7 @@ Emacs を終了する時はそのプロセスを止めたいので止めるた�
 ```
 
 更に toggle 操作するためのコマンドも用意している。
-これは [toggle 用の keymap-popup]({{< relref "init.md#toggle-switches" >}}) から呼び出すように設定している
+これは [toggle 用の keymap-popup]({{< relref "keymap-popup#toggle-switches" >}}) から呼び出すように設定している
 
 ```emacs-lisp
 (defun my/toggle-whisper-listener ()
