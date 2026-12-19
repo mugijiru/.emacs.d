@@ -1,0 +1,7 @@
+( :name emacs-slack
+  :website "https://github.com/emacs-slack/emacs-slack"
+  :description "Slack client for Emacs"
+  :type github
+  :pkgname "emacs-slack/emacs-slack"
+  :depends (request websocket oauth2 circe alert emojify dash s ts)
+  :branch "master")

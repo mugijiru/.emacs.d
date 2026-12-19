@@ -8114,6 +8114,7 @@ yaml-ts-mode はインデント周りの挙動が気に入らないので
 - [[id:b2277ecd-038a-4dfd-a510-6e2382f2350f][openai]] :: Emacs から [[https://openai.com/blog/openai-api][OpenAI API]] を利用するためのライブラリ
 - [[id:db428e03-5074-4b94-b775-8a49c4f65350][pdf-tools]] :: PDF を見るのに便利なやつ
 - [[id:502cd8c0-a87a-4ff6-a332-e46b6bb1e938][rg]] :: [[https://github.com/BurntSushi/ripgrep][ripgrep]] を使って高速に検索するためのパッケージ
+- [[id:0f3509f1-9ed5-4d32-b5cc-85604201becb][Slack]] :: Emacs で動く Slack クライアント
 - [[id:ff301b66-6de6-4b70-9abb-5776f2e1a646][todoist]] :: Todoist と連携して org-mode で扱えるようにするパッケージ
 - [[id:e0a77ea3-429c-4f0d-8caf-7fde52a3b3a3][twmode]] :: Emacs 上で動く Twitter クライアント
 - [[id:642d7e7c-a353-4233-b62a-2ee4d7d91127][vterm]] :: Emacs 上で libvterm を動かすためのパッケージ
@@ -9915,6 +9916,74 @@ transient があるのでほぼ用意する必要はないけど
   "m" ("Transient Menu" rg-menu)
   "w" ("Wgrep" wgrep-change-to-wgrep-mode))
 #+end_src
+** Slack
+:PROPERTIES:
+:EXPORT_FILE_NAME: emacs-slack
+:ID:       0f3509f1-9ed5-4d32-b5cc-85604201becb
+:END:
+*** 概要
+[[https://github.com/emacs-slack/emacs-slack][emacs-slack]] は Emacs で動く Slack クライアント。
+*** インストール
+el-get 用のレシピを自前で用意している
+
+#+begin_src emacs-lisp :tangle recipes/emacs-slack.rcp
+( :name emacs-slack
+  :website "https://github.com/emacs-slack/emacs-slack"
+  :description "Slack client for Emacs"
+  :type github
+  :pkgname "emacs-slack/emacs-slack"
+  :depends (request websocket oauth2 circe alert emojify dash s ts)
+  :branch "master")
+#+end_src
+
+そして ~el-get-bundle~ でインストールしている
+
+#+begin_src emacs-lisp :tangle inits/80-slack.el
+(el-get-bundle emacs-slack)
+#+end_src
+*** チーム登録
+とりあえず2つのチームにログインできるように設定している
+#+begin_src emacs-lisp :tangle inits/80-slack.el
+(slack-register-team
+ :name "my-slack"
+ :token (auth-source-pick-first-password  :host "my-slack" :user "me")
+ :cookie (auth-source-pick-first-password :host "my-slack" :user "me^cookie")
+ :full-and-display-names t
+ :mark-as-read-immediately nil
+ :subscibed-channels '("general" "random" "develop" "emacs-update" "emacs-hugo-build"))
+
+(slack-register-team
+ :name "twok"
+ :token (auth-source-pick-first-password  :host "twok-slack" :user "me")
+ :cookie (auth-source-pick-first-password :host "twok-slack" :user "me^cookie")
+ :full-and-display-names t
+ :mark-as-read-immediately nil
+ :subscibed-channels '("lobby" "tech" "tokyo" "okinawa" "healthcare"))
+#+end_src
+*** キーバインド
+とりあえず一部の有用そうなコマンドを設定して様子見。
+というかコマンド何があるかよく分かってないけどね。
+
+#+begin_src emacs-lisp :tangle inits/80-slack.el
+(my/keymap-popup-define kp/slack-message-buffer-mode
+  :description "Slack Message"
+  :group "Select"
+  "c" ("Channel" slack-channel-select)
+  "m" ("DM" slack-im-select)
+  "g" ("Group DM" slack-group-select)
+  "r" ("Room" slack-select-rooms)
+  "u" ("Unread rooms" slack-select-unread-rooms)
+
+  :group "Edit"
+  "e" ("Edit" slack-message-edit)
+  "@" ("Reaction" slack-message-add-reaction)
+  "t" ("Thread" slack-thread-show-or-create)
+  "q" ("quote" slack-quote-and-reply)
+
+  :group "Other"
+  "G" ("Update group list" slack-group-list-update))
+#+end_src
+
 ** todoist
 :PROPERTIES:
 :EXPORT_FILE_NAME: todoist
