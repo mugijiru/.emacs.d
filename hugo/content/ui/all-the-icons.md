@@ -6,7 +6,7 @@ draft = false
 ## 概要 {#概要}
 
 [all-the-icons](https://github.com/domtronn/all-the-icons.el) は Emacs で様々なアイコンを表示できるようにして華やかにしてくれるパッケージです。
-[Neotree]({{< relref "init.md#neotree" >}}) などでも対応していてアイコンでファイルの種類が表示されるようになってモダンな雰囲気が出ます。
+[Neotree]({{< relref "global-keybinds#neotree" >}}) などでも対応していてアイコンでファイルの種類が表示されるようになってモダンな雰囲気が出ます。
 
 
 ## インストール <span class="tag"><span class="improvement">improvement</span></span> {#インストール}

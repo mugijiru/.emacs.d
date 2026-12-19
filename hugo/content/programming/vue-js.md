@@ -157,7 +157,7 @@ css-mode の hook としている。
 ```
 
 見ての透り rainbow-mode と flycheck-checker の設定ぐらいしかしてない。
-[scss-mode]({{< relref "init.md#scss-mode" >}}) の方ではもう少し手を入れているので
+[scss-mode]({{< relref "scss#scss-mode" >}}) の方ではもう少し手を入れているので
 同じようなのをここに反映してもいいかもしれない。
 
 もしくは設定を統合するという手もあるかも。
