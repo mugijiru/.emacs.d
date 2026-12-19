@@ -883,6 +883,13 @@
       <description>概要 show-paren-mode は Emacs に標準で入っているやつで開き括弧と閉じ括弧の対応を示してくれたり括弧の中身を強調表示したりする機能を提供してくれるやつ。&#xA;有効化 デフォで入ってるので以下のようにするだけで有効化される。&#xA;(show-paren-mode 1) デフォ設定だと対応する括弧を強調表示するだけだけどまあそれで悪くないと思ってるので今のところデフォルト設定のままである。&#xA;その他 http://syohex.hatenablog.com/entry/20110331/1301584188&#xA;の記事へのリンクを設定ファイルの中に残していたけど設定は特に弄ってないのでまたその記事読んだりで設定弄ってみてもいいかもしれない。&#xA;また smartparens.el にも似た機能はあるようだけど Emacs 標準機能の方が軽そうなのでとりあえずこのままにするつもり。</description>
     </item>
     <item>
+      <title>Slack</title>
+      <link>https://mugijiru.github.io/.emacs.d/external-tool/emacs-slack/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>https://mugijiru.github.io/.emacs.d/external-tool/emacs-slack/</guid>
+      <description>概要 emacs-slack は Emacs で動く Slack クライアント。&#xA;インストール el-get 用のレシピを自前で用意している&#xA;( :name emacs-slack :website &amp;#34;https://github.com/emacs-slack/emacs-slack&amp;#34; :description &amp;#34;Slack client for Emacs&amp;#34; :type github :pkgname &amp;#34;emacs-slack/emacs-slack&amp;#34; :depends (request websocket oauth2 circe alert emojify dash s ts) :branch &amp;#34;master&amp;#34;) そして el-get-bundle でインストールしている&#xA;(el-get-bundle emacs-slack) チーム登録 とりあえず2つのチームにログインできるように設定している&#xA;(slack-register-team :name &amp;#34;my-slack&amp;#34; :token (auth-source-pick-first-password :host &amp;#34;my-slack&amp;#34; :user &amp;#34;me&amp;#34;) :cookie (auth-source-pick-first-password :host &amp;#34;my-slack&amp;#34; :user &amp;#34;me^cookie&amp;#34;) :full-and-display-names t :mark-as-read-immediately nil :subscibed-channels &amp;#39;(&amp;#34;general&amp;#34; &amp;#34;random&amp;#34; &amp;#34;develop&amp;#34; &amp;#34;emacs-update&amp;#34; &amp;#34;emacs-hugo-build&amp;#34;)) (slack-register-team :name &amp;#34;twok&amp;#34; :token (auth-source-pick-first-password :host &amp;#34;twok-slack&amp;#34; :user &amp;#34;me&amp;#34;) :cookie (auth-source-pick-first-password :host &amp;#34;twok-slack&amp;#34; :user &amp;#34;me^cookie&amp;#34;) :full-and-display-names t :mark-as-read-immediately nil :subscibed-channels &amp;#39;(&amp;#34;lobby&amp;#34; &amp;#34;tech&amp;#34; &amp;#34;tokyo&amp;#34; &amp;#34;okinawa&amp;#34; &amp;#34;healthcare&amp;#34;)) キーバインド とりあえず一部の有用そうなコマンドを設定して様子見。 というかコマンド何があるかよく分かってないけどね。</description>
+    </item>
+    <item>
       <title>smartparens</title>
       <link>https://mugijiru.github.io/.emacs.d/editing/smartparens/</link>
       <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
