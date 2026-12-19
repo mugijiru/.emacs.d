@@ -42,9 +42,9 @@
   </url><url>
     <loc>https://mugijiru.github.io/.emacs.d/programming/</loc>
   </url><url>
-    <loc>https://mugijiru.github.io/.emacs.d/org-mode/org-gcal/</loc>
-  </url><url>
     <loc>https://mugijiru.github.io/.emacs.d/external-tool/</loc>
+  </url><url>
+    <loc>https://mugijiru.github.io/.emacs.d/org-mode/org-gcal/</loc>
   </url><url>
     <loc>https://mugijiru.github.io/.emacs.d/org-mode/</loc>
   </url><url>
@@ -67,6 +67,8 @@
     <loc>https://mugijiru.github.io/.emacs.d/org-mode/nippou/</loc>
   </url><url>
     <loc>https://mugijiru.github.io/.emacs.d/nav/ace-window/</loc>
+  </url><url>
+    <loc>https://mugijiru.github.io/.emacs.d/external-tool/agent-shell/</loc>
   </url><url>
     <loc>https://mugijiru.github.io/.emacs.d/external-tool/aidermacs/</loc>
   </url><url>
@@ -138,6 +140,8 @@
   </url><url>
     <loc>https://mugijiru.github.io/.emacs.d/external-tool/engine-mode/</loc>
   </url><url>
+    <loc>https://mugijiru.github.io/.emacs.d/external-tool/epa/</loc>
+  </url><url>
     <loc>https://mugijiru.github.io/.emacs.d/programming/es6/</loc>
   </url><url>
     <loc>https://mugijiru.github.io/.emacs.d/external-tool/esa/</loc>
@@ -170,6 +174,10 @@
   </url><url>
     <loc>https://mugijiru.github.io/.emacs.d/external-tool/google-translate/</loc>
   </url><url>
+    <loc>https://mugijiru.github.io/.emacs.d/programming/golang/</loc>
+  </url><url>
+    <loc>https://mugijiru.github.io/.emacs.d/external-tool/gptel/</loc>
+  </url><url>
     <loc>https://mugijiru.github.io/.emacs.d/programming/graphql/</loc>
   </url><url>
     <loc>https://mugijiru.github.io/.emacs.d/ui/helm/</loc>
@@ -190,7 +198,11 @@
   </url><url>
     <loc>https://mugijiru.github.io/.emacs.d/programming/json/</loc>
   </url><url>
+    <loc>https://mugijiru.github.io/.emacs.d/programming/kdl-mode/</loc>
+  </url><url>
     <loc>https://mugijiru.github.io/.emacs.d/keybinds/key-chord/</loc>
+  </url><url>
+    <loc>https://mugijiru.github.io/.emacs.d/ui/keymap-popup/</loc>
   </url><url>
     <loc>https://mugijiru.github.io/.emacs.d/ui/keypression/</loc>
   </url><url>
@@ -245,6 +257,8 @@
     <loc>https://mugijiru.github.io/.emacs.d/ui/posframe/</loc>
   </url><url>
     <loc>https://mugijiru.github.io/.emacs.d/nav/projectile/</loc>
+  </url><url>
+    <loc>https://mugijiru.github.io/.emacs.d/programming/protobuf/</loc>
   </url><url>
     <loc>https://mugijiru.github.io/.emacs.d/programming/rails/</loc>
   </url><url>
@@ -313,6 +327,8 @@
     <loc>https://mugijiru.github.io/.emacs.d/editing/wgrep/</loc>
   </url><url>
     <loc>https://mugijiru.github.io/.emacs.d/keybinds/which-key/</loc>
+  </url><url>
+    <loc>https://mugijiru.github.io/.emacs.d/external-tool/whisper/</loc>
   </url><url>
     <loc>https://mugijiru.github.io/.emacs.d/editing/whitespace/</loc>
   </url><url>

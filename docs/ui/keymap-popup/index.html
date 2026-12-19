@@ -1,0 +1,7136 @@
+<!DOCTYPE html>
+<html lang="en" class="js csstransforms3d">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="generator" content="Hugo 0.123.7">
+    <meta name="description" content="麦汁の Emacs 設定解説ページ">
+<meta name="author" content="麦汁">
+
+    <link rel="icon" href="/.emacs.d/images/favicon.png" type="image/png">
+
+    <title>keymap-popup :: 麦汁&#39;s Emacs Config</title>
+
+    
+    <link href="/.emacs.d/css/nucleus.css?1797682071" rel="stylesheet">
+    <link href="/.emacs.d/css/fontawesome-all.min.css?1797682071" rel="stylesheet">
+    <link href="/.emacs.d/css/hybrid.css?1797682071" rel="stylesheet">
+    <link href="/.emacs.d/css/featherlight.min.css?1797682071" rel="stylesheet">
+    <link href="/.emacs.d/css/perfect-scrollbar.min.css?1797682071" rel="stylesheet">
+    <link href="/.emacs.d/css/auto-complete.css?1797682071" rel="stylesheet">
+    <link href="/.emacs.d/css/atom-one-dark-reasonable.css?1797682071" rel="stylesheet">
+    <link href="/.emacs.d/css/theme.css?1797682071" rel="stylesheet">
+    <link href="/.emacs.d/css/tabs.css?1797682071" rel="stylesheet">
+    <link href="/.emacs.d/css/hugo-theme.css?1797682071" rel="stylesheet">
+    
+    
+
+    <script src="/.emacs.d/js/jquery-3.3.1.min.js?1797682071"></script>
+
+    <style>
+      :root #header + #content > #left > #rlblock_left{
+          display:none !important;
+      }
+      
+    </style>
+    
+  <script async src="https://www.googletagmanager.com/gtag/js?id=UA-2903738-8"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'UA-2903738-8');
+  </script>
+
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2857297565325683" crossorigin="anonymous"></script>
+
+  </head>
+  <body class="" data-url="/.emacs.d/ui/keymap-popup/">
+    <nav id="sidebar" class="">
+
+
+
+  <div id="header-wrapper">
+    <div id="header">
+      <a id="logo" href='https://mugijiru.github.io/.emacs.d/'>
+  麦汁&#39;s Emacs Config
+</a>
+
+    </div>
+    
+        <div class="searchbox">
+    <label for="search-by"><i class="fas fa-search"></i></label>
+    <input data-search-input id="search-by" type="search" placeholder="Search...">
+    <span data-search-clear=""><i class="fas fa-times"></i></span>
+</div>
+
+<script type="text/javascript" src="/.emacs.d/js/lunr.min.js?1797682071"></script>
+<script type="text/javascript" src="/.emacs.d/js/auto-complete.js?1797682071"></script>
+<script type="text/javascript">
+    
+        var baseurl = "https:\/\/mugijiru.github.io\/.emacs.d\/";
+    
+</script>
+<script type="text/javascript" src="/.emacs.d/js/search.js?1797682071"></script>
+
+    
+  </div>
+  
+    <section id="homelinks">
+      <ul>
+        <li>
+            <a class="padding" href='https://mugijiru.github.io/.emacs.d/'><i class='fas fa-home'></i> Home</a>
+        </li>
+      </ul>
+    </section>
+  
+
+    <div class="highlightable">
+    <ul class="topics">
+
+        
+          
+          
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/.emacs.d/basics/" title="基本設定" class="dd-item
+        
+        
+        
+        ">
+      <a href="/.emacs.d/basics/">
+          <b>1. </b>基本設定
+          
+      </a>
+      
+      
+        <ul>
+          
+          
+          
+
+        
+          
+            
+            
+
+
+
+
+ 
+  
+    
+      <li data-nav-id="/.emacs.d/basics/auth-source/" title="auth-source" class="dd-item ">
+        <a href="/.emacs.d/basics/auth-source/">
+        auth-source
+        
+        </a>
+    </li>
+     
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+      <li data-nav-id="/.emacs.d/basics/auto-format/" title="auto-format" class="dd-item ">
+        <a href="/.emacs.d/basics/auto-format/">
+        auto-format
+        
+        </a>
+    </li>
+     
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+      <li data-nav-id="/.emacs.d/basics/auto-save/" title="auto-save" class="dd-item ">
+        <a href="/.emacs.d/basics/auto-save/">
+        auto-save
+        
+        </a>
+    </li>
+     
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+      <li data-nav-id="/.emacs.d/basics/custom-file/" title="custom-file" class="dd-item ">
+        <a href="/.emacs.d/basics/custom-file/">
+        custom-file
+        
+        </a>
+    </li>
+     
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+      <li data-nav-id="/.emacs.d/basics/ddskk/" title="ddskk" class="dd-item ">
+        <a href="/.emacs.d/basics/ddskk/">
+        ddskk
+        
+        </a>
+    </li>
+     
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+      <li data-nav-id="/.emacs.d/basics/exec-path/" title="exec-path" class="dd-item ">
+        <a href="/.emacs.d/basics/exec-path/">
+        exec-path
+        
+        </a>
+    </li>
+     
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+      <li data-nav-id="/.emacs.d/basics/font-config/" title="font-config" class="dd-item ">
+        <a href="/.emacs.d/basics/font-config/">
+        font-config
+        
+        </a>
+    </li>
+     
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+      <li data-nav-id="/.emacs.d/basics/load-path/" title="load-path" class="dd-item ">
+        <a href="/.emacs.d/basics/load-path/">
+        load-path
+        
+        </a>
+    </li>
+     
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+      <li data-nav-id="/.emacs.d/basics/migemo/" title="migemo" class="dd-item ">
+        <a href="/.emacs.d/basics/migemo/">
+        migemo
+        
+        </a>
+    </li>
+     
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+      <li data-nav-id="/.emacs.d/basics/savehist/" title="savehist" class="dd-item ">
+        <a href="/.emacs.d/basics/savehist/">
+        savehist
+        
+        </a>
+    </li>
+     
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+      <li data-nav-id="/.emacs.d/basics/server/" title="server" class="dd-item ">
+        <a href="/.emacs.d/basics/server/">
+        server
+        
+        </a>
+    </li>
+     
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+      <li data-nav-id="/.emacs.d/basics/gcmh/" title="ガベージコレクション" class="dd-item ">
+        <a href="/.emacs.d/basics/gcmh/">
+        ガベージコレクション
+        
+        </a>
+    </li>
+     
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+      <li data-nav-id="/.emacs.d/basics/load-libraries/" title="ライブラリの読み込み" class="dd-item ">
+        <a href="/.emacs.d/basics/load-libraries/">
+        ライブラリの読み込み
+        
+        </a>
+    </li>
+     
+  
+ 
+
+            
+          
+        
+        </ul>
+      
+    </li>
+  
+ 
+
+          
+          
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/.emacs.d/buffer-management/" title="バッファ管理" class="dd-item
+        
+        
+        
+        ">
+      <a href="/.emacs.d/buffer-management/">
+          <b>2. </b>バッファ管理
+          
+      </a>
+      
+      
+        <ul>
+          
+          
+          
+
+        
+          
+            
+            
+
+
+
+
+ 
+  
+    
+      <li data-nav-id="/.emacs.d/buffer-management/scratch-log/" title="scratch-log" class="dd-item ">
+        <a href="/.emacs.d/buffer-management/scratch-log/">
+        scratch-log
+        
+        </a>
+    </li>
+     
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+      <li data-nav-id="/.emacs.d/buffer-management/tempbuf/" title="tempbuf" class="dd-item ">
+        <a href="/.emacs.d/buffer-management/tempbuf/">
+        tempbuf
+        
+        </a>
+    </li>
+     
+  
+ 
+
+            
+          
+        
+        </ul>
+      
+    </li>
+  
+ 
+
+          
+          
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/.emacs.d/keybinds/" title="キーバインド" class="dd-item
+        
+        
+        
+        ">
+      <a href="/.emacs.d/keybinds/">
+          <b>3. </b>キーバインド
+          
+      </a>
+      
+      
+        <ul>
+          
+          
+          
+
+        
+          
+            
+            
+
+
+
+
+ 
+  
+    
+      <li data-nav-id="/.emacs.d/keybinds/google-integration/" title="Google 連携" class="dd-item ">
+        <a href="/.emacs.d/keybinds/google-integration/">
+        Google 連携
+        
+        </a>
+    </li>
+     
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+      <li data-nav-id="/.emacs.d/keybinds/key-chord/" title="key-chord" class="dd-item ">
+        <a href="/.emacs.d/keybinds/key-chord/">
+        key-chord
+        
+        </a>
+    </li>
+     
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+      <li data-nav-id="/.emacs.d/keybinds/sticky-control/" title="sticky-control" class="dd-item ">
+        <a href="/.emacs.d/keybinds/sticky-control/">
+        sticky-control
+        
+        </a>
+    </li>
+     
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+      <li data-nav-id="/.emacs.d/keybinds/which-key/" title="which-key" class="dd-item ">
+        <a href="/.emacs.d/keybinds/which-key/">
+        which-key
+        
+        </a>
+    </li>
+     
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+      <li data-nav-id="/.emacs.d/keybinds/global-keybinds/" title="グローバルキーバインド" class="dd-item ">
+        <a href="/.emacs.d/keybinds/global-keybinds/">
+        グローバルキーバインド
+        
+        </a>
+    </li>
+     
+  
+ 
+
+            
+          
+        
+        </ul>
+      
+    </li>
+  
+ 
+
+          
+          
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/.emacs.d/editing/" title="ファイル編集/入力補助" class="dd-item
+        
+        
+        
+        ">
+      <a href="/.emacs.d/editing/">
+          <b>4. </b>ファイル編集/入力補助
+          
+      </a>
+      
+      
+        <ul>
+          
+          
+          
+
+        
+          
+            
+            
+
+
+
+
+ 
+  
+    
+      <li data-nav-id="/.emacs.d/editing/editing-base/" title="基本設定" class="dd-item ">
+        <a href="/.emacs.d/editing/editing-base/">
+        基本設定
+        
+        </a>
+    </li>
+     
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+      <li data-nav-id="/.emacs.d/editing/auto-insert/" title="auto-insert" class="dd-item ">
+        <a href="/.emacs.d/editing/auto-insert/">
+        auto-insert
+        
+        </a>
+    </li>
+     
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+      <li data-nav-id="/.emacs.d/editing/company-mode/" title="company-mode" class="dd-item ">
+        <a href="/.emacs.d/editing/company-mode/">
+        company-mode
+        
+        </a>
+    </li>
+     
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+      <li data-nav-id="/.emacs.d/editing/copilot/" title="copilot" class="dd-item ">
+        <a href="/.emacs.d/editing/copilot/">
+        copilot
+        
+        </a>
+    </li>
+     
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+      <li data-nav-id="/.emacs.d/editing/copilot-chat/" title="copilot-chat" class="dd-item ">
+        <a href="/.emacs.d/editing/copilot-chat/">
+        copilot-chat
+        
+        </a>
+    </li>
+     
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+      <li data-nav-id="/.emacs.d/editing/dmacro/" title="dmacro" class="dd-item ">
+        <a href="/.emacs.d/editing/dmacro/">
+        dmacro
+        
+        </a>
+    </li>
+     
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+      <li data-nav-id="/.emacs.d/editing/emojify/" title="emojify" class="dd-item ">
+        <a href="/.emacs.d/editing/emojify/">
+        emojify
+        
+        </a>
+    </li>
+     
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+      <li data-nav-id="/.emacs.d/editing/flyspell/" title="flyspell" class="dd-item ">
+        <a href="/.emacs.d/editing/flyspell/">
+        flyspell
+        
+        </a>
+    </li>
+     
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+      <li data-nav-id="/.emacs.d/editing/git-modes/" title="git-modes" class="dd-item ">
+        <a href="/.emacs.d/editing/git-modes/">
+        git-modes
+        
+        </a>
+    </li>
+     
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+      <li data-nav-id="/.emacs.d/editing/moccur-edit/" title="moccur-edit" class="dd-item ">
+        <a href="/.emacs.d/editing/moccur-edit/">
+        moccur-edit
+        
+        </a>
+    </li>
+     
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+      <li data-nav-id="/.emacs.d/editing/multiple-cursors/" title="multiple-cursors" class="dd-item ">
+        <a href="/.emacs.d/editing/multiple-cursors/">
+        multiple-cursors
+        
+        </a>
+    </li>
+     
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+      <li data-nav-id="/.emacs.d/editing/origami/" title="origami" class="dd-item ">
+        <a href="/.emacs.d/editing/origami/">
+        origami
+        
+        </a>
+    </li>
+     
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+      <li data-nav-id="/.emacs.d/editing/smartparens/" title="smartparens" class="dd-item ">
+        <a href="/.emacs.d/editing/smartparens/">
+        smartparens
+        
+        </a>
+    </li>
+     
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+      <li data-nav-id="/.emacs.d/editing/textlint/" title="textlint" class="dd-item ">
+        <a href="/.emacs.d/editing/textlint/">
+        textlint
+        
+        </a>
+    </li>
+     
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+      <li data-nav-id="/.emacs.d/editing/undo-fu/" title="undo-fu" class="dd-item ">
+        <a href="/.emacs.d/editing/undo-fu/">
+        undo-fu
+        
+        </a>
+    </li>
+     
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+      <li data-nav-id="/.emacs.d/editing/view-mode/" title="view-mode" class="dd-item ">
+        <a href="/.emacs.d/editing/view-mode/">
+        view-mode
+        
+        </a>
+    </li>
+     
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+      <li data-nav-id="/.emacs.d/editing/wgrep/" title="wgrep" class="dd-item ">
+        <a href="/.emacs.d/editing/wgrep/">
+        wgrep
+        
+        </a>
+    </li>
+     
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+      <li data-nav-id="/.emacs.d/editing/whitespace/" title="whitespace" class="dd-item ">
+        <a href="/.emacs.d/editing/whitespace/">
+        whitespace
+        
+        </a>
+    </li>
+     
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+      <li data-nav-id="/.emacs.d/editing/yasnippet/" title="yasnippet" class="dd-item ">
+        <a href="/.emacs.d/editing/yasnippet/">
+        yasnippet
+        
+        </a>
+    </li>
+     
+  
+ 
+
+            
+          
+        
+        </ul>
+      
+    </li>
+  
+ 
+
+          
+          
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/.emacs.d/ui/" title="UI" class="dd-item
+        parent
+        
+        
+        ">
+      <a href="/.emacs.d/ui/">
+          <b>5. </b>UI
+          
+      </a>
+      
+      
+        <ul>
+          
+          
+          
+
+        
+          
+            
+            
+
+
+
+
+ 
+  
+    
+      <li data-nav-id="/.emacs.d/ui/alert/" title="alert" class="dd-item ">
+        <a href="/.emacs.d/ui/alert/">
+        alert
+        
+        </a>
+    </li>
+     
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+      <li data-nav-id="/.emacs.d/ui/all-the-icons/" title="all-the-icons" class="dd-item ">
+        <a href="/.emacs.d/ui/all-the-icons/">
+        all-the-icons
+        
+        </a>
+    </li>
+     
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+      <li data-nav-id="/.emacs.d/ui/color-theme-molokai/" title="color-theme-molokai" class="dd-item ">
+        <a href="/.emacs.d/ui/color-theme-molokai/">
+        color-theme-molokai
+        
+        </a>
+    </li>
+     
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+      <li data-nav-id="/.emacs.d/ui/dashboard/" title="dashboard" class="dd-item ">
+        <a href="/.emacs.d/ui/dashboard/">
+        dashboard
+        
+        </a>
+    </li>
+     
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+      <li data-nav-id="/.emacs.d/ui/embark/" title="embark" class="dd-item ">
+        <a href="/.emacs.d/ui/embark/">
+        embark
+        
+        </a>
+    </li>
+     
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+      <li data-nav-id="/.emacs.d/ui/frame-cmds/" title="frame-cmds" class="dd-item ">
+        <a href="/.emacs.d/ui/frame-cmds/">
+        frame-cmds
+        
+        </a>
+    </li>
+     
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+      <li data-nav-id="/.emacs.d/ui/fullscreen/" title="fullscreen" class="dd-item ">
+        <a href="/.emacs.d/ui/fullscreen/">
+        fullscreen
+        
+        </a>
+    </li>
+     
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+      <li data-nav-id="/.emacs.d/ui/git-gutter-fringe/" title="git-gutter-fringe" class="dd-item ">
+        <a href="/.emacs.d/ui/git-gutter-fringe/">
+        git-gutter-fringe
+        
+        </a>
+    </li>
+     
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+      <li data-nav-id="/.emacs.d/ui/helm/" title="helm" class="dd-item ">
+        <a href="/.emacs.d/ui/helm/">
+        helm
+        
+        </a>
+    </li>
+     
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+      <li data-nav-id="/.emacs.d/ui/helm-posframe/" title="helm-posframe" class="dd-item ">
+        <a href="/.emacs.d/ui/helm-posframe/">
+        helm-posframe
+        
+        </a>
+    </li>
+     
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+      <li data-nav-id="/.emacs.d/ui/highlight-indent-guides/" title="highlight-indent-guides" class="dd-item ">
+        <a href="/.emacs.d/ui/highlight-indent-guides/">
+        highlight-indent-guides
+        
+        </a>
+    </li>
+     
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+      <li data-nav-id="/.emacs.d/ui/hydra/" title="hydra" class="dd-item ">
+        <a href="/.emacs.d/ui/hydra/">
+        hydra
+        
+        </a>
+    </li>
+     
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+      <li data-nav-id="/.emacs.d/ui/ido-mode/" title="ido-mode" class="dd-item ">
+        <a href="/.emacs.d/ui/ido-mode/">
+        ido-mode
+        
+        </a>
+    </li>
+     
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+      <li data-nav-id="/.emacs.d/ui/ivy/" title="ivy" class="dd-item ">
+        <a href="/.emacs.d/ui/ivy/">
+        ivy
+        
+        </a>
+    </li>
+     
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+      <li data-nav-id="/.emacs.d/ui/keymap-popup/" title="keymap-popup" class="dd-item active">
+        <a href="/.emacs.d/ui/keymap-popup/">
+        keymap-popup
+        
+        </a>
+    </li>
+     
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+      <li data-nav-id="/.emacs.d/ui/keypression/" title="keypression" class="dd-item ">
+        <a href="/.emacs.d/ui/keypression/">
+        keypression
+        
+        </a>
+    </li>
+     
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+      <li data-nav-id="/.emacs.d/ui/minimap/" title="minimap" class="dd-item ">
+        <a href="/.emacs.d/ui/minimap/">
+        minimap
+        
+        </a>
+    </li>
+     
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+      <li data-nav-id="/.emacs.d/ui/mode-line/" title="mode-line" class="dd-item ">
+        <a href="/.emacs.d/ui/mode-line/">
+        mode-line
+        
+        </a>
+    </li>
+     
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+      <li data-nav-id="/.emacs.d/ui/neotree/" title="Neotree" class="dd-item ">
+        <a href="/.emacs.d/ui/neotree/">
+        Neotree
+        
+        </a>
+    </li>
+     
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+      <li data-nav-id="/.emacs.d/ui/posframe/" title="posframe" class="dd-item ">
+        <a href="/.emacs.d/ui/posframe/">
+        posframe
+        
+        </a>
+    </li>
+     
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+      <li data-nav-id="/.emacs.d/ui/show-paren-mode/" title="show-paren-mode" class="dd-item ">
+        <a href="/.emacs.d/ui/show-paren-mode/">
+        show-paren-mode
+        
+        </a>
+    </li>
+     
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+      <li data-nav-id="/.emacs.d/ui/toolbar/" title="toolbar" class="dd-item ">
+        <a href="/.emacs.d/ui/toolbar/">
+        toolbar
+        
+        </a>
+    </li>
+     
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+      <li data-nav-id="/.emacs.d/ui/uniquify/" title="uniquify" class="dd-item ">
+        <a href="/.emacs.d/ui/uniquify/">
+        uniquify
+        
+        </a>
+    </li>
+     
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+      <li data-nav-id="/.emacs.d/ui/yascroll/" title="yascroll" class="dd-item ">
+        <a href="/.emacs.d/ui/yascroll/">
+        yascroll
+        
+        </a>
+    </li>
+     
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+      <li data-nav-id="/.emacs.d/ui/zoom/" title="zoom" class="dd-item ">
+        <a href="/.emacs.d/ui/zoom/">
+        zoom
+        
+        </a>
+    </li>
+     
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+      <li data-nav-id="/.emacs.d/ui/zoom-window/" title="zoom-window" class="dd-item ">
+        <a href="/.emacs.d/ui/zoom-window/">
+        zoom-window
+        
+        </a>
+    </li>
+     
+  
+ 
+
+            
+          
+        
+        </ul>
+      
+    </li>
+  
+ 
+
+          
+          
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/.emacs.d/nav/" title="ナビゲーション" class="dd-item
+        
+        
+        
+        ">
+      <a href="/.emacs.d/nav/">
+          <b>6. </b>ナビゲーション
+          
+      </a>
+      
+      
+        <ul>
+          
+          
+          
+
+        
+          
+            
+            
+
+
+
+
+ 
+  
+    
+      <li data-nav-id="/.emacs.d/nav/ace-window/" title="ace-window" class="dd-item ">
+        <a href="/.emacs.d/nav/ace-window/">
+        ace-window
+        
+        </a>
+    </li>
+     
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+      <li data-nav-id="/.emacs.d/nav/avy/" title="avy" class="dd-item ">
+        <a href="/.emacs.d/nav/avy/">
+        avy
+        
+        </a>
+    </li>
+     
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+      <li data-nav-id="/.emacs.d/nav/browse-at-remote/" title="browse-at-remote" class="dd-item ">
+        <a href="/.emacs.d/nav/browse-at-remote/">
+        browse-at-remote
+        
+        </a>
+    </li>
+     
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+      <li data-nav-id="/.emacs.d/nav/dumb-jump/" title="dumb-jump" class="dd-item ">
+        <a href="/.emacs.d/nav/dumb-jump/">
+        dumb-jump
+        
+        </a>
+    </li>
+     
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+      <li data-nav-id="/.emacs.d/nav/projectile/" title="projectile" class="dd-item ">
+        <a href="/.emacs.d/nav/projectile/">
+        projectile
+        
+        </a>
+    </li>
+     
+  
+ 
+
+            
+          
+        
+        </ul>
+      
+    </li>
+  
+ 
+
+          
+          
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/.emacs.d/programming/" title="プログラミング関係の設定" class="dd-item
+        
+        
+        
+        ">
+      <a href="/.emacs.d/programming/">
+          <b>7. </b>プログラミング関係の設定
+          
+      </a>
+      
+      
+        <ul>
+          
+          
+          
+
+        
+          
+            
+            
+
+
+
+
+ 
+  
+    
+      <li data-nav-id="/.emacs.d/programming/docker/" title="Docker" class="dd-item ">
+        <a href="/.emacs.d/programming/docker/">
+        Docker
+        
+        </a>
+    </li>
+     
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+      <li data-nav-id="/.emacs.d/programming/emacs-lisp/" title="emacs-lisp" class="dd-item ">
+        <a href="/.emacs.d/programming/emacs-lisp/">
+        emacs-lisp
+        
+        </a>
+    </li>
+     
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+      <li data-nav-id="/.emacs.d/programming/ember-js/" title="Ember.js" class="dd-item ">
+        <a href="/.emacs.d/programming/ember-js/">
+        Ember.js
+        
+        </a>
+    </li>
+     
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+      <li data-nav-id="/.emacs.d/programming/es6/" title="es6" class="dd-item ">
+        <a href="/.emacs.d/programming/es6/">
+        es6
+        
+        </a>
+    </li>
+     
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+      <li data-nav-id="/.emacs.d/programming/flycheck/" title="flycheck" class="dd-item ">
+        <a href="/.emacs.d/programming/flycheck/">
+        flycheck
+        
+        </a>
+    </li>
+     
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+      <li data-nav-id="/.emacs.d/programming/gnuplot-mode/" title="gnuplot-mode" class="dd-item ">
+        <a href="/.emacs.d/programming/gnuplot-mode/">
+        gnuplot-mode
+        
+        </a>
+    </li>
+     
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+      <li data-nav-id="/.emacs.d/programming/golang/" title="Go言語" class="dd-item ">
+        <a href="/.emacs.d/programming/golang/">
+        Go言語
+        
+        </a>
+    </li>
+     
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+      <li data-nav-id="/.emacs.d/programming/graphql/" title="GraphQL" class="dd-item ">
+        <a href="/.emacs.d/programming/graphql/">
+        GraphQL
+        
+        </a>
+    </li>
+     
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+      <li data-nav-id="/.emacs.d/programming/jest/" title="Jest" class="dd-item ">
+        <a href="/.emacs.d/programming/jest/">
+        Jest
+        
+        </a>
+    </li>
+     
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+      <li data-nav-id="/.emacs.d/programming/json/" title="JSON" class="dd-item ">
+        <a href="/.emacs.d/programming/json/">
+        JSON
+        
+        </a>
+    </li>
+     
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+      <li data-nav-id="/.emacs.d/programming/kdl-mode/" title="kdl-mode" class="dd-item ">
+        <a href="/.emacs.d/programming/kdl-mode/">
+        kdl-mode
+        
+        </a>
+    </li>
+     
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+      <li data-nav-id="/.emacs.d/programming/lsp-mode/" title="lsp-mode" class="dd-item ">
+        <a href="/.emacs.d/programming/lsp-mode/">
+        lsp-mode
+        
+        </a>
+    </li>
+     
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+      <li data-nav-id="/.emacs.d/programming/markdown/" title="markdown" class="dd-item ">
+        <a href="/.emacs.d/programming/markdown/">
+        markdown
+        
+        </a>
+    </li>
+     
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+      <li data-nav-id="/.emacs.d/programming/mocha/" title="Mocha" class="dd-item ">
+        <a href="/.emacs.d/programming/mocha/">
+        Mocha
+        
+        </a>
+    </li>
+     
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+      <li data-nav-id="/.emacs.d/programming/plantuml-mode/" title="plantuml-mode" class="dd-item ">
+        <a href="/.emacs.d/programming/plantuml-mode/">
+        plantuml-mode
+        
+        </a>
+    </li>
+     
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+      <li data-nav-id="/.emacs.d/programming/protobuf/" title="protobuf" class="dd-item ">
+        <a href="/.emacs.d/programming/protobuf/">
+        protobuf
+        
+        </a>
+    </li>
+     
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+      <li data-nav-id="/.emacs.d/programming/rails/" title="rails" class="dd-item ">
+        <a href="/.emacs.d/programming/rails/">
+        rails
+        
+        </a>
+    </li>
+     
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+      <li data-nav-id="/.emacs.d/programming/react-js/" title="React.js" class="dd-item ">
+        <a href="/.emacs.d/programming/react-js/">
+        React.js
+        
+        </a>
+    </li>
+     
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+      <li data-nav-id="/.emacs.d/programming/rspec-mode/" title="rspec-mode" class="dd-item ">
+        <a href="/.emacs.d/programming/rspec-mode/">
+        rspec-mode
+        
+        </a>
+    </li>
+     
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+      <li data-nav-id="/.emacs.d/programming/ruby/" title="ruby" class="dd-item ">
+        <a href="/.emacs.d/programming/ruby/">
+        ruby
+        
+        </a>
+    </li>
+     
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+      <li data-nav-id="/.emacs.d/programming/scss/" title="scss" class="dd-item ">
+        <a href="/.emacs.d/programming/scss/">
+        scss
+        
+        </a>
+    </li>
+     
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+      <li data-nav-id="/.emacs.d/programming/sql/" title="sql" class="dd-item ">
+        <a href="/.emacs.d/programming/sql/">
+        sql
+        
+        </a>
+    </li>
+     
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+      <li data-nav-id="/.emacs.d/programming/svelte/" title="Svelte" class="dd-item ">
+        <a href="/.emacs.d/programming/svelte/">
+        Svelte
+        
+        </a>
+    </li>
+     
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+      <li data-nav-id="/.emacs.d/programming/tailwind/" title="TailwindCSS" class="dd-item ">
+        <a href="/.emacs.d/programming/tailwind/">
+        TailwindCSS
+        
+        </a>
+    </li>
+     
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+      <li data-nav-id="/.emacs.d/programming/terraform/" title="Terraform" class="dd-item ">
+        <a href="/.emacs.d/programming/terraform/">
+        Terraform
+        
+        </a>
+    </li>
+     
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+      <li data-nav-id="/.emacs.d/programming/tree-sitter/" title="tree-sitter" class="dd-item ">
+        <a href="/.emacs.d/programming/tree-sitter/">
+        tree-sitter
+        
+        </a>
+    </li>
+     
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+      <li data-nav-id="/.emacs.d/programming/typescript/" title="TypeScript" class="dd-item ">
+        <a href="/.emacs.d/programming/typescript/">
+        TypeScript
+        
+        </a>
+    </li>
+     
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+      <li data-nav-id="/.emacs.d/programming/vue-js/" title="Vue.js" class="dd-item ">
+        <a href="/.emacs.d/programming/vue-js/">
+        Vue.js
+        
+        </a>
+    </li>
+     
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+      <li data-nav-id="/.emacs.d/programming/yaml-mode/" title="yaml-mode" class="dd-item ">
+        <a href="/.emacs.d/programming/yaml-mode/">
+        yaml-mode
+        
+        </a>
+    </li>
+     
+  
+ 
+
+            
+          
+        
+        </ul>
+      
+    </li>
+  
+ 
+
+          
+          
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/.emacs.d/external-tool/" title="外部連携ツール設定" class="dd-item
+        
+        
+        
+        ">
+      <a href="/.emacs.d/external-tool/">
+          <b>7. </b>外部連携ツール設定
+          
+      </a>
+      
+      
+        <ul>
+          
+          
+          
+
+        
+          
+            
+            
+
+
+
+
+ 
+  
+    
+      <li data-nav-id="/.emacs.d/external-tool/agent-shell/" title="agent-shell" class="dd-item ">
+        <a href="/.emacs.d/external-tool/agent-shell/">
+        agent-shell
+        
+        </a>
+    </li>
+     
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+      <li data-nav-id="/.emacs.d/external-tool/aidermacs/" title="aidermacs" class="dd-item ">
+        <a href="/.emacs.d/external-tool/aidermacs/">
+        aidermacs
+        
+        </a>
+    </li>
+     
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+      <li data-nav-id="/.emacs.d/external-tool/blamer/" title="blamer.el" class="dd-item ">
+        <a href="/.emacs.d/external-tool/blamer/">
+        blamer.el
+        
+        </a>
+    </li>
+     
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+      <li data-nav-id="/.emacs.d/external-tool/calibredb/" title="calibredb" class="dd-item ">
+        <a href="/.emacs.d/external-tool/calibredb/">
+        calibredb
+        
+        </a>
+    </li>
+     
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+      <li data-nav-id="/.emacs.d/external-tool/chatgpt-shell/" title="chatgpt-shell" class="dd-item ">
+        <a href="/.emacs.d/external-tool/chatgpt-shell/">
+        chatgpt-shell
+        
+        </a>
+    </li>
+     
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+      <li data-nav-id="/.emacs.d/external-tool/claude-code/" title="claude-code.el" class="dd-item ">
+        <a href="/.emacs.d/external-tool/claude-code/">
+        claude-code.el
+        
+        </a>
+    </li>
+     
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+      <li data-nav-id="/.emacs.d/external-tool/emacs-kibela/" title="emacs-kibela" class="dd-item ">
+        <a href="/.emacs.d/external-tool/emacs-kibela/">
+        emacs-kibela
+        
+        </a>
+    </li>
+     
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+      <li data-nav-id="/.emacs.d/external-tool/emacs-w3m/" title="emacs-w3m" class="dd-item ">
+        <a href="/.emacs.d/external-tool/emacs-w3m/">
+        emacs-w3m
+        
+        </a>
+    </li>
+     
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+      <li data-nav-id="/.emacs.d/external-tool/engine-mode/" title="engine-mode" class="dd-item ">
+        <a href="/.emacs.d/external-tool/engine-mode/">
+        engine-mode
+        
+        </a>
+    </li>
+     
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+      <li data-nav-id="/.emacs.d/external-tool/epa/" title="epa" class="dd-item ">
+        <a href="/.emacs.d/external-tool/epa/">
+        epa
+        
+        </a>
+    </li>
+     
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+      <li data-nav-id="/.emacs.d/external-tool/esa/" title="esa.el" class="dd-item ">
+        <a href="/.emacs.d/external-tool/esa/">
+        esa.el
+        
+        </a>
+    </li>
+     
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+      <li data-nav-id="/.emacs.d/external-tool/forge/" title="forge" class="dd-item ">
+        <a href="/.emacs.d/external-tool/forge/">
+        forge
+        
+        </a>
+    </li>
+     
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+      <li data-nav-id="/.emacs.d/external-tool/git-messenger/" title="git-messenger" class="dd-item ">
+        <a href="/.emacs.d/external-tool/git-messenger/">
+        git-messenger
+        
+        </a>
+    </li>
+     
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+      <li data-nav-id="/.emacs.d/external-tool/google-this/" title="google-this" class="dd-item ">
+        <a href="/.emacs.d/external-tool/google-this/">
+        google-this
+        
+        </a>
+    </li>
+     
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+      <li data-nav-id="/.emacs.d/external-tool/google-translate/" title="google-translate" class="dd-item ">
+        <a href="/.emacs.d/external-tool/google-translate/">
+        google-translate
+        
+        </a>
+    </li>
+     
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+      <li data-nav-id="/.emacs.d/external-tool/gptel/" title="gptel" class="dd-item ">
+        <a href="/.emacs.d/external-tool/gptel/">
+        gptel
+        
+        </a>
+    </li>
+     
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+      <li data-nav-id="/.emacs.d/external-tool/magit/" title="magit" class="dd-item ">
+        <a href="/.emacs.d/external-tool/magit/">
+        magit
+        
+        </a>
+    </li>
+     
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+      <li data-nav-id="/.emacs.d/external-tool/mistty/" title="mistty" class="dd-item ">
+        <a href="/.emacs.d/external-tool/mistty/">
+        mistty
+        
+        </a>
+    </li>
+     
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+      <li data-nav-id="/.emacs.d/external-tool/mu4e/" title="mu4e" class="dd-item ">
+        <a href="/.emacs.d/external-tool/mu4e/">
+        mu4e
+        
+        </a>
+    </li>
+     
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+      <li data-nav-id="/.emacs.d/external-tool/notify-slack/" title="notify-slack" class="dd-item ">
+        <a href="/.emacs.d/external-tool/notify-slack/">
+        notify-slack
+        
+        </a>
+    </li>
+     
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+      <li data-nav-id="/.emacs.d/external-tool/openai/" title="openai" class="dd-item ">
+        <a href="/.emacs.d/external-tool/openai/">
+        openai
+        
+        </a>
+    </li>
+     
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+      <li data-nav-id="/.emacs.d/external-tool/pdf-tools/" title="pdf-tools" class="dd-item ">
+        <a href="/.emacs.d/external-tool/pdf-tools/">
+        pdf-tools
+        
+        </a>
+    </li>
+     
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+      <li data-nav-id="/.emacs.d/external-tool/rg/" title="rg" class="dd-item ">
+        <a href="/.emacs.d/external-tool/rg/">
+        rg
+        
+        </a>
+    </li>
+     
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+      <li data-nav-id="/.emacs.d/external-tool/todoist/" title="todoist" class="dd-item ">
+        <a href="/.emacs.d/external-tool/todoist/">
+        todoist
+        
+        </a>
+    </li>
+     
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+      <li data-nav-id="/.emacs.d/external-tool/twmode/" title="twmode" class="dd-item ">
+        <a href="/.emacs.d/external-tool/twmode/">
+        twmode
+        
+        </a>
+    </li>
+     
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+      <li data-nav-id="/.emacs.d/external-tool/vterm/" title="vterm" class="dd-item ">
+        <a href="/.emacs.d/external-tool/vterm/">
+        vterm
+        
+        </a>
+    </li>
+     
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+      <li data-nav-id="/.emacs.d/external-tool/wakatime-mode/" title="wakatime-mode" class="dd-item ">
+        <a href="/.emacs.d/external-tool/wakatime-mode/">
+        wakatime-mode
+        
+        </a>
+    </li>
+     
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+      <li data-nav-id="/.emacs.d/external-tool/whisper/" title="whisper" class="dd-item ">
+        <a href="/.emacs.d/external-tool/whisper/">
+        whisper
+        
+        </a>
+    </li>
+     
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+      <li data-nav-id="/.emacs.d/external-tool/browse-url/" title="ブラウザ設定" class="dd-item ">
+        <a href="/.emacs.d/external-tool/browse-url/">
+        ブラウザ設定
+        
+        </a>
+    </li>
+     
+  
+ 
+
+            
+          
+        
+        </ul>
+      
+    </li>
+  
+ 
+
+          
+          
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/.emacs.d/org-mode/" title="org-mode" class="dd-item
+        
+        
+        
+        ">
+      <a href="/.emacs.d/org-mode/">
+          <b>9. </b>org-mode
+          
+      </a>
+      
+      
+        <ul>
+          
+          
+          
+
+        
+          
+            
+            
+
+
+
+
+ 
+  
+    
+      <li data-nav-id="/.emacs.d/org-mode/base/" title="基本設定" class="dd-item ">
+        <a href="/.emacs.d/org-mode/base/">
+        基本設定
+        
+        </a>
+    </li>
+     
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+      <li data-nav-id="/.emacs.d/org-mode/org-babel/" title="org-babel" class="dd-item ">
+        <a href="/.emacs.d/org-mode/org-babel/">
+        org-babel
+        
+        </a>
+    </li>
+     
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+      <li data-nav-id="/.emacs.d/org-mode/calendar/" title="予定のカレンダー表示" class="dd-item ">
+        <a href="/.emacs.d/org-mode/calendar/">
+        予定のカレンダー表示
+        
+        </a>
+    </li>
+     
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+      <li data-nav-id="/.emacs.d/org-mode/agenda/" title="Agenda 関係の設定" class="dd-item ">
+        <a href="/.emacs.d/org-mode/agenda/">
+        Agenda 関係の設定
+        
+        </a>
+    </li>
+     
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+      <li data-nav-id="/.emacs.d/org-mode/org-capture/" title="org-capture" class="dd-item ">
+        <a href="/.emacs.d/org-mode/org-capture/">
+        org-capture
+        
+        </a>
+    </li>
+     
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+      <li data-nav-id="/.emacs.d/org-mode/org-clock/" title="org-clock" class="dd-item ">
+        <a href="/.emacs.d/org-mode/org-clock/">
+        org-clock
+        
+        </a>
+    </li>
+     
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+      <li data-nav-id="/.emacs.d/org-mode/org-export/" title="org-export" class="dd-item ">
+        <a href="/.emacs.d/org-mode/org-export/">
+        org-export
+        
+        </a>
+    </li>
+     
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+      <li data-nav-id="/.emacs.d/org-mode/org-gcal/" title="org-gcal" class="dd-item ">
+        <a href="/.emacs.d/org-mode/org-gcal/">
+        org-gcal
+        
+        </a>
+    </li>
+     
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+      <li data-nav-id="/.emacs.d/org-mode/org-ql/" title="org-ql" class="dd-item ">
+        <a href="/.emacs.d/org-mode/org-ql/">
+        org-ql
+        
+        </a>
+    </li>
+     
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+      <li data-nav-id="/.emacs.d/org-mode/org-refile/" title="org-refile" class="dd-item ">
+        <a href="/.emacs.d/org-mode/org-refile/">
+        org-refile
+        
+        </a>
+    </li>
+     
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+      <li data-nav-id="/.emacs.d/org-mode/org-trello/" title="org-trello" class="dd-item ">
+        <a href="/.emacs.d/org-mode/org-trello/">
+        org-trello
+        
+        </a>
+    </li>
+     
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+      <li data-nav-id="/.emacs.d/org-mode/ox-hugo/" title="ox-hugo" class="dd-item ">
+        <a href="/.emacs.d/org-mode/ox-hugo/">
+        ox-hugo
+        
+        </a>
+    </li>
+     
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+      <li data-nav-id="/.emacs.d/org-mode/org-commands/" title="org-mode 用の独自コマンド" class="dd-item ">
+        <a href="/.emacs.d/org-mode/org-commands/">
+        org-mode 用の独自コマンド
+        
+        </a>
+    </li>
+     
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+      <li data-nav-id="/.emacs.d/org-mode/org-mode-keybinds/" title="org-mode 関係の keybinds" class="dd-item ">
+        <a href="/.emacs.d/org-mode/org-mode-keybinds/">
+        org-mode 関係の keybinds
+        
+        </a>
+    </li>
+     
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+      <li data-nav-id="/.emacs.d/org-mode/nippou/" title="日報用の設定(旧)" class="dd-item ">
+        <a href="/.emacs.d/org-mode/nippou/">
+        日報用の設定(旧)
+        
+        </a>
+    </li>
+     
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+      <li data-nav-id="/.emacs.d/org-mode/org-journal/" title="org-journal" class="dd-item ">
+        <a href="/.emacs.d/org-mode/org-journal/">
+        org-journal
+        
+        </a>
+    </li>
+     
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+      <li data-nav-id="/.emacs.d/org-mode/org-protocol-capture-html/" title="org-protocol-capture-html" class="dd-item ">
+        <a href="/.emacs.d/org-mode/org-protocol-capture-html/">
+        org-protocol-capture-html
+        
+        </a>
+    </li>
+     
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+      <li data-nav-id="/.emacs.d/org-mode/org-roam/" title="org-roam" class="dd-item ">
+        <a href="/.emacs.d/org-mode/org-roam/">
+        org-roam
+        
+        </a>
+    </li>
+     
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+      <li data-nav-id="/.emacs.d/org-mode/ox-nippou/" title="ox-nippou" class="dd-item ">
+        <a href="/.emacs.d/org-mode/ox-nippou/">
+        ox-nippou
+        
+        </a>
+    </li>
+     
+  
+ 
+
+            
+          
+        
+        </ul>
+      
+    </li>
+  
+ 
+
+          
+          
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/.emacs.d/testing-tool/" title="テスト用ツール" class="dd-item
+        
+        
+        
+        ">
+      <a href="/.emacs.d/testing-tool/">
+          <b>10. </b>テスト用ツール
+          
+      </a>
+      
+      
+        <ul>
+          
+          
+          
+
+        
+          
+            
+            
+
+
+
+
+ 
+  
+    
+      <li data-nav-id="/.emacs.d/testing-tool/with-simulated-input/" title="with-simulated-input" class="dd-item ">
+        <a href="/.emacs.d/testing-tool/with-simulated-input/">
+        with-simulated-input
+        
+        </a>
+    </li>
+     
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+      <li data-nav-id="/.emacs.d/testing-tool/mocker-el/" title="mocker.el" class="dd-item ">
+        <a href="/.emacs.d/testing-tool/mocker-el/">
+        mocker.el
+        
+        </a>
+    </li>
+     
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+      <li data-nav-id="/.emacs.d/testing-tool/noflet/" title="noflet" class="dd-item ">
+        <a href="/.emacs.d/testing-tool/noflet/">
+        noflet
+        
+        </a>
+    </li>
+     
+  
+ 
+
+            
+          
+        
+        </ul>
+      
+    </li>
+  
+ 
+
+          
+          
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/.emacs.d/testing/" title="テストコード" class="dd-item
+        
+        
+        
+        ">
+      <a href="/.emacs.d/testing/">
+          <b>11. </b>テストコード
+          
+      </a>
+      
+      
+        <ul>
+          
+          
+          
+
+        
+          
+            
+            
+
+
+
+
+ 
+  
+    
+      <li data-nav-id="/.emacs.d/testing/execution/" title="実行方法" class="dd-item ">
+        <a href="/.emacs.d/testing/execution/">
+        実行方法
+        
+        </a>
+    </li>
+     
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+      <li data-nav-id="/.emacs.d/testing/run-tests/" title="run-tests" class="dd-item ">
+        <a href="/.emacs.d/testing/run-tests/">
+        run-tests
+        
+        </a>
+    </li>
+     
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+      <li data-nav-id="/.emacs.d/testing/my-org-commands-test/" title="my-org-commands-test" class="dd-item ">
+        <a href="/.emacs.d/testing/my-org-commands-test/">
+        my-org-commands-test
+        
+        </a>
+    </li>
+     
+  
+ 
+
+            
+          
+        
+        </ul>
+      
+    </li>
+  
+ 
+
+          
+        
+    </ul>
+
+    
+    
+      <section id="shortcuts">
+        <h3>More</h3>
+        <ul>
+          
+              <li>
+                  <a class="padding" href="https://github.com/mugijiru/.emacs.d"><i class='fab fa-github'></i> GitHub repo</a>
+              </li>
+          
+              <li>
+                  <a class="padding" href="https://twitter.com/mugijiru"><i class='fab fa-twitter'></i> Twitter</a>
+              </li>
+          
+              <li>
+                  <a class="padding" href="https://mugijiru.github.io/"><i class='fas fa-home'></i> 麦汁三昧に戻る</a>
+              </li>
+          
+              <li>
+                  <a class="padding" href="https://mugijiru.github.io/privacy_policy">プライバシーポリシー</a>
+              </li>
+          
+        </ul>
+      </section>
+    
+
+    
+    <section id="footer">
+      <p>Built with <a href="https://github.com/matcornic/hugo-theme-learn"><i class="fas fa-heart"></i></a> from <a href="https://getgrav.org">Grav</a> and <a href="https://gohugo.io/">Hugo</a></p>
+
+    </section>
+  </div>
+</nav>
+
+
+
+
+        <section id="body">
+        <div id="overlay"></div>
+        <div class="padding highlightable">
+              
+              <div>
+                <div id="top-bar">
+                
+                
+                <div id="breadcrumbs" itemscope="" itemtype="http://data-vocabulary.org/Breadcrumb">
+                    <span id="sidebar-toggle-span">
+                        <a href="#" id="sidebar-toggle" data-sidebar-toggle="">
+                          <i class="fas fa-bars"></i>
+                        </a>
+                    </span>
+                  
+                  <span id="toc-menu"><i class="fas fa-list-alt"></i></span>
+                  
+                  <span class="links">
+                 
+                 
+                    
+          
+          
+            
+            
+          
+          
+            
+            
+          
+          
+            <a href='/.emacs.d/'>麦汁's Emacs Config</a> > <a href='/.emacs.d/ui/'>UI</a> > keymap-popup
+          
+        
+          
+        
+          
+        
+                 
+                  </span>
+                </div>
+                
+                    <div class="progress">
+    <div class="wrapper">
+<nav id="TableOfContents">
+  <ul>
+    <li><a href="#概要">概要</a></li>
+    <li><a href="#lexical-bidings">lexical-bidings</a></li>
+    <li><a href="#インストール">インストール</a></li>
+    <li><a href="#表示設定">表示設定</a></li>
+    <li><a href="#その他の独自関数-マクロ">その他の独自関数・マクロ</a>
+      <ul>
+        <li><a href="#my-keymap-popup-define">my/keymap-popup-define</a></li>
+        <li><a href="#kp-toggle-description">kp/toggle-description</a></li>
+        <li><a href="#kp-major-mode-popup-と関連関数">kp/major-mode-popup と関連関数</a></li>
+      </ul>
+    </li>
+    <li><a href="#キー設定">キー設定</a>
+      <ul>
+        <li><a href="#lexical-bindings">lexical-bindings</a></li>
+        <li><a href="#el-get">el-get</a></li>
+        <li><a href="#toggle-switches">Toggle Switches</a></li>
+        <li><a href="#sub-tools">Sub Tools</a></li>
+        <li><a href="#text-scale">Text Scale</a></li>
+        <li><a href="#tab-bar-mode">tab-bar-mode</a></li>
+        <li><a href="#main">Main</a></li>
+        <li><a href="#selecting">selecting</a></li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+    </div>
+</div>
+
+                
+              </div>
+            </div>
+            
+        <div id="head-tags">
+        
+        </div>
+        
+        <div id="body-inner">
+          
+            <h1>
+              
+              keymap-popup
+            </h1>
+          
+
+        
+
+
+<h2 id="概要">概要</h2>
+<p><a href="https://github.com/emacsmirror/keymap-popup/tree/master">keymap-popup</a> は keymap を定義して popup 表示するやつ。
+Hydra みたいなもんだね。
+ELPA にも登録されている</p>
+<h2 id="lexical-bidings">lexical-bidings</h2>
+<p>これがある方が良さそうなので</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-emacs-lisp" data-lang="emacs-lisp"><span style="display:flex;"><span><span style="color:#75715e">;;; 10-keymap-popup.el --- Keymap Popup Configuration -*- lexical-binding: t; -*-</span>
+</span></span></code></pre></div><h2 id="インストール">インストール</h2>
+<p>ELPA にもあるけど el-get-lock で扱いやすいので emacsmirror からインストールしている。
+そのために recipe も書いた。</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-emacs-lisp" data-lang="emacs-lisp"><span style="display:flex;"><span>( :name keymap-popup
+</span></span><span style="display:flex;"><span>  :website <span style="color:#e6db74">&#34;https://github.com/emacsmirror/keymap-popup&#34;</span>
+</span></span><span style="display:flex;"><span>  :description <span style="color:#e6db74">&#34;A macro that defines a keymap with embedded descriptions and a popup to display them.&#34;</span>
+</span></span><span style="display:flex;"><span>  :type github
+</span></span><span style="display:flex;"><span>  :pkgname <span style="color:#e6db74">&#34;emacsmirror/keymap-popup&#34;</span>
+</span></span><span style="display:flex;"><span>  :branch <span style="color:#e6db74">&#34;master&#34;</span>)
+</span></span></code></pre></div><p>そしてそれを <code>el-get-bundle</code> でインストールしている。</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-emacs-lisp" data-lang="emacs-lisp"><span style="display:flex;"><span>(el-get-bundle keymap-popup)
+</span></span></code></pre></div><h2 id="表示設定">表示設定</h2>
+<p>pretty-hydra の使い勝手に近付けたかったので色々やってる。</p>
+<p>まず description を title 扱いで header に表示するできるようにごにゃっと。</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-emacs-lisp" data-lang="emacs-lisp"><span style="display:flex;"><span>(with-eval-after-load <span style="color:#e6db74">&#39;keymap-popup</span>
+</span></span><span style="display:flex;"><span>  (setf
+</span></span><span style="display:flex;"><span>   (alist-get <span style="color:#e6db74">&#39;mode-line-format</span>
+</span></span><span style="display:flex;"><span>              keymap-popup-buffer-parameters)
+</span></span><span style="display:flex;"><span>   <span style="color:#66d9ef">nil</span>
+</span></span><span style="display:flex;"><span>   (alist-get <span style="color:#e6db74">&#39;header-line-format</span>
+</span></span><span style="display:flex;"><span>              keymap-popup-buffer-parameters)
+</span></span><span style="display:flex;"><span>   <span style="color:#f92672">&#39;</span>(:eval
+</span></span><span style="display:flex;"><span>     (when-let* ((active (<span style="color:#a6e22e">plist-get</span> keymap-popup--session :active))
+</span></span><span style="display:flex;"><span>                 (title (<span style="color:#a6e22e">plist-get</span> active :resolved-docstring)))
+</span></span><span style="display:flex;"><span>       (<span style="color:#a6e22e">concat</span> <span style="color:#e6db74">&#34; &#34;</span> title)))))
+</span></span></code></pre></div><p>そして posframe の border-face を定義</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-emacs-lisp" data-lang="emacs-lisp"><span style="display:flex;"><span>(defface my/keymap-popup-posframe-border-face
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#39;</span>((<span style="color:#66d9ef">t</span> (:background <span style="color:#e6db74">&#34;gray50&#34;</span>)))
+</span></span><span style="display:flex;"><span>  <span style="color:#e6db74">&#34;The border color of the posframe.&#34;</span>
+</span></span><span style="display:flex;"><span>  :group <span style="color:#e6db74">&#39;keymap-popup</span>)
+</span></span></code></pre></div><p>それを使って keymap-popup を posframe 表示するための関数群を用意している。</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-emacs-lisp" data-lang="emacs-lisp"><span style="display:flex;"><span>(defun my/keymap-popup-posframe-show (buffer)
+</span></span><span style="display:flex;"><span>  (let* ((parent (<span style="color:#a6e22e">selected-frame</span>))
+</span></span><span style="display:flex;"><span>         (frame
+</span></span><span style="display:flex;"><span>          (posframe-show
+</span></span><span style="display:flex;"><span>           buffer
+</span></span><span style="display:flex;"><span>           :poshandler <span style="color:#e6db74">&#39;posframe-poshandler-frame-center</span>
+</span></span><span style="display:flex;"><span>           :border-width <span style="color:#ae81ff">1</span>
+</span></span><span style="display:flex;"><span>           :border-color
+</span></span><span style="display:flex;"><span>           (face-background <span style="color:#e6db74">&#39;my/keymap-popup-posframe-border-face</span> <span style="color:#66d9ef">nil</span> <span style="color:#66d9ef">t</span>)
+</span></span><span style="display:flex;"><span>           :respect-header-line <span style="color:#66d9ef">t</span>
+</span></span><span style="display:flex;"><span>           :min-width
+</span></span><span style="display:flex;"><span>           (with-current-buffer buffer
+</span></span><span style="display:flex;"><span>             (<span style="color:#a6e22e">+</span> <span style="color:#ae81ff">2</span> (<span style="color:#a6e22e">apply</span> <span style="color:#a6e22e">#&#39;max</span>
+</span></span><span style="display:flex;"><span>                         (<span style="color:#a6e22e">mapcar</span> <span style="color:#a6e22e">#&#39;string-width</span>
+</span></span><span style="display:flex;"><span>                                 (split-string (<span style="color:#a6e22e">buffer-string</span>) <span style="color:#e6db74">&#34;\n&#34;</span>)))))
+</span></span><span style="display:flex;"><span>           :left-fringe <span style="color:#ae81ff">0</span>
+</span></span><span style="display:flex;"><span>           :right-fringe <span style="color:#ae81ff">0</span>
+</span></span><span style="display:flex;"><span>           :accept-focus <span style="color:#66d9ef">nil</span>)))
+</span></span><span style="display:flex;"><span>    (when (<span style="color:#a6e22e">frame-live-p</span> frame)
+</span></span><span style="display:flex;"><span>      (<span style="color:#a6e22e">redirect-frame-focus</span> frame parent)
+</span></span><span style="display:flex;"><span>      (<span style="color:#a6e22e">frame-root-window</span> frame))))
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>(defun my/keymap-popup-posframe-fit (buffer)
+</span></span><span style="display:flex;"><span>  (when-let* ((window (<span style="color:#a6e22e">get-buffer-window</span> buffer <span style="color:#66d9ef">t</span>))
+</span></span><span style="display:flex;"><span>              (parent (frame-parent (<span style="color:#a6e22e">window-frame</span> window))))
+</span></span><span style="display:flex;"><span>    (with-selected-frame parent
+</span></span><span style="display:flex;"><span>      (my/keymap-popup-posframe-show buffer))))
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>(defun my/keymap-popup-backend ()
+</span></span><span style="display:flex;"><span>  (if (posframe-workable-p)
+</span></span><span style="display:flex;"><span>      (<span style="color:#a6e22e">list</span> :show <span style="color:#a6e22e">#&#39;</span>my/keymap-popup-posframe-show
+</span></span><span style="display:flex;"><span>            :fit  <span style="color:#a6e22e">#&#39;</span>my/keymap-popup-posframe-fit
+</span></span><span style="display:flex;"><span>            :hide <span style="color:#a6e22e">#&#39;</span>posframe-delete-frame)
+</span></span><span style="display:flex;"><span>    (keymap-popup-backend-side-window)))
+</span></span></code></pre></div><p>そしてそれを <code>keymap-popup-backend</code> に設定している</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-emacs-lisp" data-lang="emacs-lisp"><span style="display:flex;"><span>(setopt keymap-popup-backend <span style="color:#a6e22e">#&#39;</span>my/keymap-popup-backend)
+</span></span></code></pre></div><h2 id="その他の独自関数-マクロ">その他の独自関数・マクロ</h2>
+<h3 id="my-keymap-popup-define">my/keymap-popup-define</h3>
+<p>オリジナルの <code>keymap-popup-define</code> は再評価しても追加したコマンドが動かないので
+unbound して再定義するマクロを用意した</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-emacs-lisp" data-lang="emacs-lisp"><span style="display:flex;"><span>(defmacro my/keymap-popup-define (name <span style="color:#66d9ef">&amp;rest</span> args)
+</span></span><span style="display:flex;"><span>  (declare (indent <span style="color:#ae81ff">1</span>))
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">`</span>(progn
+</span></span><span style="display:flex;"><span>     (<span style="color:#a6e22e">makunbound</span> <span style="color:#e6db74">&#39;,name</span>)
+</span></span><span style="display:flex;"><span>     (keymap-popup-define <span style="color:#f92672">,</span>name <span style="color:#f92672">,@</span>args)))
+</span></span></code></pre></div><h3 id="kp-toggle-description">kp/toggle-description</h3>
+<p>mode の toggle に利用するための関数を用意している。</p>
+<p><a href="https://github.com/emacsmirror/keymap-popup/blob/master/docs/keymap-popup.org#72-toggles-with-switch">:switch</a> というオプションもあるのだけど
+これは単に値を反転させるだけなので mode の切り替えにはあまり向いていない。
+というわけで独自関数で対応している</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-emacs-lisp" data-lang="emacs-lisp"><span style="display:flex;"><span>(defun kp/toggle-description (label predicate)
+</span></span><span style="display:flex;"><span>  (lambda ()
+</span></span><span style="display:flex;"><span>    (let ((enabled
+</span></span><span style="display:flex;"><span>           (cond
+</span></span><span style="display:flex;"><span>            ((and (<span style="color:#a6e22e">symbolp</span> predicate) (<span style="color:#a6e22e">boundp</span> predicate))
+</span></span><span style="display:flex;"><span>             (<span style="color:#a6e22e">symbol-value</span> predicate))
+</span></span><span style="display:flex;"><span>            ((<span style="color:#a6e22e">functionp</span> predicate)
+</span></span><span style="display:flex;"><span>             (<span style="color:#a6e22e">funcall</span> predicate)))))
+</span></span><span style="display:flex;"><span>      (<span style="color:#a6e22e">concat</span> label <span style="color:#e6db74">&#34; &#34;</span>
+</span></span><span style="display:flex;"><span>              (if enabled
+</span></span><span style="display:flex;"><span>                  (<span style="color:#a6e22e">propertize</span> <span style="color:#e6db74">&#34;[on]&#34;</span> <span style="color:#e6db74">&#39;face</span> <span style="color:#e6db74">&#39;success</span>)
+</span></span><span style="display:flex;"><span>                (<span style="color:#a6e22e">propertize</span> <span style="color:#e6db74">&#34;[off]&#34;</span> <span style="color:#e6db74">&#39;face</span> <span style="color:#e6db74">&#39;shadow</span>))))))
+</span></span></code></pre></div><h3 id="kp-major-mode-popup-と関連関数">kp/major-mode-popup と関連関数</h3>
+<p>major-mode-hydra の機能を置き換えるための関数群。</p>
+<p>まず <code>kp/major-mode-name-for</code> は指定された mode から
+<code>kp/hoge-mode-popup</code> のような変数を取得するために定義している。</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-emacs-lisp" data-lang="emacs-lisp"><span style="display:flex;"><span>(defun kp/major-mode-name-for (mode)
+</span></span><span style="display:flex;"><span>  (<span style="color:#a6e22e">intern</span> (<span style="color:#a6e22e">format</span> <span style="color:#e6db74">&#34;kp/%s-popup&#34;</span> mode)))
+</span></span></code></pre></div><p>次に <code>kp/major-mode-dispatch</code> は
+指定された mode から keymap-popup の定義があるか確認して
+あればそれを起動する関数。
+この中で上記の関数を利用している。</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-emacs-lisp" data-lang="emacs-lisp"><span style="display:flex;"><span>(defun kp/major-mode-dispatch (mode)
+</span></span><span style="display:flex;"><span>  (let ((keymap (kp/major-mode-name-for mode)))
+</span></span><span style="display:flex;"><span>    (if (<span style="color:#a6e22e">fboundp</span> keymap)
+</span></span><span style="display:flex;"><span>        (<span style="color:#a6e22e">call-interactively</span> keymap)
+</span></span><span style="display:flex;"><span>      (<span style="color:#a6e22e">message</span> <span style="color:#e6db74">&#34;No major mode keymap popup defined for %s&#34;</span> mode))))
+</span></span></code></pre></div><p>最後に <code>kp/major-mode-popup</code> は
+これは上記関数をただ呼ぶだけの interactive 関数。</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-emacs-lisp" data-lang="emacs-lisp"><span style="display:flex;"><span>(defun kp/major-mode-popup ()
+</span></span><span style="display:flex;"><span>  <span style="color:#e6db74">&#34;Show the keymap popup for the current major mode.&#34;</span>
+</span></span><span style="display:flex;"><span>  (interactive)
+</span></span><span style="display:flex;"><span>  (kp/major-mode-dispatch major-mode))
+</span></span></code></pre></div><p>このあたりはもう少し整理とかした方が良さそう。</p>
+<h2 id="キー設定">キー設定</h2>
+<p><code>keymap-popup-default-popup-key</code> はデフォルトだと <code>h</code> だけど
+<code>h</code> は何かと使いたいのでとりあえず <code>?</code> に置き換えている</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-emacs-lisp" data-lang="emacs-lisp"><span style="display:flex;"><span>(setopt keymap-popup-default-popup-key <span style="color:#e6db74">&#34;?&#34;</span>)
+</span></span></code></pre></div><p>そして各機能向けに keymap-popup でキーバインドを設定していて
+他の機能に属さないものはここでまとめてキーバインドを定義している。</p>
+<h3 id="lexical-bindings">lexical-bindings</h3>
+<p>これはキーバインドそのものの定義じゃないけどこれがある方が良さそうなので書いておく</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-emacs-lisp" data-lang="emacs-lisp"><span style="display:flex;"><span><span style="color:#75715e">;;; 80-keymap-popup-define.el --- Keymap popup define -*- lexical-binding: t; -*-</span>
+</span></span></code></pre></div><h3 id="el-get">el-get</h3>
+<p>他の機能に属さないものは、と書いたな? ありゃ嘘だ。
+el-get の keymap-popup はここで定義してしまっている。
+その内 el-get 用の設定ファイルにでも移動したい気がする。</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-emacs-lisp" data-lang="emacs-lisp"><span style="display:flex;"><span>(my/keymap-popup-define kp/el-get
+</span></span><span style="display:flex;"><span>  :description <span style="color:#e6db74">&#34;el-get&#34;</span>
+</span></span><span style="display:flex;"><span>  :group <span style="color:#e6db74">&#34;Install&#34;</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#e6db74">&#34;i&#34;</span> (<span style="color:#e6db74">&#34;Install&#34;</span>    el-get-install)
+</span></span><span style="display:flex;"><span>  <span style="color:#e6db74">&#34;I&#34;</span> (<span style="color:#e6db74">&#34;Re-install&#34;</span> el-get-reinstall)
+</span></span><span style="display:flex;"><span>  <span style="color:#e6db74">&#34;D&#34;</span> (<span style="color:#e6db74">&#34;Uninstall&#34;</span>  el-get-remove)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>  :group <span style="color:#e6db74">&#34;Update&#34;</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#e6db74">&#34;s&#34;</span> (<span style="color:#e6db74">&#34;Self Update&#34;</span> el-get-self-update)
+</span></span><span style="display:flex;"><span>  <span style="color:#e6db74">&#34;u&#34;</span> (<span style="color:#e6db74">&#34;Update&#34;</span>      el-get-update)
+</span></span><span style="display:flex;"><span>  <span style="color:#e6db74">&#34;A&#34;</span> (<span style="color:#e6db74">&#34;Update All&#34;</span>  el-get-update-all)
+</span></span><span style="display:flex;"><span>  <span style="color:#e6db74">&#34;r&#34;</span> (<span style="color:#e6db74">&#34;Reload&#34;</span>      el-get-reload)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>  :group <span style="color:#e6db74">&#34;Recipe&#34;</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#e6db74">&#34;f&#34;</span> (<span style="color:#e6db74">&#34;Find recipe file&#34;</span>        el-get-find-recipe-file)
+</span></span><span style="display:flex;"><span>  <span style="color:#e6db74">&#34;E&#34;</span> (<span style="color:#e6db74">&#34;Build ELPA recipes&#34;</span>      el-get-elpa-build-local-recipes)
+</span></span><span style="display:flex;"><span>  <span style="color:#e6db74">&#34;W&#34;</span> (<span style="color:#e6db74">&#34;Build EmacsWiki recipes&#34;</span> el-get-emacswiki-build-local-recipes)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>  :group <span style="color:#e6db74">&#34;Lock&#34;</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#e6db74">&#34;C&#34;</span> (<span style="color:#e6db74">&#34;Checkout lock&#34;</span> el-get-lock-checkout)
+</span></span><span style="display:flex;"><span>  <span style="color:#e6db74">&#34;U&#34;</span> (<span style="color:#e6db74">&#34;Unlock lock&#34;</span>   el-get-lock-unlock))
+</span></span></code></pre></div><table>
+<thead>
+<tr>
+<th>Key</th>
+<th>効果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>i</td>
+<td>パッケージの新規インストール。正直このキー叩いた記憶がない</td>
+</tr>
+<tr>
+<td>I</td>
+<td>パッケージの再インストール</td>
+</tr>
+<tr>
+<td>D</td>
+<td>パッケージの削除</td>
+</tr>
+<tr>
+<td>s</td>
+<td>el-get 自身のアップデート</td>
+</tr>
+<tr>
+<td>u</td>
+<td>指定パッケージのアップデート</td>
+</tr>
+<tr>
+<td>A</td>
+<td>全パッケージのアップデート</td>
+</tr>
+<tr>
+<td>r</td>
+<td>パッケージの読み直し</td>
+</tr>
+<tr>
+<td>f</td>
+<td>パッケージのインストール用レシピファイルを開く</td>
+</tr>
+<tr>
+<td>C</td>
+<td>指定したパッケージを el-get-lock でロックされたバージョンをチェックアウト</td>
+</tr>
+<tr>
+<td>U</td>
+<td>指定したパッケージの el-get-lock のロックを解除</td>
+</tr>
+</tbody>
+</table>
+<h3 id="toggle-switches">Toggle Switches</h3>
+<p>ここでは ON/OFF を切り替えるような機能のコントロールを行っている。</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-emacs-lisp" data-lang="emacs-lisp"><span style="display:flex;"><span>(my/keymap-popup-define kp/toggle
+</span></span><span style="display:flex;"><span>  :description <span style="color:#e6db74">&#34;Toggle Switches&#34;</span>
+</span></span><span style="display:flex;"><span>  :group <span style="color:#e6db74">&#34;View&#34;</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#e6db74">&#34;z&#34;</span> ((kp/toggle-description <span style="color:#e6db74">&#34;zoom-mode&#34;</span> <span style="color:#e6db74">&#39;zoom-mode</span>) zoom-mode)
+</span></span><span style="display:flex;"><span>  <span style="color:#e6db74">&#34;Z&#34;</span> ((kp/toggle-description <span style="color:#e6db74">&#34;Fullscreen&#34;</span>
+</span></span><span style="display:flex;"><span>                              (lambda () (<span style="color:#a6e22e">memq</span> (<span style="color:#a6e22e">frame-parameter</span> <span style="color:#66d9ef">nil</span> <span style="color:#e6db74">&#39;fullscreen</span>)
+</span></span><span style="display:flex;"><span>                                               <span style="color:#f92672">&#39;</span>(fullscreen fullboth))))
+</span></span><span style="display:flex;"><span>       toggle-frame-fullscreen)
+</span></span><span style="display:flex;"><span>  <span style="color:#e6db74">&#34;e&#34;</span> ((kp/toggle-description <span style="color:#e6db74">&#34;Emojify&#34;</span> <span style="color:#e6db74">&#39;emojify-mode</span>) emojify-mode)
+</span></span><span style="display:flex;"><span>  <span style="color:#e6db74">&#34;B&#34;</span> ((kp/toggle-description <span style="color:#e6db74">&#34;Blamer&#34;</span> <span style="color:#e6db74">&#39;blamer-mode</span>) blamer-mode)
+</span></span><span style="display:flex;"><span>  <span style="color:#e6db74">&#34;L&#34;</span> ((kp/toggle-description <span style="color:#e6db74">&#34;Line Number&#34;</span> <span style="color:#e6db74">&#39;display-line-numbers-mode</span>) display-line-numbers-mode)
+</span></span><span style="display:flex;"><span>  <span style="color:#e6db74">&#34;M&#34;</span> ((kp/toggle-description <span style="color:#e6db74">&#34;Minimap&#34;</span> <span style="color:#e6db74">&#39;minimap-mode</span>) minimap-mode)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>  :group <span style="color:#e6db74">&#34;Mode Line&#34;</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#e6db74">&#34;w&#34;</span> ((kp/toggle-description <span style="color:#e6db74">&#34;Which func&#34;</span> <span style="color:#e6db74">&#39;which-function-mode</span>) which-function-mode)
+</span></span><span style="display:flex;"><span>  <span style="color:#e6db74">&#34;b&#34;</span> ((kp/toggle-description <span style="color:#e6db74">&#34;Battery&#34;</span> <span style="color:#e6db74">&#39;display-battery-mode</span>) display-battery-mode)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>  :group <span style="color:#e6db74">&#34;Behavior&#34;</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#75715e">;; &#34;S&#34; (&#34;Notify Slack&#34; :switch my/notify-slack-toggle)</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#e6db74">&#34;v&#34;</span> ((kp/toggle-description <span style="color:#e6db74">&#34;Readonly&#34;</span> <span style="color:#e6db74">&#39;view-mode</span>) my/toggle-view-mode)
+</span></span><span style="display:flex;"><span>  <span style="color:#e6db74">&#34;f&#34;</span> ((kp/toggle-description <span style="color:#e6db74">&#34;Flycheck&#34;</span> <span style="color:#e6db74">&#39;flycheck-mode</span>) flycheck-mode)
+</span></span><span style="display:flex;"><span>  <span style="color:#75715e">;; &#34;A&#34; (&#34;Auto fix&#34;     :switch auto-fix-mode)</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#e6db74">&#34;C&#34;</span> ((kp/toggle-description <span style="color:#e6db74">&#34;Copilot&#34;</span> <span style="color:#e6db74">&#39;copilot-mode</span>) copilot-mode)
+</span></span><span style="display:flex;"><span>  <span style="color:#e6db74">&#34;H&#34;</span> ((kp/toggle-description <span style="color:#e6db74">&#34;Handsfree&#34;</span>
+</span></span><span style="display:flex;"><span>                              (lambda () (process-live-p my/whisper-listener-process)))
+</span></span><span style="display:flex;"><span>       my/toggle-whisper-listener)
+</span></span><span style="display:flex;"><span>  <span style="color:#e6db74">&#34;^&#34;</span> ((kp/toggle-description <span style="color:#e6db74">&#34;Subword&#34;</span> <span style="color:#e6db74">&#39;subword-mode</span>) subword-mode)
+</span></span><span style="display:flex;"><span>  <span style="color:#e6db74">&#34;(&#34;</span> ((kp/toggle-description <span style="color:#e6db74">&#34;strict parens&#34;</span> <span style="color:#e6db74">&#39;smartparens-strict-mode</span>) smartparens-strict-mode)
+</span></span><span style="display:flex;"><span>  <span style="color:#e6db74">&#34;E&#34;</span> ((kp/toggle-description <span style="color:#e6db74">&#34;Debug on error&#34;</span> <span style="color:#e6db74">&#39;debug-on-error</span>) toggle-debug-on-error))
+</span></span></code></pre></div><table>
+<thead>
+<tr>
+<th>Key</th>
+<th>効果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>z</td>
+<td><a href="/.emacs.d/ui/zoom/">zoom-mode</a> のON/OFF切替。狭いディスプレイの時は ON にするが、大きいディスプレイだと OFF にしている</td>
+</tr>
+<tr>
+<td>Z</td>
+<td>フルスクリーンの切替。狭いディスプレイの時は ON にするが、大きいディスプレイだと OFF にしている</td>
+</tr>
+<tr>
+<td>e</td>
+<td>常に絵文字に変換されると厳しい時があるので toggle できるようにしている</td>
+</tr>
+<tr>
+<td>B</td>
+<td>コード横にそのコードのコミットメッセージを表示するやつを toggle できるようにしている</td>
+</tr>
+<tr>
+<td>L</td>
+<td>行番号表示の切替。邪魔になる時もあるので ON/OFF 切り替えている</td>
+</tr>
+<tr>
+<td>M</td>
+<td>minimap の表示切替。普段使ってないから存在忘れるな〜</td>
+</tr>
+<tr>
+<td>T</td>
+<td>Treemacs の表示切替。たまには使おうかなって</td>
+</tr>
+<tr>
+<td>N</td>
+<td><a href="/.emacs.d/ui/neotree/">Neotree</a> の表示切替。普段は邪魔なので OFF にしている</td>
+</tr>
+<tr>
+<td>w</td>
+<td>関数名の表示が邪魔になることもありそうなので toggle できるようにしている</td>
+</tr>
+<tr>
+<td>b</td>
+<td>バッテリー表示モードの切替。OFF にしたことないな……</td>
+</tr>
+<tr>
+<td>S</td>
+<td>Slack 通知の切替。org-clock-in とかのタイミングで Slack に通知を飛ばしているが切る時もある</td>
+</tr>
+<tr>
+<td>v</td>
+<td>view-mode にしたり戻したり。コードを眺めたい時などに ON にする</td>
+</tr>
+<tr>
+<td>f</td>
+<td>flycheck-mode の切替。たまに何かの原因でとても重くなる時があるので切れるようにしている</td>
+</tr>
+<tr>
+<td>A</td>
+<td>保存時の自動補正するモードの切替。なんだけどこれ使ってないから消すかその内に。</td>
+</tr>
+<tr>
+<td>C</td>
+<td>copilot-mode の切替。基本は ON だけど邪魔になる時があるので</td>
+</tr>
+<tr>
+<td>^</td>
+<td>単語区切の切替。特に切り替えたことはない気がする</td>
+</tr>
+<tr>
+<td>(</td>
+<td>smartparens-strict-mode の切替。strict-mode だと面倒な時があるので。特に JS/TS で。</td>
+</tr>
+<tr>
+<td>E</td>
+<td>エラー時のデバッグモードの切替。設定を弄ってる時はバックトレースある方が嬉しいよね</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sub-tools">Sub Tools</h3>
+<p>最初に起動した keymap-popup からは外してるけど、そこそこ使うコマンド群を適当に詰めてるやつ。</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-emacs-lisp" data-lang="emacs-lisp"><span style="display:flex;"><span>(my/keymap-popup-define kp/subtools
+</span></span><span style="display:flex;"><span>  :description <span style="color:#e6db74">&#34;Sub tools&#34;</span>
+</span></span><span style="display:flex;"><span>  :group <span style="color:#e6db74">&#34;Describe&#34;</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#e6db74">&#34;b&#34;</span> (<span style="color:#e6db74">&#34;Keybind&#34;</span>    counsel-descbinds)
+</span></span><span style="display:flex;"><span>  <span style="color:#e6db74">&#34;f&#34;</span> (<span style="color:#e6db74">&#34;Function&#34;</span>   counsel-describe-function)
+</span></span><span style="display:flex;"><span>  <span style="color:#e6db74">&#34;v&#34;</span> (<span style="color:#e6db74">&#34;Variable&#34;</span>   counsel-describe-variable)
+</span></span><span style="display:flex;"><span>  <span style="color:#e6db74">&#34;m&#34;</span> (<span style="color:#e6db74">&#34;Minor mode&#34;</span> describe-minor-mode)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>  :group <span style="color:#e6db74">&#34;Other&#34;</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#e6db74">&#34;@&#34;</span> (<span style="color:#e6db74">&#34;List icons&#34;</span> kp/all-the-icons-popup)
+</span></span><span style="display:flex;"><span>  <span style="color:#e6db74">&#34;w&#34;</span> (<span style="color:#e6db74">&#34;Which key&#34;</span>  which-key-show-top-level)
+</span></span><span style="display:flex;"><span>  <span style="color:#e6db74">&#34;P&#34;</span> (<span style="color:#e6db74">&#34;Get path&#34;</span>   my/copy-file-path)
+</span></span><span style="display:flex;"><span>  <span style="color:#e6db74">&#34;d&#34;</span> (<span style="color:#e6db74">&#34;Docker&#34;</span>     docker))
+</span></span></code></pre></div><table>
+<thead>
+<tr>
+<th>Key</th>
+<th>効果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>b</td>
+<td>キーバインドを調べる</td>
+</tr>
+<tr>
+<td>f</td>
+<td>Emacs Lisp の関数を調べる</td>
+</tr>
+<tr>
+<td>v</td>
+<td>Emacs Lisp の変数を調べる</td>
+</tr>
+<tr>
+<td>m</td>
+<td>minor-mode を調べる</td>
+</tr>
+<tr>
+<td>@</td>
+<td>All the icons の Hydra を起動</td>
+</tr>
+<tr>
+<td>w</td>
+<td>トップレベルのキーバインドを表示する</td>
+</tr>
+<tr>
+<td>P</td>
+<td>現在のバッファの path をクリップボードにコピーする</td>
+</tr>
+<tr>
+<td>d</td>
+<td>docker.el の起動</td>
+</tr>
+</tbody>
+</table>
+<h3 id="text-scale">Text Scale</h3>
+<p>文字サイズの切替用。たまに字を大きくしたりしたいので。</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-emacs-lisp" data-lang="emacs-lisp"><span style="display:flex;"><span>(my/keymap-popup-define kp/text-scale
+</span></span><span style="display:flex;"><span>  :description <span style="color:#e6db74">&#34;Text Scale&#34;</span>
+</span></span><span style="display:flex;"><span>  :group <span style="color:#e6db74">&#34;Scale&#34;</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#e6db74">&#34;+&#34;</span> (<span style="color:#e6db74">&#34;Increase&#34;</span> text-scale-increase :stay-open <span style="color:#66d9ef">t</span>)
+</span></span><span style="display:flex;"><span>  <span style="color:#e6db74">&#34;-&#34;</span> (<span style="color:#e6db74">&#34;Decrease&#34;</span> text-scale-decrease :stay-open <span style="color:#66d9ef">t</span>)
+</span></span><span style="display:flex;"><span>  <span style="color:#e6db74">&#34;0&#34;</span> (<span style="color:#e6db74">&#34;Adjust&#34;</span>   text-scale-adjust   :stay-open <span style="color:#66d9ef">t</span>))
+</span></span></code></pre></div><table>
+<thead>
+<tr>
+<th>Key</th>
+<th>効果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>+</td>
+<td>文字サイズを大きくする</td>
+</tr>
+<tr>
+<td>-</td>
+<td>文字サイズを小さくする</td>
+</tr>
+<tr>
+<td>0</td>
+<td>文字サイズを元に戻す</td>
+</tr>
+</tbody>
+</table>
+<h3 id="tab-bar-mode">tab-bar-mode</h3>
+<p>まだ利用してないけど今後利用するつもりで tab-bar-mode 用にも定義している</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-emacs-lisp" data-lang="emacs-lisp"><span style="display:flex;"><span>(my/keymap-popup-define kp/tab-bar
+</span></span><span style="display:flex;"><span>  :description <span style="color:#e6db74">&#34;Tab Bar&#34;</span>
+</span></span><span style="display:flex;"><span>  :group <span style="color:#e6db74">&#34;Tab&#34;</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#e6db74">&#34;n&#34;</span> (<span style="color:#e6db74">&#34;New Tab&#34;</span> tab-bar-new-tab)
+</span></span><span style="display:flex;"><span>  <span style="color:#e6db74">&#34;r&#34;</span> (<span style="color:#e6db74">&#34;Rename Tab&#34;</span> tab-bar-rename-tab)
+</span></span><span style="display:flex;"><span>  <span style="color:#e6db74">&#34;k&#34;</span> (<span style="color:#e6db74">&#34;Close Tab&#34;</span> tab-bar-close-tab)
+</span></span><span style="display:flex;"><span>  <span style="color:#e6db74">&#34;m&#34;</span> (<span style="color:#e6db74">&#34;Move to New Window&#34;</span> tab-bar-move-tab-to)
+</span></span><span style="display:flex;"><span>  <span style="color:#e6db74">&#34;s&#34;</span> (<span style="color:#e6db74">&#34;Next Tab&#34;</span> tab-bar-switch-to-next-tab)
+</span></span><span style="display:flex;"><span>  <span style="color:#e6db74">&#34;S&#34;</span> (<span style="color:#e6db74">&#34;Prev Tab&#34;</span> tab-bar-switch-to-prev-tab))
+</span></span></code></pre></div><h3 id="main">Main</h3>
+<p>よく使うコマンドをまとめたやつ。
+<a href="/.emacs.d/keybinds/key-chord/">key-chord</a> を使って <code>jk</code> 同時押しで起動できるようにしている。</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-emacs-lisp" data-lang="emacs-lisp"><span style="display:flex;"><span>(my/keymap-popup-define kp/usefull-commands
+</span></span><span style="display:flex;"><span>  :description <span style="color:#e6db74">&#34;Usefull commands&#34;</span>
+</span></span><span style="display:flex;"><span>  :group <span style="color:#e6db74">&#34;File&#34;</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#e6db74">&#34;p&#34;</span> (<span style="color:#e6db74">&#34;Projectile&#34;</span> kp/projectile-popup)
+</span></span><span style="display:flex;"><span>  <span style="color:#e6db74">&#34;f&#34;</span> (<span style="color:#e6db74">&#34;Find File&#34;</span>  counsel-find-file)
+</span></span><span style="display:flex;"><span>  <span style="color:#e6db74">&#34;d&#34;</span> (<span style="color:#e6db74">&#34;Find Dir&#34;</span>   counsel-find-dir)
+</span></span><span style="display:flex;"><span>  <span style="color:#e6db74">&#34;r&#34;</span> (<span style="color:#e6db74">&#34;Recentf&#34;</span>    counsel-recentf)
+</span></span><span style="display:flex;"><span>  <span style="color:#e6db74">&#34;L&#34;</span> (<span style="color:#e6db74">&#34;Locate&#34;</span>     counsel-locate)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>  :group <span style="color:#e6db74">&#34;Edit&#34;</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#e6db74">&#34;a&#34;</span> (<span style="color:#e6db74">&#34;Align Regexp&#34;</span> align-regexp)
+</span></span><span style="display:flex;"><span>  <span style="color:#e6db74">&#34;[&#34;</span> (<span style="color:#e6db74">&#34;Origami&#34;</span>      kp/origami-popup)
+</span></span><span style="display:flex;"><span>  <span style="color:#e6db74">&#34;;&#34;</span> (<span style="color:#e6db74">&#34;Comment&#34;</span>      comment-dwim)
+</span></span><span style="display:flex;"><span>  <span style="color:#e6db74">&#34;h&#34;</span> (<span style="color:#e6db74">&#34;Whisper&#34;</span>      whisper-run)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>  :group <span style="color:#e6db74">&#34;Code&#34;</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#e6db74">&#34;G&#34;</span> (<span style="color:#e6db74">&#34;Grep&#34;</span>      counsel-projectile-rg)
+</span></span><span style="display:flex;"><span>  <span style="color:#e6db74">&#34;j&#34;</span> (<span style="color:#e6db74">&#34;Dumb jump&#34;</span> kp/dumb-jump-popup)
+</span></span><span style="display:flex;"><span>  <span style="color:#e6db74">&#34;g&#34;</span> (<span style="color:#e6db74">&#34;Avy&#34;</span>       kp/avy-popup)
+</span></span><span style="display:flex;"><span>  <span style="color:#e6db74">&#34;l&#34;</span> (<span style="color:#e6db74">&#34;LSP&#34;</span>       kp/lsp-popup)
+</span></span><span style="display:flex;"><span>  <span style="color:#e6db74">&#34;i&#34;</span> (<span style="color:#e6db74">&#34;imenu&#34;</span>     counsel-imenu)
+</span></span><span style="display:flex;"><span>  <span style="color:#e6db74">&#34;y&#34;</span> (<span style="color:#e6db74">&#34;Yasnippet&#34;</span> kp/yasnippet-popup)
+</span></span><span style="display:flex;"><span>  <span style="color:#e6db74">&#34;B&#34;</span> (<span style="color:#e6db74">&#34;Browse&#34;</span>    browse-at-remote)
+</span></span><span style="display:flex;"><span>  <span style="color:#e6db74">&#34;C&#34;</span> (<span style="color:#e6db74">&#34;Bramer&#34;</span>    blamer-show-posframe-commit-info)
+</span></span><span style="display:flex;"><span>  <span style="color:#e6db74">&#34;m&#34;</span> (<span style="color:#e6db74">&#34;Magit&#34;</span>     magit-status)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>  :group <span style="color:#e6db74">&#34;View&#34;</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#e6db74">&#34;D&#34;</span> (<span style="color:#e6db74">&#34;Only This Win&#34;</span>  delete-other-windows)
+</span></span><span style="display:flex;"><span>  <span style="color:#e6db74">&#34;W&#34;</span> (<span style="color:#e6db74">&#34;Window Control&#34;</span> kp/window-control)
+</span></span><span style="display:flex;"><span>  <span style="color:#e6db74">&#34;+&#34;</span> (<span style="color:#e6db74">&#34;Text Scale&#34;</span>     kp/text-scale-popup)
+</span></span><span style="display:flex;"><span>  <span style="color:#e6db74">&#34;w&#34;</span> (<span style="color:#e6db74">&#34;Swap Window&#34;</span>    ace-swap-window)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>  :group <span style="color:#e6db74">&#34;Tool&#34;</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#e6db74">&#34;SPC&#34;</span> (<span style="color:#e6db74">&#34;Hydra(Major)&#34;</span>  kp/major-mode-popup)
+</span></span><span style="display:flex;"><span>  <span style="color:#e6db74">&#34;H&#34;</span> (<span style="color:#e6db74">&#34;Hydra(Project)&#34;</span>  my/project-keymap-popup)
+</span></span><span style="display:flex;"><span>  <span style="color:#e6db74">&#34;s&#34;</span> (<span style="color:#e6db74">&#34;Toggle switches&#34;</span> kp/toggle-popup)
+</span></span><span style="display:flex;"><span>  <span style="color:#e6db74">&#34;c&#34;</span> (<span style="color:#e6db74">&#34;Capture&#34;</span>         counsel-org-capture)
+</span></span><span style="display:flex;"><span>  <span style="color:#e6db74">&#34;A&#34;</span> (<span style="color:#e6db74">&#34;AI&#34;</span>              kp/ai-popup)
+</span></span><span style="display:flex;"><span>  <span style="color:#e6db74">&#34;o&#34;</span> (<span style="color:#e6db74">&#34;Org&#34;</span>             kp/global-org-popup)
+</span></span><span style="display:flex;"><span>  <span style="color:#e6db74">&#34;e&#34;</span> (<span style="color:#e6db74">&#34;el-get&#34;</span>          kp/el-get-popup)
+</span></span><span style="display:flex;"><span>  <span style="color:#e6db74">&#34;k&#34;</span> (<span style="color:#e6db74">&#34;Kibela&#34;</span>          kp/kibela-popup)
+</span></span><span style="display:flex;"><span>  <span style="color:#e6db74">&#34;/&#34;</span> (<span style="color:#e6db74">&#34;Google&#34;</span>          kp/google-popup)
+</span></span><span style="display:flex;"><span>  <span style="color:#e6db74">&#34;t&#34;</span> (<span style="color:#e6db74">&#34;Sub Tools&#34;</span>       kp/subtools-popup))
+</span></span></code></pre></div><table>
+<thead>
+<tr>
+<th>Key</th>
+<th>効果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>p</td>
+<td><a href="/.emacs.d/nav/projectile/">projectile</a> 用の keymap-popup 起動</td>
+</tr>
+<tr>
+<td>f</td>
+<td>counsel でファイルを開く</td>
+</tr>
+<tr>
+<td>d</td>
+<td>counsel でフォルダ開く</td>
+</tr>
+<tr>
+<td>r</td>
+<td>counsel で最近使ったファイルを開く</td>
+</tr>
+<tr>
+<td>l</td>
+<td>counsel で locate する。Mac だと mdfind だけど</td>
+</tr>
+<tr>
+<td>a</td>
+<td>正規表現に基いて整形</td>
+</tr>
+<tr>
+<td>;</td>
+<td>コメント挿入。 M-; を使ってるから要らないかも</td>
+</tr>
+<tr>
+<td>G</td>
+<td>projectile 内の検索。関係ないのがかかる時もあるので調整必要</td>
+</tr>
+<tr>
+<td>j</td>
+<td><a href="/.emacs.d/nav/dumb-jump/">dumb-jump</a> 用の keymap-popup 起動</td>
+</tr>
+<tr>
+<td>g</td>
+<td>画面上の好きな位置にジャンプする <a href="/.emacs.d/nav/avy/">avy</a> の起動</td>
+</tr>
+<tr>
+<td>i</td>
+<td>counsel-imenu 起動。使ってない気がする</td>
+</tr>
+<tr>
+<td>y</td>
+<td><a href="/.emacs.d/editing/yasnippet/">yasnippet</a> 用の keymap-popup 起動</td>
+</tr>
+<tr>
+<td>B</td>
+<td><a href="/.emacs.d/nav/browse-at-remote/">browse-at-remote</a> で GitHub などのコード位置を開く</td>
+</tr>
+<tr>
+<td>m</td>
+<td><a href="/.emacs.d/external-tool/magit/">magit</a> を起動</td>
+</tr>
+<tr>
+<td>D</td>
+<td>他の Window を消す</td>
+</tr>
+<tr>
+<td>W</td>
+<td>フレームサイズや位置を弄るための keymap-popup を起動。ほぼ使ってない</td>
+</tr>
+<tr>
+<td>+</td>
+<td>文字サイズ変更用の keymap-popup の起動</td>
+</tr>
+<tr>
+<td>w</td>
+<td>Window の入替</td>
+</tr>
+<tr>
+<td>SPC</td>
+<td>Major mode 用の keymap-popup の起動</td>
+</tr>
+<tr>
+<td>h</td>
+<td>プロジェクト固有の keymap-popup があればそれを起動する</td>
+</tr>
+<tr>
+<td>s</td>
+<td>ON/OFF 切り替えの keymap-popup を起動する</td>
+</tr>
+<tr>
+<td>c</td>
+<td>counsel-org-capture を呼び出す</td>
+</tr>
+<tr>
+<td>A</td>
+<td>Copilot Chat 用の keymap-popup を起動する</td>
+</tr>
+<tr>
+<td>o</td>
+<td>org-mode 用の keymap-popup を起動する</td>
+</tr>
+<tr>
+<td>e</td>
+<td>el-get 用の keymap-popup を起動する</td>
+</tr>
+<tr>
+<td>t</td>
+<td>それなりに使うコマンドを詰めた keymap-popup を起動する</td>
+</tr>
+</tbody>
+</table>
+<h3 id="selecting">selecting</h3>
+<p>テキストを選択している時に使うための keymap-popup を定義している</p>
+<p>今のところ org-mode 専用の物と、それ以外の major-mode で使うための物を用意している。
+org-mode 専用のやつは後者のやつに decoration 用のコマンドを追加しているだけである</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-emacs-lisp" data-lang="emacs-lisp"><span style="display:flex;"><span>(my/keymap-popup-define kp/selecting
+</span></span><span style="display:flex;"><span>  :description <span style="color:#e6db74">&#34;Selecting&#34;</span>
+</span></span><span style="display:flex;"><span>  :group <span style="color:#e6db74">&#34;Operation&#34;</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#e6db74">&#34;x&#34;</span> (<span style="color:#e6db74">&#34;Cut&#34;</span>          kill-region)
+</span></span><span style="display:flex;"><span>  <span style="color:#e6db74">&#34;w&#34;</span> (<span style="color:#e6db74">&#34;Copy&#34;</span>         kill-ring-save)
+</span></span><span style="display:flex;"><span>  <span style="color:#e6db74">&#34;a&#34;</span> (<span style="color:#e6db74">&#34;Align Regexp&#34;</span> align-regexp)
+</span></span><span style="display:flex;"><span>  <span style="color:#e6db74">&#34;s&#34;</span> (<span style="color:#e6db74">&#34;Google&#34;</span>       google-this-region)
+</span></span><span style="display:flex;"><span>  <span style="color:#e6db74">&#34;t&#34;</span> (<span style="color:#e6db74">&#34;EN =&gt; JP&#34;</span>     google-translate-at-point)
+</span></span><span style="display:flex;"><span>  <span style="color:#e6db74">&#34;T&#34;</span> (<span style="color:#e6db74">&#34;JP =&gt; EN&#34;</span>     google-translate-at-point-reverse)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>  :group <span style="color:#e6db74">&#34;Other&#34;</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#e6db74">&#34;;&#34;</span>   (<span style="color:#e6db74">&#34;Usefull commands&#34;</span> kp/usefull-commands-popup)
+</span></span><span style="display:flex;"><span>  <span style="color:#e6db74">&#34;SPC&#34;</span> (<span style="color:#e6db74">&#34;Major mode&#34;</span>       kp/major-mode-popup)
+</span></span><span style="display:flex;"><span>  <span style="color:#e6db74">&#34;P&#34;</span>   (<span style="color:#e6db74">&#34;Projectile&#34;</span>       kp/projectile-popup)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>  :group (<span style="color:#e6db74">&#34;Decoration&#34;</span> :if (lambda () (or (<span style="color:#a6e22e">eq</span> major-mode <span style="color:#e6db74">&#39;org-mode</span>)
+</span></span><span style="display:flex;"><span>                                          (<span style="color:#a6e22e">eq</span> major-mode <span style="color:#e6db74">&#39;org-journal-mode</span>))))
+</span></span><span style="display:flex;"><span>  <span style="color:#e6db74">&#34;*&#34;</span> (<span style="color:#e6db74">&#34;Bold&#34;</span>           (lambda () (org-emphasize <span style="color:#e6db74">?*</span>)))
+</span></span><span style="display:flex;"><span>  <span style="color:#e6db74">&#34;/&#34;</span> (<span style="color:#e6db74">&#34;Italic&#34;</span>         (lambda () (org-emphasize <span style="color:#e6db74">?/</span>)))
+</span></span><span style="display:flex;"><span>  <span style="color:#e6db74">&#34;~&#34;</span> (<span style="color:#e6db74">&#34;Code&#34;</span>           (lambda () (org-emphasize <span style="color:#e6db74">?~</span>)))
+</span></span><span style="display:flex;"><span>  <span style="color:#e6db74">&#34;_&#34;</span> (<span style="color:#e6db74">&#34;Underline&#34;</span>      (lambda () (org-emphasize <span style="color:#e6db74">?_</span>)))
+</span></span><span style="display:flex;"><span>  <span style="color:#e6db74">&#34;=&#34;</span> (<span style="color:#e6db74">&#34;Highlight&#34;</span>      (lambda () (org-emphasize <span style="color:#e6db74">?=</span>)))
+</span></span><span style="display:flex;"><span>  <span style="color:#e6db74">&#34;+&#34;</span> (<span style="color:#e6db74">&#34;Strike-through&#34;</span> (lambda () (org-emphasize <span style="color:#e6db74">?+</span>)))
+</span></span><span style="display:flex;"><span>  <span style="color:#e6db74">&#34;z&#34;</span> (<span style="color:#e6db74">&#34;Remove&#34;</span>         (lambda () (org-emphasize <span style="color:#e6db74">?\s</span>))))
+</span></span></code></pre></div><p>そして選択範囲があるかないかでこれを起動するかどうかを判断して切り替えるコマンドを用意している</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-emacs-lisp" data-lang="emacs-lisp"><span style="display:flex;"><span>(defun my/context-keymap-popup ()
+</span></span><span style="display:flex;"><span>  (interactive)
+</span></span><span style="display:flex;"><span>  (if (use-region-p)
+</span></span><span style="display:flex;"><span>      (kp/selecting-popup)
+</span></span><span style="display:flex;"><span>    (kp/usefull-commands-popup)))
+</span></span></code></pre></div>
+
+<footer class="footline">
+	
+</footer>
+
+        
+        </div>
+        
+
+      </div>
+
+    <div id="navigation">
+        
+        
+
+        
+            
+            
+                
+                    
+                    
+                
+                
+
+                    
+                    
+                        
+                    
+                    
+
+                    
+                        
+            
+            
+                
+                    
+                        
+                        
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+                        
+            
+            
+                
+                    
+                        
+                        
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                        
+                        
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+            
+        
+                    
+            
+        
+
+        
+
+
+	 
+	 
+		
+			<a class="nav nav-prev" href="/.emacs.d/ui/ivy/" title="ivy"> <i class="fa fa-chevron-left"></i></a>
+		
+		
+			<a class="nav nav-next" href="/.emacs.d/ui/keypression/" title="keypression" style="margin-right: 0px;"><i class="fa fa-chevron-right"></i></a>
+		
+	
+    </div>
+
+    </section>
+
+    <div style="left: -1000px; overflow: scroll; position: absolute; top: -1000px; border: none; box-sizing: content-box; height: 200px; margin: 0px; padding: 0px; width: 200px;">
+      <div style="border: none; box-sizing: content-box; height: 200px; margin: 0px; padding: 0px; width: 200px;"></div>
+    </div>
+    <script src="/.emacs.d/js/clipboard.min.js?1797682071"></script>
+    <script src="/.emacs.d/js/perfect-scrollbar.min.js?1797682071"></script>
+    <script src="/.emacs.d/js/perfect-scrollbar.jquery.min.js?1797682071"></script>
+    <script src="/.emacs.d/js/jquery.sticky.js?1797682071"></script>
+    <script src="/.emacs.d/js/featherlight.min.js?1797682071"></script>
+    <script src="/.emacs.d/js/highlight.pack.js?1797682071"></script>
+    <script>hljs.initHighlightingOnLoad();</script>
+    <script src="/.emacs.d/js/modernizr.custom-3.6.0.js?1797682071"></script>
+    <script src="/.emacs.d/js/learn.js?1797682071"></script>
+    <script src="/.emacs.d/js/hugo-learn.js?1797682071"></script>
+    
+        
+            <script src="/.emacs.d/mermaid/mermaid.js?1797682071"></script>
+        
+        <script>
+            mermaid.initialize({ startOnLoad: true });
+        </script>
+    
+    
+
+  </body>
+</html>
+
