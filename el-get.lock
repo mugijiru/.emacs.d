@@ -255,7 +255,7 @@
                            "e0787a232a73f4b6ff7d64d81025511613e5e022")
         (deferred :checksum "2239671d94b38d92e9b28d4e12fd79814cfb9c16")
         (doom-modeline :checksum
-                       "f725a941db9b3cc180c30eb53a6820e6029259d6")
+                       "469c15141972265618c9bd403e9c41d37f886723")
         (el-get-lock :checksum
                      "df8cfe55441695865a64b97946750b6413a40425")
         (eldoc-eval :checksum
