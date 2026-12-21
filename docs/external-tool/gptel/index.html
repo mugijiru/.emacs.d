@@ -12,20 +12,20 @@
     <title>gptel :: 麦汁&#39;s Emacs Config</title>
 
     
-    <link href="/.emacs.d/css/nucleus.css?1797688078" rel="stylesheet">
-    <link href="/.emacs.d/css/fontawesome-all.min.css?1797688078" rel="stylesheet">
-    <link href="/.emacs.d/css/hybrid.css?1797688078" rel="stylesheet">
-    <link href="/.emacs.d/css/featherlight.min.css?1797688078" rel="stylesheet">
-    <link href="/.emacs.d/css/perfect-scrollbar.min.css?1797688078" rel="stylesheet">
-    <link href="/.emacs.d/css/auto-complete.css?1797688078" rel="stylesheet">
-    <link href="/.emacs.d/css/atom-one-dark-reasonable.css?1797688078" rel="stylesheet">
-    <link href="/.emacs.d/css/theme.css?1797688078" rel="stylesheet">
-    <link href="/.emacs.d/css/tabs.css?1797688078" rel="stylesheet">
-    <link href="/.emacs.d/css/hugo-theme.css?1797688078" rel="stylesheet">
+    <link href="/.emacs.d/css/nucleus.css?1797861892" rel="stylesheet">
+    <link href="/.emacs.d/css/fontawesome-all.min.css?1797861892" rel="stylesheet">
+    <link href="/.emacs.d/css/hybrid.css?1797861892" rel="stylesheet">
+    <link href="/.emacs.d/css/featherlight.min.css?1797861892" rel="stylesheet">
+    <link href="/.emacs.d/css/perfect-scrollbar.min.css?1797861892" rel="stylesheet">
+    <link href="/.emacs.d/css/auto-complete.css?1797861892" rel="stylesheet">
+    <link href="/.emacs.d/css/atom-one-dark-reasonable.css?1797861892" rel="stylesheet">
+    <link href="/.emacs.d/css/theme.css?1797861892" rel="stylesheet">
+    <link href="/.emacs.d/css/tabs.css?1797861892" rel="stylesheet">
+    <link href="/.emacs.d/css/hugo-theme.css?1797861892" rel="stylesheet">
     
     
 
-    <script src="/.emacs.d/js/jquery-3.3.1.min.js?1797688078"></script>
+    <script src="/.emacs.d/js/jquery-3.3.1.min.js?1797861892"></script>
 
     <style>
       :root #header + #content > #left > #rlblock_left{
@@ -65,14 +65,14 @@
     <span data-search-clear=""><i class="fas fa-times"></i></span>
 </div>
 
-<script type="text/javascript" src="/.emacs.d/js/lunr.min.js?1797688078"></script>
-<script type="text/javascript" src="/.emacs.d/js/auto-complete.js?1797688078"></script>
+<script type="text/javascript" src="/.emacs.d/js/lunr.min.js?1797861892"></script>
+<script type="text/javascript" src="/.emacs.d/js/auto-complete.js?1797861892"></script>
 <script type="text/javascript">
     
         var baseurl = "https:\/\/mugijiru.github.io\/.emacs.d\/";
     
 </script>
-<script type="text/javascript" src="/.emacs.d/js/search.js?1797688078"></script>
+<script type="text/javascript" src="/.emacs.d/js/search.js?1797861892"></script>
 
     
   </div>
@@ -3857,13 +3857,33 @@
 </span></span><span style="display:flex;"><span>     :input-cost <span style="color:#ae81ff">0</span>
 </span></span><span style="display:flex;"><span>     :output-cost <span style="color:#ae81ff">0</span>)
 </span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>    <span style="color:#75715e">;; 今使っている llama.cpp で動かせないのでコメントアウト</span>
-</span></span><span style="display:flex;"><span>    <span style="color:#75715e">;; (qwen3.8-27b</span>
-</span></span><span style="display:flex;"><span>    <span style="color:#75715e">;;  :description &#34;高度な推論・夜間処理&#34;</span>
-</span></span><span style="display:flex;"><span>    <span style="color:#75715e">;;  :context-window 8.192</span>
-</span></span><span style="display:flex;"><span>    <span style="color:#75715e">;;  :capabilities (tool-use)</span>
-</span></span><span style="display:flex;"><span>    <span style="color:#75715e">;;  :input-cost 0</span>
-</span></span><span style="display:flex;"><span>    <span style="color:#75715e">;;  :output-cost 0)</span>
+</span></span><span style="display:flex;"><span>    (qwen3.8-27b
+</span></span><span style="display:flex;"><span>     :description <span style="color:#e6db74">&#34;高度な推論・夜間処理&#34;</span>
+</span></span><span style="display:flex;"><span>     :context-window <span style="color:#ae81ff">8.192</span>
+</span></span><span style="display:flex;"><span>     :capabilities (tool-use)
+</span></span><span style="display:flex;"><span>     :input-cost <span style="color:#ae81ff">0</span>
+</span></span><span style="display:flex;"><span>     :output-cost <span style="color:#ae81ff">0</span>)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    (qwen4-35b-a3b
+</span></span><span style="display:flex;"><span>     :description <span style="color:#e6db74">&#34;高度な推論・夜間処理&#34;</span>
+</span></span><span style="display:flex;"><span>     :context-window <span style="color:#ae81ff">8.192</span>
+</span></span><span style="display:flex;"><span>     :capabilities (tool-use)
+</span></span><span style="display:flex;"><span>     :input-cost <span style="color:#ae81ff">0</span>
+</span></span><span style="display:flex;"><span>     :output-cost <span style="color:#ae81ff">0</span>)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    (ling3.0-tiny
+</span></span><span style="display:flex;"><span>     :description <span style="color:#e6db74">&#34;推論・エージェント&#34;</span>
+</span></span><span style="display:flex;"><span>     :context-window <span style="color:#ae81ff">16.384</span>
+</span></span><span style="display:flex;"><span>     :capabilities (tool-use)
+</span></span><span style="display:flex;"><span>     :input-cost <span style="color:#ae81ff">0</span>
+</span></span><span style="display:flex;"><span>     :output-cost <span style="color:#ae81ff">0</span>)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    (lfm2.5-8b-a1b
+</span></span><span style="display:flex;"><span>     :description <span style="color:#e6db74">&#34;エッジ端末・高速推論&#34;</span>
+</span></span><span style="display:flex;"><span>     :context-window <span style="color:#ae81ff">8.192</span>
+</span></span><span style="display:flex;"><span>     :capabilities (tool-use)
+</span></span><span style="display:flex;"><span>     :input-cost <span style="color:#ae81ff">0</span>
+</span></span><span style="display:flex;"><span>     :output-cost <span style="color:#ae81ff">0</span>)
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>    (gpt-oss-20b
 </span></span><span style="display:flex;"><span>     :description <span style="color:#e6db74">&#34;高度な推論・夜間処理&#34;</span>
@@ -3920,10 +3940,9 @@ Thinking 有/無 の両方を backend として登録している</p>
 </span></span><span style="display:flex;"><span>                    :repeat_penalty <span style="color:#ae81ff">1.0</span>))
 </span></span></code></pre></div><p>そして Fast の方をデフォルトのバックエンドとして登録している</p>
 <div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-emacs-lisp" data-lang="emacs-lisp"><span style="display:flex;"><span>(setopt gptel-backend (gptel-get-backend <span style="color:#e6db74">&#34;Local Fast&#34;</span>))
-</span></span></code></pre></div><p>今は model として <code>gemma4-12b-long</code> を指定しています。
-というのも llama.cpp で同時に読み込むモデルを1つに制限しているので
-普段使いするのはこれに固定しようかなと。</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-emacs-lisp" data-lang="emacs-lisp"><span style="display:flex;"><span>(setopt gptel-model <span style="color:#e6db74">&#39;gemma4-12b-long</span>)
+</span></span></code></pre></div><p>今は model として <code>ling3.0-tiny</code> を指定しています。
+速いので一旦これにしてみて賢さを確認しようかなって</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-emacs-lisp" data-lang="emacs-lisp"><span style="display:flex;"><span>(setopt gptel-model <span style="color:#e6db74">&#39;ling3.0-tiny</span>)
 </span></span></code></pre></div><p>会話時には org-mode 形式になるようにしている</p>
 <div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-emacs-lisp" data-lang="emacs-lisp"><span style="display:flex;"><span>(setopt gptel-default-mode <span style="color:#e6db74">&#39;org-mode</span>)
 </span></span></code></pre></div><h2 id="関連パッケージ">関連パッケージ</h2>
@@ -3949,36 +3968,62 @@ Claude Code を使う部分のコードが多かったり
 </span></span></code></pre></div><p>そしてそれを <code>el-get-bundle</code> でインストールしている。</p>
 <div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-emacs-lisp" data-lang="emacs-lisp"><span style="display:flex;"><span>(el-get-bundle gptel-magit)
 </span></span></code></pre></div><h4 id="設定">設定</h4>
-<p>少し生成に時間がかかっても良いので
-ちょっとだけ重い <code>Gemma 4 12B</code> の長めのコンテキストのものを指定している。</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-emacs-lisp" data-lang="emacs-lisp"><span style="display:flex;"><span>(setopt gptel-magit-model <span style="color:#e6db74">&#39;gemma4-12b-long</span>)
+<p>ちょっと前までは少し生成に時間がかかっても良いという考えで
+ちょっとだけ重い <code>Gemma 4 12B</code> の長めのコンテキストのものを指定していたけど
+一旦試しに 40 tokens/sec は出る ling3.0-tiny に置き換えてみている</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-emacs-lisp" data-lang="emacs-lisp"><span style="display:flex;"><span>(setopt gptel-magit-model <span style="color:#e6db74">&#39;ling3.0-tiny</span>)
 </span></span></code></pre></div><p>magit が読み込まれた後に読み込まれれば良いので
 <code>with-eval-after-load</code> を使って magit の読み込みの後に
 <code>gptel-magit-install</code> を動かしている。</p>
-<p>そのタイミングでコミットメッセージ用のプロンプトも設定している。
-オリジナルのプロンプトを活かしつつ
-本文を日本語にするよう指示を与えている。</p>
 <div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-emacs-lisp" data-lang="emacs-lisp"><span style="display:flex;"><span>(with-eval-after-load <span style="color:#e6db74">&#39;magit</span>
-</span></span><span style="display:flex;"><span>  (gptel-magit-install)
-</span></span><span style="display:flex;"><span>  (setopt gptel-magit-commit-prompt
-</span></span><span style="display:flex;"><span>          (<span style="color:#a6e22e">concat</span>
-</span></span><span style="display:flex;"><span>           <span style="color:#e6db74">&#34;IMPORTANT LANGUAGE REQUIREMENTS:
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">- The subject line MUST be in English.
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">- The commit body MUST be in Japanese (日本語).
+</span></span><span style="display:flex;"><span>  (gptel-magit-install))
+</span></span></code></pre></div><p>またコミットメッセージ用のプロンプトも設定していて
+本文は日本語にするよう指示を与えている。</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-emacs-lisp" data-lang="emacs-lisp"><span style="display:flex;"><span>(setopt gptel-magit-commit-prompt
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;You are an expert Git commit message writer.
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">Write a concise Conventional Commit message based on the provided diff.
 </span></span></span><span style="display:flex;"><span><span style="color:#e6db74">
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">&#34;</span>
-</span></span><span style="display:flex;"><span>           gptel-magit-prompt-conventional-commits
-</span></span><span style="display:flex;"><span>           <span style="color:#e6db74">&#34;
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">SUBJECT:
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">- Write in English.
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">- Format: &lt;type&gt;(&lt;optional scope&gt;): &lt;description&gt;
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">- Allowed types: build, chore, ci, docs, feat, fix, perf, refactor, style, test.
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">- Use feat for new features and fix for bug fixes.
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">- Include a scope only when useful.
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">- Use the imperative mood.
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">- Capitalize the first word of the description.
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">- Aim for 60 characters or fewer.
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">- Do not end with punctuation.
 </span></span></span><span style="display:flex;"><span><span style="color:#e6db74">
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">Example of a valid commit message:
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">BODY:
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">- Write in natural, concise Japanese using plain style (常体).
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">- Separate the subject and body with a blank line.
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">- Explain the main changes and their purpose.
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">- Focus on meaningful changes rather than implementation details.
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">- Use bullet points for multiple distinct changes.
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">- Keep each bullet on a single line.
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">- Do not repeat the subject or invent information.
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">- Omit the body when the subject is sufficient.
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">EXAMPLES:
 </span></span></span><span style="display:flex;"><span><span style="color:#e6db74">
 </span></span></span><span style="display:flex;"><span><span style="color:#e6db74">fix: Prevent duplicate user registration
 </span></span></span><span style="display:flex;"><span><span style="color:#e6db74">
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">ユーザー登録時の重複チェックを追加した
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">同一メールアドレスでの登録を防止する
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">同一メールアドレスによる重複登録を防ぐため、登録時の重複チェックを追加した。
 </span></span></span><span style="display:flex;"><span><span style="color:#e6db74">
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">Return only the commit message.
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">Do not include explanations or Markdown code fences.&#34;</span>)))
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">feat: Support attachment search
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">- 添付ファイルを検索対象に追加。
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">- 検索結果にファイル名とリンクを表示。
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">- 本文を取得できない添付ファイルを回答生成の対象から除外。
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">refactor: Simplify user authentication
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">Return only the commit message without Markdown code fences.&#34;</span>)
+</span></span></code></pre></div><p>そして <code>gptel-magit--format-commit-message</code> の挙動がよろしくないので
+<code>advice</code> で override している</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-emacs-lisp" data-lang="emacs-lisp"><span style="display:flex;"><span>(with-eval-after-load <span style="color:#e6db74">&#39;gptel-magit</span>
+</span></span><span style="display:flex;"><span>  (advice-add <span style="color:#e6db74">&#39;gptel-magit--format-commit-message</span>
+</span></span><span style="display:flex;"><span>              :override <span style="color:#a6e22e">#&#39;identity</span>))
 </span></span></code></pre></div><h3 id="gptel-forge-prs">gptel-forge-prs</h3>
 <h4 id="概要">概要</h4>
 <p><a href="https://github.com/ArthurHeymans/gptel-forge-prs">gptel-forge-prs</a> は Forge を gptel で強化するやつ。
@@ -3996,8 +4041,9 @@ Claude Code を使う部分のコードが多かったり
 </span></span></code></pre></div><p>そしてそれを <code>el-get-bundle</code> でインストール</p>
 <div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-emacs-lisp" data-lang="emacs-lisp"><span style="display:flex;"><span>(el-get-bundle gptel-forge-prs)
 </span></span></code></pre></div><h4 id="設定">設定</h4>
-<p>こちらも生成は多少待てるので <code>Gemma 4 12B</code> のコンテキストが長いやつを指定している</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-emacs-lisp" data-lang="emacs-lisp"><span style="display:flex;"><span>(setopt gptel-forge-prs-model <span style="color:#e6db74">&#39;gemma4-12b-long</span>)
+<p>こちらも <code>gptel-magit</code> に合わせて <code>ling3.0-tiny</code> を設定している。
+ただ <code>Gemma 4 12B</code> の方が流石に賢いっぽいので戻すかも。</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-emacs-lisp" data-lang="emacs-lisp"><span style="display:flex;"><span>(setopt gptel-forge-prs-model <span style="color:#e6db74">&#39;ling3.0-tiny</span>)
 </span></span></code></pre></div><p>読み込みは forge が読み込まれてからにしたいので <code>with-eval-after-load</code> で読み込んでいる</p>
 <div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-emacs-lisp" data-lang="emacs-lisp"><span style="display:flex;"><span>(with-eval-after-load <span style="color:#e6db74">&#39;forge</span>
 </span></span><span style="display:flex;"><span>  (gptel-forge-prs-install))
@@ -6706,19 +6752,19 @@ Claude Code を使う部分のコードが多かったり
     <div style="left: -1000px; overflow: scroll; position: absolute; top: -1000px; border: none; box-sizing: content-box; height: 200px; margin: 0px; padding: 0px; width: 200px;">
       <div style="border: none; box-sizing: content-box; height: 200px; margin: 0px; padding: 0px; width: 200px;"></div>
     </div>
-    <script src="/.emacs.d/js/clipboard.min.js?1797688078"></script>
-    <script src="/.emacs.d/js/perfect-scrollbar.min.js?1797688078"></script>
-    <script src="/.emacs.d/js/perfect-scrollbar.jquery.min.js?1797688078"></script>
-    <script src="/.emacs.d/js/jquery.sticky.js?1797688078"></script>
-    <script src="/.emacs.d/js/featherlight.min.js?1797688078"></script>
-    <script src="/.emacs.d/js/highlight.pack.js?1797688078"></script>
+    <script src="/.emacs.d/js/clipboard.min.js?1797861892"></script>
+    <script src="/.emacs.d/js/perfect-scrollbar.min.js?1797861892"></script>
+    <script src="/.emacs.d/js/perfect-scrollbar.jquery.min.js?1797861892"></script>
+    <script src="/.emacs.d/js/jquery.sticky.js?1797861892"></script>
+    <script src="/.emacs.d/js/featherlight.min.js?1797861892"></script>
+    <script src="/.emacs.d/js/highlight.pack.js?1797861892"></script>
     <script>hljs.initHighlightingOnLoad();</script>
-    <script src="/.emacs.d/js/modernizr.custom-3.6.0.js?1797688078"></script>
-    <script src="/.emacs.d/js/learn.js?1797688078"></script>
-    <script src="/.emacs.d/js/hugo-learn.js?1797688078"></script>
+    <script src="/.emacs.d/js/modernizr.custom-3.6.0.js?1797861892"></script>
+    <script src="/.emacs.d/js/learn.js?1797861892"></script>
+    <script src="/.emacs.d/js/hugo-learn.js?1797861892"></script>
     
         
-            <script src="/.emacs.d/mermaid/mermaid.js?1797688078"></script>
+            <script src="/.emacs.d/mermaid/mermaid.js?1797861892"></script>
         
         <script>
             mermaid.initialize({ startOnLoad: true });
