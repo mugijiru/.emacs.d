@@ -105,13 +105,13 @@
 
 (setopt gptel-backend (gptel-get-backend "Local Fast"))
 
-(setopt gptel-model 'gemma4-12b-long)
+(setopt gptel-model 'ling3.0-tiny)
 
 (setopt gptel-default-mode 'org-mode)
 
 (el-get-bundle gptel-magit)
 
-(setopt gptel-magit-model 'gemma4-12b-long)
+(setopt gptel-magit-model 'ling3.0-tiny)
 
 (with-eval-after-load 'magit
   (gptel-magit-install)
@@ -137,7 +137,7 @@ Do not include explanations or Markdown code fences.")))
 
 (el-get-bundle gptel-forge-prs)
 
-(setopt gptel-forge-prs-model 'gemma4-12b-long)
+(setopt gptel-forge-prs-model 'ling3.0-tiny)
 
 (with-eval-after-load 'forge
   (gptel-forge-prs-install))
