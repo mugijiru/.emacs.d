@@ -271,6 +271,15 @@ refactor: Simplify user authentication
 Return only the commit message without Markdown code fences.")
 ```
 
+そして `gptel-magit--format-commit-message` の挙動がよろしくないので
+`advice` で override している
+
+```emacs-lisp
+(with-eval-after-load 'gptel-magit
+  (advice-add 'gptel-magit--format-commit-message
+              :override #'identity))
+```
+
 
 ### gptel-forge-prs {#gptel-forge-prs}
 

@@ -9272,6 +9272,15 @@ refactor: Simplify user authentication
 
 Return only the commit message without Markdown code fences.")
 #+end_src
+
+そして ~gptel-magit--format-commit-message~ の挙動がよろしくないので
+~advice~ で override している
+
+#+begin_src emacs-lisp :tangle inits/50-gptel.el
+(with-eval-after-load 'gptel-magit
+  (advice-add 'gptel-magit--format-commit-message
+              :override #'identity))
+#+end_src
 **** gptel-forge-prs
 ***** 概要
 [[https://github.com/ArthurHeymans/gptel-forge-prs][gptel-forge-prs]] は Forge を gptel で強化するやつ。
