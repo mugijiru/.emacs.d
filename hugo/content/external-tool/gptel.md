@@ -58,13 +58,33 @@ el-get 本体にもレシピはあるけどちょっと古そうなので自前�
      :input-cost 0
      :output-cost 0)
 
-    ;; 今使っている llama.cpp で動かせないのでコメントアウト
-    ;; (qwen3.8-27b
-    ;;  :description "高度な推論・夜間処理"
-    ;;  :context-window 8.192
-    ;;  :capabilities (tool-use)
-    ;;  :input-cost 0
-    ;;  :output-cost 0)
+    (qwen3.8-27b
+     :description "高度な推論・夜間処理"
+     :context-window 8.192
+     :capabilities (tool-use)
+     :input-cost 0
+     :output-cost 0)
+
+    (qwen4-35b-a3b
+     :description "高度な推論・夜間処理"
+     :context-window 8.192
+     :capabilities (tool-use)
+     :input-cost 0
+     :output-cost 0)
+
+    (ling3.0-tiny
+     :description "推論・エージェント"
+     :context-window 16.384
+     :capabilities (tool-use)
+     :input-cost 0
+     :output-cost 0)
+
+    (lfm2.5-8b-a1b
+     :description "エッジ端末・高速推論"
+     :context-window 8.192
+     :capabilities (tool-use)
+     :input-cost 0
+     :output-cost 0)
 
     (gpt-oss-20b
      :description "高度な推論・夜間処理"
@@ -131,12 +151,11 @@ Thinking 有/無 の両方を backend として登録している
 (setopt gptel-backend (gptel-get-backend "Local Fast"))
 ```
 
-今は model として `gemma4-12b-long` を指定しています。
-というのも llama.cpp で同時に読み込むモデルを1つに制限しているので
-普段使いするのはこれに固定しようかなと。
+今は model として `ling3.0-tiny` を指定しています。
+速いので一旦これにしてみて賢さを確認しようかなって
 
 ```emacs-lisp
-(setopt gptel-model 'gemma4-12b-long)
+(setopt gptel-model 'ling3.0-tiny)
 ```
 
 会話時には org-mode 形式になるようにしている
@@ -189,43 +208,67 @@ el-get のレシピは自前で用意している。
 
 #### 設定 {#設定}
 
-少し生成に時間がかかっても良いので
-ちょっとだけ重い `Gemma 4 12B` の長めのコンテキストのものを指定している。
+ちょっと前までは少し生成に時間がかかっても良いという考えで
+ちょっとだけ重い `Gemma 4 12B` の長めのコンテキストのものを指定していたけど
+一旦試しに 40 tokens/sec は出る ling3.0-tiny に置き換えてみている
 
 ```emacs-lisp
-(setopt gptel-magit-model 'gemma4-12b-long)
+(setopt gptel-magit-model 'ling3.0-tiny)
 ```
 
 magit が読み込まれた後に読み込まれれば良いので
 `with-eval-after-load` を使って magit の読み込みの後に
 `gptel-magit-install` を動かしている。
 
-そのタイミングでコミットメッセージ用のプロンプトも設定している。
-オリジナルのプロンプトを活かしつつ
-本文を日本語にするよう指示を与えている。
-
 ```emacs-lisp
 (with-eval-after-load 'magit
-  (gptel-magit-install)
-  (setopt gptel-magit-commit-prompt
-          (concat
-           "IMPORTANT LANGUAGE REQUIREMENTS:
-- The subject line MUST be in English.
-- The commit body MUST be in Japanese (日本語).
+  (gptel-magit-install))
+```
 
-"
-           gptel-magit-prompt-conventional-commits
-           "
+またコミットメッセージ用のプロンプトも設定していて
+本文は日本語にするよう指示を与えている。
 
-Example of a valid commit message:
+```emacs-lisp
+(setopt gptel-magit-commit-prompt
+        "You are an expert Git commit message writer.
+Write a concise Conventional Commit message based on the provided diff.
+
+SUBJECT:
+- Write in English.
+- Format: <type>(<optional scope>): <description>
+- Allowed types: build, chore, ci, docs, feat, fix, perf, refactor, style, test.
+- Use feat for new features and fix for bug fixes.
+- Include a scope only when useful.
+- Use the imperative mood.
+- Capitalize the first word of the description.
+- Aim for 60 characters or fewer.
+- Do not end with punctuation.
+
+BODY:
+- Write in natural, concise Japanese using plain style (常体).
+- Separate the subject and body with a blank line.
+- Explain the main changes and their purpose.
+- Focus on meaningful changes rather than implementation details.
+- Use bullet points for multiple distinct changes.
+- Keep each bullet on a single line.
+- Do not repeat the subject or invent information.
+- Omit the body when the subject is sufficient.
+
+EXAMPLES:
 
 fix: Prevent duplicate user registration
 
-ユーザー登録時の重複チェックを追加した
-同一メールアドレスでの登録を防止する
+同一メールアドレスによる重複登録を防ぐため、登録時の重複チェックを追加した。
 
-Return only the commit message.
-Do not include explanations or Markdown code fences.")))
+feat: Support attachment search
+
+- 添付ファイルを検索対象に追加。
+- 検索結果にファイル名とリンクを表示。
+- 本文を取得できない添付ファイルを回答生成の対象から除外。
+
+refactor: Simplify user authentication
+
+Return only the commit message without Markdown code fences.")
 ```
 
 
@@ -262,10 +305,11 @@ Do not include explanations or Markdown code fences.")))
 
 #### 設定 {#設定}
 
-こちらも生成は多少待てるので `Gemma 4 12B` のコンテキストが長いやつを指定している
+こちらも `gptel-magit` に合わせて `ling3.0-tiny` を設定している。
+ただ `Gemma 4 12B` の方が流石に賢いっぽいので戻すかも。
 
 ```emacs-lisp
-(setopt gptel-forge-prs-model 'gemma4-12b-long)
+(setopt gptel-forge-prs-model 'ling3.0-tiny)
 ```
 
 読み込みは forge が読み込まれてからにしたいので `with-eval-after-load` で読み込んでいる
