@@ -114,26 +114,52 @@
 (setopt gptel-magit-model 'ling3.0-tiny)
 
 (with-eval-after-load 'magit
-  (gptel-magit-install)
-  (setopt gptel-magit-commit-prompt
-          (concat
-           "IMPORTANT LANGUAGE REQUIREMENTS:
-- The subject line MUST be in English.
-- The commit body MUST be in Japanese (日本語).
+  (gptel-magit-install))
 
-"
-           gptel-magit-prompt-conventional-commits
-           "
+(setopt gptel-magit-commit-prompt
+        "You are an expert Git commit message writer.
+Write a concise Conventional Commit message based on the provided diff.
 
-Example of a valid commit message:
+SUBJECT:
+- Write in English.
+- Format: <type>(<optional scope>): <description>
+- Allowed types: build, chore, ci, docs, feat, fix, perf, refactor, style, test.
+- Use feat for new features and fix for bug fixes.
+- Include a scope only when useful.
+- Use the imperative mood.
+- Capitalize the first word of the description.
+- Aim for 60 characters or fewer.
+- Do not end with punctuation.
+
+BODY:
+- Write in natural, concise Japanese using plain style (常体).
+- Separate the subject and body with a blank line.
+- Explain the main changes and their purpose.
+- Focus on meaningful changes rather than implementation details.
+- Use bullet points for multiple distinct changes.
+- Keep each bullet on a single line.
+- Do not repeat the subject or invent information.
+- Omit the body when the subject is sufficient.
+
+EXAMPLES:
 
 fix: Prevent duplicate user registration
 
-ユーザー登録時の重複チェックを追加した
-同一メールアドレスでの登録を防止する
+同一メールアドレスによる重複登録を防ぐため、登録時の重複チェックを追加した。
 
-Return only the commit message.
-Do not include explanations or Markdown code fences.")))
+feat: Support attachment search
+
+- 添付ファイルを検索対象に追加。
+- 検索結果にファイル名とリンクを表示。
+- 本文を取得できない添付ファイルを回答生成の対象から除外。
+
+refactor: Simplify user authentication
+
+Return only the commit message without Markdown code fences.")
+
+(with-eval-after-load 'gptel-magit
+  (advice-add 'gptel-magit--format-commit-message
+              :override #'identity))
 
 (el-get-bundle gptel-forge-prs)
 
