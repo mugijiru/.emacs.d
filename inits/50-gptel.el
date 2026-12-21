@@ -22,13 +22,33 @@
      :input-cost 0
      :output-cost 0)
 
-    ;; 今使っている llama.cpp で動かせないのでコメントアウト
-    ;; (qwen3.8-27b
-    ;;  :description "高度な推論・夜間処理"
-    ;;  :context-window 8.192
-    ;;  :capabilities (tool-use)
-    ;;  :input-cost 0
-    ;;  :output-cost 0)
+    (qwen3.8-27b
+     :description "高度な推論・夜間処理"
+     :context-window 8.192
+     :capabilities (tool-use)
+     :input-cost 0
+     :output-cost 0)
+
+    (qwen4-35b-a3b
+     :description "高度な推論・夜間処理"
+     :context-window 8.192
+     :capabilities (tool-use)
+     :input-cost 0
+     :output-cost 0)
+
+    (ling3.0-tiny
+     :description "推論・エージェント"
+     :context-window 16.384
+     :capabilities (tool-use)
+     :input-cost 0
+     :output-cost 0)
+
+    (lfm2.5-8b-a1b
+     :description "エッジ端末・高速推論"
+     :context-window 8.192
+     :capabilities (tool-use)
+     :input-cost 0
+     :output-cost 0)
 
     (gpt-oss-20b
      :description "高度な推論・夜間処理"
