@@ -1406,6 +1406,7 @@ key-chord に全部置き換えできるかもしれない。
 ** Google 連携
 :PROPERTIES:
 :EXPORT_FILE_NAME: google-integration
+:ID:       44ef57fc-e575-4b9f-9c2c-25cc970e06bd
 :END:
 *** 概要
 Google と連携するパッケージとして [[id:ce8bc262-0fd2-4a0f-aa19-da7ad3f15894][google-this]] と [[id:0416ccf6-f302-4713-8465-6bed9c38b839][google-translate]] を入れているが、
@@ -8927,10 +8928,10 @@ https://github.com/emacsorphanage/git-messenger#key-bindings
 :PROPERTIES:
 :ID:       43cb9a0e-c2f0-46a4-815d-52cce507c033
 :END:
-いつも通り el-get でインストール
+straight.el でインストールしている
 
 #+begin_src emacs-lisp :tangle inits/20-google-this.el
-(el-get-bundle google-this)
+(straight-use-package 'google-this)
 #+end_src
 
 で、本来の使い方だとこのあとに
@@ -8944,9 +8945,8 @@ https://github.com/emacsorphanage/git-messenger#key-bindings
 自分はそのデフォルトキーバインドを使う気がないので有効化はしてない。
 
 *** キーバインド
-キーバインドは Hydra で設定しているが、
-[[*google-translate][google-translate]] と統合したので
-[[*Google 連携][キーバインド > Google 連携]] に記載している。
+キーバインドは keymap-popup で設定しているが、
+[[id:0416ccf6-f302-4713-8465-6bed9c38b839][google-translate]] と統合したので [[id:44ef57fc-e575-4b9f-9c2c-25cc970e06bd][キーバインド > Google 連携]] に記載している。
 
 ** google-translate
 :PROPERTIES:
