@@ -1,4 +1,4 @@
-(el-get-bundle emacs-w3m)
+(straight-use-package 'emacs-w3m)
 
 (defun w3m-filter-rurema (url)
   (goto-char (point-min))
