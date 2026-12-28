@@ -31,24 +31,30 @@ el-get 用のレシピを自前で用意している
 
 ## チーム登録 {#チーム登録}
 
-とりあえず2つのチームにログインできるように設定している
+まずチーム登録用のコマンドを wrap する関数を用意している。
+これは auth source に token, cookie が登録されているかチェックして
+なければ登録処理を行わなようになっている。
 
 ```emacs-lisp
-(slack-register-team
- :name "my-slack"
- :token (auth-source-pick-first-password  :host "my-slack" :user "me")
- :cookie (auth-source-pick-first-password :host "my-slack" :user "me^cookie")
- :full-and-display-names t
- :mark-as-read-immediately nil
- :subscibed-channels '("general" "random" "develop" "emacs-update" "emacs-hugo-build"))
+(defun my/slack-register-team (host subscribed-channels)
+  (let ((token (auth-source-pick-first-password  :host host :user "me"))
+        (cookie (auth-source-pick-first-password :host host :user "me^cookie")))
+    (if (and token cookie)
+        (slack-register-team
+         :name host
+         :token token
+         :cookie cookie
+         :full-and-display-names t
+         :mark-as-read-immediately nil
+         :subscibed-channels subscribed-channels)
+      (message "Slack token or cookie not found for host: %s" host))))
+```
 
-(slack-register-team
- :name "twok"
- :token (auth-source-pick-first-password  :host "twok-slack" :user "me")
- :cookie (auth-source-pick-first-password :host "twok-slack" :user "me^cookie")
- :full-and-display-names t
- :mark-as-read-immediately nil
- :subscibed-channels '("lobby" "tech" "tokyo" "okinawa" "healthcare"))
+そしてとりあえず2つのチームにログインできるように設定している
+
+```emacs-lisp
+(my/slack-register-team "my-slack" '("general" "random" "develop" "emacs-update" "emacs-hugo-build"))
+(my/slack-register-team "twok-slack" '("lobby" "tech" "tokyo" "okinawa" "healthcare"))
 ```
 
 
