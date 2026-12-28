@@ -111,7 +111,7 @@
 
 (el-get-bundle gptel-magit)
 
-(setopt gptel-magit-model 'ling3.0-tiny)
+(setopt gptel-magit-model 'gemma4-12b-long)
 
 (with-eval-after-load 'magit
   (gptel-magit-install))
@@ -163,7 +163,7 @@ Return only the commit message without Markdown code fences.")
 
 (el-get-bundle gptel-forge-prs)
 
-(setopt gptel-forge-prs-model 'ling3.0-tiny)
+(setopt gptel-forge-prs-model 'gemma4-12b-long)
 
 (with-eval-after-load 'forge
   (gptel-forge-prs-install))
