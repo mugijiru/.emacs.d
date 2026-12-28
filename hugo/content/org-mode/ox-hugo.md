@@ -8,10 +8,11 @@ weight = 12
 
 [ox-hugo](https://ox-hugo.scripter.co/) は org-mode から Hugo 用に md ファイルを出力できる便利なやつ。
 
-設定にもよるけど、1つのorgファイルに全部の記事を書いておいてツリー毎に md ファイルが生成される、というのがデフォルトの動きなので
+設定にもよるけど、1つのorgファイルに全部の記事を書いておいて
+ツリー毎に md ファイルが生成される、というのがデフォルトの動きなので
 1ファイルに詰めておくとファイルが分散しないで済んで良い。
 
-なお、この [麦汁's Emacs Config]({{< relref "#top" >}}) も親サイトである [麦汁三昧](https://mugijiru.github.io/.emacs.d/) も
+なお、この [麦汁's Emacs Config]({{< relref "init.md#top" >}}) も親サイトである [麦汁三昧](https://mugijiru.github.io/.emacs.d/) も
 ox-hugo を用いて構築している
 
 
@@ -53,6 +54,35 @@ with-eval-after-load を使って、ox が読まれてから require するよ�
 ```
 
 
-## その他 {#その他}
+## リンク処理の上書き {#リンク処理の上書き}
 
-デフォルト設定でいい感じに使えているので特に設定変更は加えていない。
+うまくリンクを処理できず md ファイルを出力できないので
+`org-hugo-link--heading-anchor-maybe` を上書きする形で対応している
+
+```emacs-lisp
+(defun my/org-hugo-fix-id-link (orig-fn link info)
+  (let ((anchor (funcall orig-fn link info)))
+    (if (and (stringp anchor)
+             (string-prefix-p "#" anchor))
+        (let ((marker
+               (org-id-find
+                (org-element-property :path link) t)))
+          (or
+           (when marker
+             (org-with-point-at marker
+               (org-with-wide-buffer
+                (let* ((subtree
+                        (org-hugo--get-valid-subtree))
+                       (file-name
+                        (when subtree
+                          (org-element-property
+                           :EXPORT_FILE_NAME subtree))))
+                  (when file-name
+                    (concat file-name anchor))))))
+           anchor))
+      anchor)))
+
+(with-eval-after-load 'ox-hugo
+  (advice-add 'org-hugo-link--heading-anchor-maybe
+              :around #'my/org-hugo-fix-id-link))
+```
