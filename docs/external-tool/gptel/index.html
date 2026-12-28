@@ -12,20 +12,20 @@
     <title>gptel :: 麦汁&#39;s Emacs Config</title>
 
     
-    <link href="/.emacs.d/css/nucleus.css?1798441781" rel="stylesheet">
-    <link href="/.emacs.d/css/fontawesome-all.min.css?1798441781" rel="stylesheet">
-    <link href="/.emacs.d/css/hybrid.css?1798441781" rel="stylesheet">
-    <link href="/.emacs.d/css/featherlight.min.css?1798441781" rel="stylesheet">
-    <link href="/.emacs.d/css/perfect-scrollbar.min.css?1798441781" rel="stylesheet">
-    <link href="/.emacs.d/css/auto-complete.css?1798441781" rel="stylesheet">
-    <link href="/.emacs.d/css/atom-one-dark-reasonable.css?1798441781" rel="stylesheet">
-    <link href="/.emacs.d/css/theme.css?1798441781" rel="stylesheet">
-    <link href="/.emacs.d/css/tabs.css?1798441781" rel="stylesheet">
-    <link href="/.emacs.d/css/hugo-theme.css?1798441781" rel="stylesheet">
+    <link href="/.emacs.d/css/nucleus.css?1798442520" rel="stylesheet">
+    <link href="/.emacs.d/css/fontawesome-all.min.css?1798442520" rel="stylesheet">
+    <link href="/.emacs.d/css/hybrid.css?1798442520" rel="stylesheet">
+    <link href="/.emacs.d/css/featherlight.min.css?1798442520" rel="stylesheet">
+    <link href="/.emacs.d/css/perfect-scrollbar.min.css?1798442520" rel="stylesheet">
+    <link href="/.emacs.d/css/auto-complete.css?1798442520" rel="stylesheet">
+    <link href="/.emacs.d/css/atom-one-dark-reasonable.css?1798442520" rel="stylesheet">
+    <link href="/.emacs.d/css/theme.css?1798442520" rel="stylesheet">
+    <link href="/.emacs.d/css/tabs.css?1798442520" rel="stylesheet">
+    <link href="/.emacs.d/css/hugo-theme.css?1798442520" rel="stylesheet">
     
     
 
-    <script src="/.emacs.d/js/jquery-3.3.1.min.js?1798441781"></script>
+    <script src="/.emacs.d/js/jquery-3.3.1.min.js?1798442520"></script>
 
     <style>
       :root #header + #content > #left > #rlblock_left{
@@ -65,14 +65,14 @@
     <span data-search-clear=""><i class="fas fa-times"></i></span>
 </div>
 
-<script type="text/javascript" src="/.emacs.d/js/lunr.min.js?1798441781"></script>
-<script type="text/javascript" src="/.emacs.d/js/auto-complete.js?1798441781"></script>
+<script type="text/javascript" src="/.emacs.d/js/lunr.min.js?1798442520"></script>
+<script type="text/javascript" src="/.emacs.d/js/auto-complete.js?1798442520"></script>
 <script type="text/javascript">
     
         var baseurl = "https:\/\/mugijiru.github.io\/.emacs.d\/";
     
 </script>
-<script type="text/javascript" src="/.emacs.d/js/search.js?1798441781"></script>
+<script type="text/javascript" src="/.emacs.d/js/search.js?1798442520"></script>
 
     
   </div>
@@ -3969,9 +3969,10 @@ Claude Code を使う部分のコードが多かったり
 <div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-emacs-lisp" data-lang="emacs-lisp"><span style="display:flex;"><span>(el-get-bundle gptel-magit)
 </span></span></code></pre></div><h4 id="設定">設定</h4>
 <p>ちょっと前までは少し生成に時間がかかっても良いという考えで
-ちょっとだけ重い <code>Gemma 4 12B</code> の長めのコンテキストのものを指定していたけど
-一旦試しに 40 tokens/sec は出る ling3.0-tiny に置き換えてみている</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-emacs-lisp" data-lang="emacs-lisp"><span style="display:flex;"><span>(setopt gptel-magit-model <span style="color:#e6db74">&#39;ling3.0-tiny</span>)
+ちょっとだけ重い <code>Gemma 4 12B</code> の長めのコンテキストのものを指定している。
+他にもいくつか試したが
+速度とメモリ使用量、生成テキストの精度的にこいつが一番バランスが良いと判断した。</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-emacs-lisp" data-lang="emacs-lisp"><span style="display:flex;"><span>(setopt gptel-magit-model <span style="color:#e6db74">&#39;gemma4-12b-long</span>)
 </span></span></code></pre></div><p>magit が読み込まれた後に読み込まれれば良いので
 <code>with-eval-after-load</code> を使って magit の読み込みの後に
 <code>gptel-magit-install</code> を動かしている。</p>
@@ -4041,9 +4042,9 @@ Claude Code を使う部分のコードが多かったり
 </span></span></code></pre></div><p>そしてそれを <code>el-get-bundle</code> でインストール</p>
 <div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-emacs-lisp" data-lang="emacs-lisp"><span style="display:flex;"><span>(el-get-bundle gptel-forge-prs)
 </span></span></code></pre></div><h4 id="設定">設定</h4>
-<p>こちらも <code>gptel-magit</code> に合わせて <code>ling3.0-tiny</code> を設定している。
-ただ <code>Gemma 4 12B</code> の方が流石に賢いっぽいので戻すかも。</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-emacs-lisp" data-lang="emacs-lisp"><span style="display:flex;"><span>(setopt gptel-forge-prs-model <span style="color:#e6db74">&#39;ling3.0-tiny</span>)
+<p>こちらも <code>gptel-magit</code> に合わせて <code>Gemma 4 12B</code> を設定している。
+コンテキストは長めに確保しているやつを llama.cpp には読み込ませている</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-emacs-lisp" data-lang="emacs-lisp"><span style="display:flex;"><span>(setopt gptel-forge-prs-model <span style="color:#e6db74">&#39;gemma4-12b-long</span>)
 </span></span></code></pre></div><p>読み込みは forge が読み込まれてからにしたいので <code>with-eval-after-load</code> で読み込んでいる</p>
 <div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-emacs-lisp" data-lang="emacs-lisp"><span style="display:flex;"><span>(with-eval-after-load <span style="color:#e6db74">&#39;forge</span>
 </span></span><span style="display:flex;"><span>  (gptel-forge-prs-install))
@@ -6752,19 +6753,19 @@ Claude Code を使う部分のコードが多かったり
     <div style="left: -1000px; overflow: scroll; position: absolute; top: -1000px; border: none; box-sizing: content-box; height: 200px; margin: 0px; padding: 0px; width: 200px;">
       <div style="border: none; box-sizing: content-box; height: 200px; margin: 0px; padding: 0px; width: 200px;"></div>
     </div>
-    <script src="/.emacs.d/js/clipboard.min.js?1798441781"></script>
-    <script src="/.emacs.d/js/perfect-scrollbar.min.js?1798441781"></script>
-    <script src="/.emacs.d/js/perfect-scrollbar.jquery.min.js?1798441781"></script>
-    <script src="/.emacs.d/js/jquery.sticky.js?1798441781"></script>
-    <script src="/.emacs.d/js/featherlight.min.js?1798441781"></script>
-    <script src="/.emacs.d/js/highlight.pack.js?1798441781"></script>
+    <script src="/.emacs.d/js/clipboard.min.js?1798442520"></script>
+    <script src="/.emacs.d/js/perfect-scrollbar.min.js?1798442520"></script>
+    <script src="/.emacs.d/js/perfect-scrollbar.jquery.min.js?1798442520"></script>
+    <script src="/.emacs.d/js/jquery.sticky.js?1798442520"></script>
+    <script src="/.emacs.d/js/featherlight.min.js?1798442520"></script>
+    <script src="/.emacs.d/js/highlight.pack.js?1798442520"></script>
     <script>hljs.initHighlightingOnLoad();</script>
-    <script src="/.emacs.d/js/modernizr.custom-3.6.0.js?1798441781"></script>
-    <script src="/.emacs.d/js/learn.js?1798441781"></script>
-    <script src="/.emacs.d/js/hugo-learn.js?1798441781"></script>
+    <script src="/.emacs.d/js/modernizr.custom-3.6.0.js?1798442520"></script>
+    <script src="/.emacs.d/js/learn.js?1798442520"></script>
+    <script src="/.emacs.d/js/hugo-learn.js?1798442520"></script>
     
         
-            <script src="/.emacs.d/mermaid/mermaid.js?1798441781"></script>
+            <script src="/.emacs.d/mermaid/mermaid.js?1798442520"></script>
         
         <script>
             mermaid.initialize({ startOnLoad: true });
