@@ -209,11 +209,12 @@ el-get のレシピは自前で用意している。
 #### 設定 {#設定}
 
 ちょっと前までは少し生成に時間がかかっても良いという考えで
-ちょっとだけ重い `Gemma 4 12B` の長めのコンテキストのものを指定していたけど
-一旦試しに 40 tokens/sec は出る ling3.0-tiny に置き換えてみている
+ちょっとだけ重い `Gemma 4 12B` の長めのコンテキストのものを指定している。
+他にもいくつか試したが
+速度とメモリ使用量、生成テキストの精度的にこいつが一番バランスが良いと判断した。
 
 ```emacs-lisp
-(setopt gptel-magit-model 'ling3.0-tiny)
+(setopt gptel-magit-model 'gemma4-12b-long)
 ```
 
 magit が読み込まれた後に読み込まれれば良いので
@@ -314,11 +315,11 @@ Return only the commit message without Markdown code fences.")
 
 #### 設定 {#設定}
 
-こちらも `gptel-magit` に合わせて `ling3.0-tiny` を設定している。
-ただ `Gemma 4 12B` の方が流石に賢いっぽいので戻すかも。
+こちらも `gptel-magit` に合わせて `Gemma 4 12B` を設定している。
+コンテキストは長めに確保しているやつを llama.cpp には読み込ませている
 
 ```emacs-lisp
-(setopt gptel-forge-prs-model 'ling3.0-tiny)
+(setopt gptel-forge-prs-model 'gemma4-12b-long)
 ```
 
 読み込みは forge が読み込まれてからにしたいので `with-eval-after-load` で読み込んでいる
