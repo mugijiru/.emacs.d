@@ -10,10 +10,10 @@ draft = false
 
 ## インストール {#インストール}
 
-いつも通り el-get でインストール
+straight.el でインストールしている
 
 ```emacs-lisp
-(el-get-bundle google-this)
+(straight-use-package 'google-this)
 ```
 
 で、本来の使い方だとこのあとに
@@ -22,11 +22,12 @@ draft = false
 (google-this-mode 1)
 ```
 
-とやって有効化することになるがそれをしても google-this のデフォルトキーバインドが設定されるぐらいで自分はそのデフォルトキーバインドを使う気がないので有効化はしてない。
+とやって有効化することになるが
+それをしても google-this のデフォルトキーバインドが設定されるぐらいで
+自分はそのデフォルトキーバインドを使う気がないので有効化はしてない。
 
 
 ## キーバインド {#キーバインド}
 
-キーバインドは Hydra で設定しているが、
-[google-translate]({{< relref "google-translate" >}}) と統合したので
-[キーバインド > Google 連携]({{< relref "google-integration" >}}) に記載している。
+キーバインドは keymap-popup で設定しているが、
+[google-translate]({{< relref "google-translate" >}}) と統合したので [キーバインド &gt; Google 連携]({{< relref "google-integration" >}}) に記載している。

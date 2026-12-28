@@ -281,8 +281,6 @@
                     "101b1e29ec4f4609b29a17877990f95993452188")
         (git-gutter-fringe :checksum
                            "648cb5b57faec55711803cdc9434e55a733c3eba")
-        (google-this :checksum
-                     "abdcb565503844e2146de42ab5ba898e90a2bb09")
         (haml-mode :checksum
                    "3bb4a96535eb5c81dbe6a43bfa8d67a778d449c0")
         (handlebars-mode :checksum

@@ -1,1 +1,1 @@
-(el-get-bundle google-this)
+(straight-use-package 'google-this)

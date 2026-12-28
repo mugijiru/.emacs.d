@@ -17,7 +17,8 @@ tree-sitter
 .local
 games
 eln-cache
-straight
+/straight/*
+!/straight/versions/
 
 # auto generated files
 .authinfo.gpg
