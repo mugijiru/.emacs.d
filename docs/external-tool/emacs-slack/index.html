@@ -12,20 +12,20 @@
     <title>Slack :: 麦汁&#39;s Emacs Config</title>
 
     
-    <link href="/.emacs.d/css/nucleus.css?1797861892" rel="stylesheet">
-    <link href="/.emacs.d/css/fontawesome-all.min.css?1797861892" rel="stylesheet">
-    <link href="/.emacs.d/css/hybrid.css?1797861892" rel="stylesheet">
-    <link href="/.emacs.d/css/featherlight.min.css?1797861892" rel="stylesheet">
-    <link href="/.emacs.d/css/perfect-scrollbar.min.css?1797861892" rel="stylesheet">
-    <link href="/.emacs.d/css/auto-complete.css?1797861892" rel="stylesheet">
-    <link href="/.emacs.d/css/atom-one-dark-reasonable.css?1797861892" rel="stylesheet">
-    <link href="/.emacs.d/css/theme.css?1797861892" rel="stylesheet">
-    <link href="/.emacs.d/css/tabs.css?1797861892" rel="stylesheet">
-    <link href="/.emacs.d/css/hugo-theme.css?1797861892" rel="stylesheet">
+    <link href="/.emacs.d/css/nucleus.css?1798441781" rel="stylesheet">
+    <link href="/.emacs.d/css/fontawesome-all.min.css?1798441781" rel="stylesheet">
+    <link href="/.emacs.d/css/hybrid.css?1798441781" rel="stylesheet">
+    <link href="/.emacs.d/css/featherlight.min.css?1798441781" rel="stylesheet">
+    <link href="/.emacs.d/css/perfect-scrollbar.min.css?1798441781" rel="stylesheet">
+    <link href="/.emacs.d/css/auto-complete.css?1798441781" rel="stylesheet">
+    <link href="/.emacs.d/css/atom-one-dark-reasonable.css?1798441781" rel="stylesheet">
+    <link href="/.emacs.d/css/theme.css?1798441781" rel="stylesheet">
+    <link href="/.emacs.d/css/tabs.css?1798441781" rel="stylesheet">
+    <link href="/.emacs.d/css/hugo-theme.css?1798441781" rel="stylesheet">
     
     
 
-    <script src="/.emacs.d/js/jquery-3.3.1.min.js?1797861892"></script>
+    <script src="/.emacs.d/js/jquery-3.3.1.min.js?1798441781"></script>
 
     <style>
       :root #header + #content > #left > #rlblock_left{
@@ -65,14 +65,14 @@
     <span data-search-clear=""><i class="fas fa-times"></i></span>
 </div>
 
-<script type="text/javascript" src="/.emacs.d/js/lunr.min.js?1797861892"></script>
-<script type="text/javascript" src="/.emacs.d/js/auto-complete.js?1797861892"></script>
+<script type="text/javascript" src="/.emacs.d/js/lunr.min.js?1798441781"></script>
+<script type="text/javascript" src="/.emacs.d/js/auto-complete.js?1798441781"></script>
 <script type="text/javascript">
     
         var baseurl = "https:\/\/mugijiru.github.io\/.emacs.d\/";
     
 </script>
-<script type="text/javascript" src="/.emacs.d/js/search.js?1797861892"></script>
+<script type="text/javascript" src="/.emacs.d/js/search.js?1798441781"></script>
 
     
   </div>
@@ -3827,22 +3827,24 @@
 </span></span></code></pre></div><p>そして <code>el-get-bundle</code> でインストールしている</p>
 <div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-emacs-lisp" data-lang="emacs-lisp"><span style="display:flex;"><span>(el-get-bundle emacs-slack)
 </span></span></code></pre></div><h2 id="チーム登録">チーム登録</h2>
-<p>とりあえず2つのチームにログインできるように設定している</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-emacs-lisp" data-lang="emacs-lisp"><span style="display:flex;"><span>(slack-register-team
-</span></span><span style="display:flex;"><span> :name <span style="color:#e6db74">&#34;my-slack&#34;</span>
-</span></span><span style="display:flex;"><span> :token (auth-source-pick-first-password  :host <span style="color:#e6db74">&#34;my-slack&#34;</span> :user <span style="color:#e6db74">&#34;me&#34;</span>)
-</span></span><span style="display:flex;"><span> :cookie (auth-source-pick-first-password :host <span style="color:#e6db74">&#34;my-slack&#34;</span> :user <span style="color:#e6db74">&#34;me^cookie&#34;</span>)
-</span></span><span style="display:flex;"><span> :full-and-display-names <span style="color:#66d9ef">t</span>
-</span></span><span style="display:flex;"><span> :mark-as-read-immediately <span style="color:#66d9ef">nil</span>
-</span></span><span style="display:flex;"><span> :subscibed-channels <span style="color:#f92672">&#39;</span>(<span style="color:#e6db74">&#34;general&#34;</span> <span style="color:#e6db74">&#34;random&#34;</span> <span style="color:#e6db74">&#34;develop&#34;</span> <span style="color:#e6db74">&#34;emacs-update&#34;</span> <span style="color:#e6db74">&#34;emacs-hugo-build&#34;</span>))
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>(slack-register-team
-</span></span><span style="display:flex;"><span> :name <span style="color:#e6db74">&#34;twok&#34;</span>
-</span></span><span style="display:flex;"><span> :token (auth-source-pick-first-password  :host <span style="color:#e6db74">&#34;twok-slack&#34;</span> :user <span style="color:#e6db74">&#34;me&#34;</span>)
-</span></span><span style="display:flex;"><span> :cookie (auth-source-pick-first-password :host <span style="color:#e6db74">&#34;twok-slack&#34;</span> :user <span style="color:#e6db74">&#34;me^cookie&#34;</span>)
-</span></span><span style="display:flex;"><span> :full-and-display-names <span style="color:#66d9ef">t</span>
-</span></span><span style="display:flex;"><span> :mark-as-read-immediately <span style="color:#66d9ef">nil</span>
-</span></span><span style="display:flex;"><span> :subscibed-channels <span style="color:#f92672">&#39;</span>(<span style="color:#e6db74">&#34;lobby&#34;</span> <span style="color:#e6db74">&#34;tech&#34;</span> <span style="color:#e6db74">&#34;tokyo&#34;</span> <span style="color:#e6db74">&#34;okinawa&#34;</span> <span style="color:#e6db74">&#34;healthcare&#34;</span>))
+<p>まずチーム登録用のコマンドを wrap する関数を用意している。
+これは auth source に token, cookie が登録されているかチェックして
+なければ登録処理を行わなようになっている。</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-emacs-lisp" data-lang="emacs-lisp"><span style="display:flex;"><span>(defun my/slack-register-team (host subscribed-channels)
+</span></span><span style="display:flex;"><span>  (let ((token (auth-source-pick-first-password  :host host :user <span style="color:#e6db74">&#34;me&#34;</span>))
+</span></span><span style="display:flex;"><span>        (cookie (auth-source-pick-first-password :host host :user <span style="color:#e6db74">&#34;me^cookie&#34;</span>)))
+</span></span><span style="display:flex;"><span>    (if (and token cookie)
+</span></span><span style="display:flex;"><span>        (slack-register-team
+</span></span><span style="display:flex;"><span>         :name host
+</span></span><span style="display:flex;"><span>         :token token
+</span></span><span style="display:flex;"><span>         :cookie cookie
+</span></span><span style="display:flex;"><span>         :full-and-display-names <span style="color:#66d9ef">t</span>
+</span></span><span style="display:flex;"><span>         :mark-as-read-immediately <span style="color:#66d9ef">nil</span>
+</span></span><span style="display:flex;"><span>         :subscibed-channels subscribed-channels)
+</span></span><span style="display:flex;"><span>      (<span style="color:#a6e22e">message</span> <span style="color:#e6db74">&#34;Slack token or cookie not found for host: %s&#34;</span> host))))
+</span></span></code></pre></div><p>そしてとりあえず2つのチームにログインできるように設定している</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-emacs-lisp" data-lang="emacs-lisp"><span style="display:flex;"><span>(my/slack-register-team <span style="color:#e6db74">&#34;my-slack&#34;</span> <span style="color:#f92672">&#39;</span>(<span style="color:#e6db74">&#34;general&#34;</span> <span style="color:#e6db74">&#34;random&#34;</span> <span style="color:#e6db74">&#34;develop&#34;</span> <span style="color:#e6db74">&#34;emacs-update&#34;</span> <span style="color:#e6db74">&#34;emacs-hugo-build&#34;</span>))
+</span></span><span style="display:flex;"><span>(my/slack-register-team <span style="color:#e6db74">&#34;twok-slack&#34;</span> <span style="color:#f92672">&#39;</span>(<span style="color:#e6db74">&#34;lobby&#34;</span> <span style="color:#e6db74">&#34;tech&#34;</span> <span style="color:#e6db74">&#34;tokyo&#34;</span> <span style="color:#e6db74">&#34;okinawa&#34;</span> <span style="color:#e6db74">&#34;healthcare&#34;</span>))
 </span></span></code></pre></div><h2 id="キーバインド">キーバインド</h2>
 <p>とりあえず一部の有用そうなコマンドを設定して様子見。
 というかコマンド何があるかよく分かってないけどね。</p>
@@ -6568,19 +6570,19 @@
     <div style="left: -1000px; overflow: scroll; position: absolute; top: -1000px; border: none; box-sizing: content-box; height: 200px; margin: 0px; padding: 0px; width: 200px;">
       <div style="border: none; box-sizing: content-box; height: 200px; margin: 0px; padding: 0px; width: 200px;"></div>
     </div>
-    <script src="/.emacs.d/js/clipboard.min.js?1797861892"></script>
-    <script src="/.emacs.d/js/perfect-scrollbar.min.js?1797861892"></script>
-    <script src="/.emacs.d/js/perfect-scrollbar.jquery.min.js?1797861892"></script>
-    <script src="/.emacs.d/js/jquery.sticky.js?1797861892"></script>
-    <script src="/.emacs.d/js/featherlight.min.js?1797861892"></script>
-    <script src="/.emacs.d/js/highlight.pack.js?1797861892"></script>
+    <script src="/.emacs.d/js/clipboard.min.js?1798441781"></script>
+    <script src="/.emacs.d/js/perfect-scrollbar.min.js?1798441781"></script>
+    <script src="/.emacs.d/js/perfect-scrollbar.jquery.min.js?1798441781"></script>
+    <script src="/.emacs.d/js/jquery.sticky.js?1798441781"></script>
+    <script src="/.emacs.d/js/featherlight.min.js?1798441781"></script>
+    <script src="/.emacs.d/js/highlight.pack.js?1798441781"></script>
     <script>hljs.initHighlightingOnLoad();</script>
-    <script src="/.emacs.d/js/modernizr.custom-3.6.0.js?1797861892"></script>
-    <script src="/.emacs.d/js/learn.js?1797861892"></script>
-    <script src="/.emacs.d/js/hugo-learn.js?1797861892"></script>
+    <script src="/.emacs.d/js/modernizr.custom-3.6.0.js?1798441781"></script>
+    <script src="/.emacs.d/js/learn.js?1798441781"></script>
+    <script src="/.emacs.d/js/hugo-learn.js?1798441781"></script>
     
         
-            <script src="/.emacs.d/mermaid/mermaid.js?1797861892"></script>
+            <script src="/.emacs.d/mermaid/mermaid.js?1798441781"></script>
         
         <script>
             mermaid.initialize({ startOnLoad: true });
