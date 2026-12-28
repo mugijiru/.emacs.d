@@ -1,20 +1,20 @@
 (el-get-bundle emacs-slack)
 
-(slack-register-team
- :name "my-slack"
- :token (auth-source-pick-first-password  :host "my-slack" :user "me")
- :cookie (auth-source-pick-first-password :host "my-slack" :user "me^cookie")
- :full-and-display-names t
- :mark-as-read-immediately nil
- :subscibed-channels '("general" "random" "develop" "emacs-update" "emacs-hugo-build"))
+(defun my/slack-register-team (host subscribed-channels)
+  (let ((token (auth-source-pick-first-password  :host host :user "me"))
+        (cookie (auth-source-pick-first-password :host host :user "me^cookie")))
+    (if (and token cookie)
+        (slack-register-team
+         :name host
+         :token token
+         :cookie cookie
+         :full-and-display-names t
+         :mark-as-read-immediately nil
+         :subscibed-channels subscribed-channels)
+      (message "Slack token or cookie not found for host: %s" host))))
 
-(slack-register-team
- :name "twok"
- :token (auth-source-pick-first-password  :host "twok-slack" :user "me")
- :cookie (auth-source-pick-first-password :host "twok-slack" :user "me^cookie")
- :full-and-display-names t
- :mark-as-read-immediately nil
- :subscibed-channels '("lobby" "tech" "tokyo" "okinawa" "healthcare"))
+(my/slack-register-team "my-slack" '("general" "random" "develop" "emacs-update" "emacs-hugo-build"))
+(my/slack-register-team "twok-slack" '("lobby" "tech" "tokyo" "okinawa" "healthcare"))
 
 (my/keymap-popup-define kp/slack-message-buffer-mode
   :description "Slack Message"
