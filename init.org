@@ -216,6 +216,34 @@ el-get と el-get-lock を使った関数を用意している
         (package-sym (intern package)))
     (cadr (alist-get package-sym versions))))
 #+end_src
+** straight.el
+:PROPERTIES:
+:EXPORT_FILE_NAME: straight
+:END:
+*** 概要
+[[https://github.com/radian-software/straight.el][straight.el]] は Emacs のパッケージマネージャの1つでロック機構が特徴のやつ、だったはず。
+少なくとも僕はそれを目当てに導入しようとしている。
+*** Bootstrap
+とりあえず bootstrap のコードを入れている。
+unless のコードがちょっとこわいから今度適当に手を入れるか。
+
+#+begin_src emacs-lisp :tangle init-straight.el
+(defvar bootstrap-version)
+(let ((bootstrap-file
+       (expand-file-name
+        "straight/repos/straight.el/bootstrap.el"
+        (or (bound-and-true-p straight-base-dir)
+            user-emacs-directory)))
+      (bootstrap-version 7))
+  (unless (file-exists-p bootstrap-file)
+    (with-current-buffer
+        (url-retrieve-synchronously
+         "https://raw.githubusercontent.com/radian-software/straight.el/develop/install.el"
+         'silent 'inhibit-cookies)
+      (goto-char (point-max))
+      (eval-print-last-sexp)))
+  (load bootstrap-file nil 'nomessage))
+#+end_src
 * 基本設定
   :PROPERTIES:
   :EXPORT_HUGO_SECTION: basics
