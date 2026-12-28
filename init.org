@@ -3565,6 +3565,7 @@ el-get の keymap-popup はここで定義してしまっている。
   "e" ((kp/toggle-description "Emojify" 'emojify-mode) emojify-mode)
   "B" ((kp/toggle-description "Blamer" 'blamer-mode) blamer-mode)
   "L" ((kp/toggle-description "Line Number" 'display-line-numbers-mode) display-line-numbers-mode)
+  "l" ((kp/toggle-description "Fold long line" (lambda () (not truncate-lines))) toggle-truncate-lines)
   "M" ((kp/toggle-description "Minimap" 'minimap-mode) minimap-mode)
 
   :group "Mode Line"
