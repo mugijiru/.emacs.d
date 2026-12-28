@@ -8657,10 +8657,10 @@ w3m という和製のテキストブラウザを Emacs 上で使うためのパ
 :PROPERTIES:
 :ID:       7d4a6c89-00a9-42db-8745-a1654014b230
 :END:
-emacs-w3m は el-get で入れられるので以下のようにして入れている
+emacs-w3m は straight.el で入れている
 
 #+begin_src emacs-lisp :tangle inits/70-w3m.el
-(el-get-bundle emacs-w3m)
+(straight-use-package 'emacs-w3m)
 #+end_src
 *** フィルタ
 emacs-w3m には w3m-filter という機能がある。
