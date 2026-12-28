@@ -8,8 +8,9 @@
 #+HUGO_LEVEL_OFFSET: 1
 
 * Top
-  :PROPERTIES:
-  :END:
+:PROPERTIES:
+:ID:       d6d3283a-9158-4a3e-9eb5-2c7519a64b2e
+:END:
 
 ** 麦汁's Emacs Config
    :PROPERTIES:
@@ -12258,7 +12259,7 @@ hook でそれらを設定し直すようにしている
 ツリー毎に md ファイルが生成される、というのがデフォルトの動きなので
 1ファイルに詰めておくとファイルが分散しないで済んで良い。
 
-なお、この [[*Top][麦汁's Emacs Config]] も親サイトである [[https://mugijiru.github.io/.emacs.d/][麦汁三昧]] も
+なお、この [[id:d6d3283a-9158-4a3e-9eb5-2c7519a64b2e][麦汁's Emacs Config]] も親サイトである [[https://mugijiru.github.io/.emacs.d/][麦汁三昧]] も
 ox-hugo を用いて構築している
 
 *** インストール・読み込み
@@ -12300,10 +12301,37 @@ with-eval-after-load を使って、ox が読まれてから require するよ�
   (require 'ox-hugo))
 #+end_src
 
-*** その他
-デフォルト設定でいい感じに使えているので
-特に設定変更は加えていない。
+*** リンク処理の上書き
+うまくリンクを処理できず md ファイルを出力できないので
+~org-hugo-link--heading-anchor-maybe~ を上書きする形で対応している
 
+#+begin_src emacs-lisp :tangle inits/61-ox-hugo.el
+(defun my/org-hugo-fix-id-link (orig-fn link info)
+  (let ((anchor (funcall orig-fn link info)))
+    (if (and (stringp anchor)
+             (string-prefix-p "#" anchor))
+        (let ((marker
+               (org-id-find
+                (org-element-property :path link) t)))
+          (or
+           (when marker
+             (org-with-point-at marker
+               (org-with-wide-buffer
+                (let* ((subtree
+                        (org-hugo--get-valid-subtree))
+                       (file-name
+                        (when subtree
+                          (org-element-property
+                           :EXPORT_FILE_NAME subtree))))
+                  (when file-name
+                    (concat file-name anchor))))))
+           anchor))
+      anchor)))
+
+(with-eval-after-load 'ox-hugo
+  (advice-add 'org-hugo-link--heading-anchor-maybe
+              :around #'my/org-hugo-fix-id-link))
+#+end_src
 ** org-roam
 :PROPERTIES:
 :EXPORT_FILE_NAME: org-roam
