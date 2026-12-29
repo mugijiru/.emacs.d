@@ -92,3 +92,17 @@
           (straight-rebuild-package (symbol-name package))
           (message "Updated package %s to hash %s" package latest-hash))
       (message "Could not update package %s: no latest hash found." package))))
+
+(defun my/straight-update-list ()
+  "List all packages in the lockfile that have updates available."
+  (let ((lockfile (my/straight-read-lockfile))
+        (updates '()))
+    (dolist (entry lockfile)
+      (let* ((package (intern (car entry)))
+             (installed-hash (cdr entry))
+             (latest-hash (my/straight-get-package-latest-hash package)))
+        (my/straight-verbose-print (format "Checking package: %s, installed hash: %s, latest hash: %s\n" package installed-hash latest-hash))
+        (when (and installed-hash latest-hash
+                   (not (string-equal installed-hash latest-hash)))
+          (push package updates))))
+    updates))
