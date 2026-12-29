@@ -78,3 +78,7 @@
         (not (string-equal installed-hash latest-hash))
       (my/straight-verbose-print (format "Could not determine update status for package: %s\n" package))
       nil)))
+
+(defun my/straight-read-lockfile ()
+  "Read the straight.el lockfile and return a list of packages with their checksums."
+  (straight--lockfile-read (concat (straight--versions-file) "/default.el")))
