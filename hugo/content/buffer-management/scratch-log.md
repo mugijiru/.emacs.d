@@ -7,32 +7,27 @@ draft = false
 
 [scratch-log](https://github.com/mori-dev/scratch-log) は、Emacs でちょっとした Emacs Lisp なんかを試し書きする時に使う `*scratch*` バッファを永続化してくれるパッケージ。
 
-自分なんかは Emacs Lisp だけでなくちょっとメモを置いといたりもするので勝手に永続化してくれるこいつにはとてもお世話になっている。
+自分なんかは Emacs Lisp だけでなくちょっとメモを置いといたりもするので
+勝手に永続化してくれるこいつにはとてもお世話になっている。
 
-GitHub の README には作者のブログへのリンクしかないしそのブログは消えてるので一番まともに解説しているのは <http://emacs.rubikitch.com/scratch-log/> だと思う。
+GitHub の README には作者のブログへのリンクしかないし
+そのブログは消えてるので
+一番まともに解説しているのは <http://emacs.rubikitch.com/scratch-log/> だと思う。
 
 
 ## インストール {#インストール}
 
-el-get のレシピを自前で用意して
+`straight.el` でインストールしている。
 
 ```emacs-lisp
-(:name scratch-log
-       :type github
-       :description "emacs の scratch バッファのログを取ります."
-       :pkgname "mori-dev/scratch-log")
-```
-
-`el-get-bundle` で入れるだけ。
-
-```emacs-lisp
-(el-get-bundle scratch-log)
+(straight-use-package 'scratch-log)
 ```
 
 
 ## 有効化 {#有効化}
 
-どうも明示的に require しないといけないっぽくて、そうしている。ちょっと本当にそうなのか検証したい気はする。
+どうも明示的に require しないといけないっぽくて、そうしている。
+ちょっと本当にそうなのか検証したい気はする。
 
 ```emacs-lisp
 (require 'scratch-log)

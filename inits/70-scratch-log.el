@@ -1,3 +1,3 @@
-(el-get-bundle scratch-log)
+(straight-use-package 'scratch-log)
 
 (require 'scratch-log)

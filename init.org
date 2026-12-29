@@ -1073,39 +1073,25 @@ Mac と Pure GTK 環境で有効化している。
     一番まともに解説しているのは http://emacs.rubikitch.com/scratch-log/ だと思う。
 
 *** インストール
-    :PROPERTIES:
-    :ID:       ee7551d5-b37d-4358-8621-fcc414a0a3d7
-    :END:
+~straight.el~ でインストールしている。
 
-    el-get のレシピを自前で用意して
-
-    #+begin_src emacs-lisp :tangle recipes/scratch-log.rcp
-(:name scratch-log
-       :type github
-       :description "emacs の scratch バッファのログを取ります."
-       :pkgname "mori-dev/scratch-log")
-    #+end_src
-
-    ~el-get-bundle~ で入れるだけ。
-
-    #+begin_src emacs-lisp :tangle inits/70-scratch-log.el
-(el-get-bundle scratch-log)
-    #+end_src
+#+begin_src emacs-lisp :tangle inits/70-scratch-log.el
+(straight-use-package 'scratch-log)
+#+end_src
 *** 有効化
-    :PROPERTIES:
-    :ID:       94843413-2b9c-4c7c-81d5-40ab2a2470e9
-    :END:
-    どうも明示的に require しないといけないっぽくて、そうしている。
-    ちょっと本当にそうなのか検証したい気はする。
+:PROPERTIES:
+:ID:       94843413-2b9c-4c7c-81d5-40ab2a2470e9
+:END:
+どうも明示的に require しないといけないっぽくて、そうしている。
+ちょっと本当にそうなのか検証したい気はする。
 
-    #+begin_src emacs-lisp :tangle inits/70-scratch-log.el
+#+begin_src emacs-lisp :tangle inits/70-scratch-log.el
 (require 'scratch-log)
-    #+end_src
+#+end_src
 *** 類似品など
-
-    - [[https://github.com/Fanael/persistent-scratch][persistent-scratch]] :: これも scratch を永続化させるやつ。カスタマイズ性はこっちがありそう
-    - [[https://github.com/EricCrosson/unkillable-scratch][unkillable-scratch]] :: scratch バッファを kill させないやつ。同じような機能が scratch-log にもある
-    - [[https://github.com/kentaro/auto-save-buffers-enhanced][auto-save-buffers-enhanced]] :: 自動保存機能がメインだけど scratch を自動保存する機能もある
+- [[https://github.com/Fanael/persistent-scratch][persistent-scratch]] :: これも scratch を永続化させるやつ。カスタマイズ性はこっちがありそう
+- [[https://github.com/EricCrosson/unkillable-scratch][unkillable-scratch]] :: scratch バッファを kill させないやつ。同じような機能が scratch-log にもある
+- [[https://github.com/kentaro/auto-save-buffers-enhanced][auto-save-buffers-enhanced]] :: 自動保存機能がメインだけど scratch を自動保存する機能もある
 ** tempbuf
    :PROPERTIES:
    :EXPORT_FILE_NAME: tempbuf
