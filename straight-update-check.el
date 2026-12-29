@@ -59,3 +59,13 @@
           (if (and (> (string-width result) 0) (not (string-prefix-p "hostname contains invalid characters" result)))
               (substring result 0 40)
             nil)))))
+
+(defun my/straight-get-package-installed-hash (package)
+  "Get the installed commit hash for PACKAGE."
+  (let* ((lockfile (my/straight-read-lockfile))
+         (package-entry (assoc (symbol-name package) lockfile))
+         (hash (cdr package-entry)))
+    (if hash
+        hash
+      (my/straight-verbose-print (format "Package %s not found in lockfile.\n" package))
+      nil)))
