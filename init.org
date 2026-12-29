@@ -5062,12 +5062,25 @@ Emacs に標準で入ってるので require するだけで有効にできる
 (el-get-bundle yascroll)
 #+end_src
 *** 設定
+まず標準のスクロールバーを非表示にしている。
+どちらも有効だと二重表示になるので
+
+#+begin_src emacs-lisp :tangle inits/70-yascroll.el
+(setopt scroll-bar-mode nil)
+#+end_src
+
+そして全体で ~yascroll-bar-mode~ が有効になるよう調整。
+
 #+begin_src emacs-lisp :tangle inits/70-yascroll.el
 (setopt global-yascroll-bar-mode t)
 #+end_src
 
-これで大体いい感じに表示されるので便利。
-たまに表示されなくなることもあるが、まあそこまで重要なやつでもないのであまり気にしていない
+またスクロールが発生する時は常に表示されていて欲しいので
+delay_to_hide は nil に設定している
+
+#+begin_src emacs-lisp :tangle inits/70-yascroll.el
+(setopt yascroll:delay-to-hide nil)
+#+end_src
 ** zoom
 :PROPERTIES:
 :EXPORT_FILE_NAME: zoom
