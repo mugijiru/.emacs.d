@@ -5056,10 +5056,10 @@ Emacs に標準で入ってるので require するだけで有効にできる
 :PROPERTIES:
 :ID:       6181571d-4b9c-43c9-b539-f736e6c9e8d2
 :END:
-いつも通り el-get でインストールしている
+straight.el でインストールしている
 
 #+begin_src emacs-lisp :tangle inits/70-yascroll.el
-(el-get-bundle yascroll)
+(straight-use-package 'yascroll)
 #+end_src
 *** 設定
 まず標準のスクロールバーを非表示にしている。

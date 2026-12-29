@@ -18,10 +18,10 @@ draft = false
 
 ## インストール {#インストール}
 
-いつも通り el-get でインストールしている
+straight.el でインストールしている
 
 ```emacs-lisp
-(el-get-bundle yascroll)
+(straight-use-package 'yascroll)
 ```
 
 

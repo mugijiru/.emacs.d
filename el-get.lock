@@ -334,7 +334,6 @@
                      "c4629bb44e54eb24fa3cd8b99779d7cb8f14d868")
         (yaml-mode :checksum
                    "93dba98c050e9abfc623ec66aa499dbbb46b2fe1")
-        (yascroll :checksum "b6d7c792a01411401a34ca61c82ebfb4d9fc1d04")
         (yasnippet :checksum
                    "c1e6ff23e9af16b856c88dfaab9d3ad7b746ad37")
         (zoom-window :checksum
