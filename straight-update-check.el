@@ -69,3 +69,12 @@
         hash
       (my/straight-verbose-print (format "Package %s not found in lockfile.\n" package))
       nil)))
+
+(defun my/straight-package-has-updates-p (package)
+  "Check if PACKAGE has updates available."
+  (let* ((installed-hash (my/straight-get-package-installed-hash package))
+         (latest-hash (my/straight-get-package-latest-hash package)))
+    (if (and installed-hash latest-hash)
+        (not (string-equal installed-hash latest-hash))
+      (my/straight-verbose-print (format "Could not determine update status for package: %s\n" package))
+      nil)))
