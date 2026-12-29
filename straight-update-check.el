@@ -12,3 +12,19 @@
         (cdr recipe)
       (my/straight-verbose-print (format "No recipe found for package: %s\n" package))
       nil)))
+
+(defun my/straight-get-recipe-url (package)
+  "Get the URL for PACKAGE from its recipe."
+  (let* ((recipe (my/straight-get-recipe package))
+         (type (plist-get recipe :type))
+         (host (plist-get recipe :host))
+         (repo (plist-get recipe :repo)))
+    (cond
+     ((eq type 'git)
+      (cond
+       ((eq host 'github)
+        (format "https://github.com/%s.git" repo))
+       (t
+        (my/straight-verbose-print (format "Unsupported host: %s for package: %s\n" host package)))))
+     (t
+      (my/straight-verbose-print (format "Unsupported recipe type: %s for package: %s\n" type package))))))
