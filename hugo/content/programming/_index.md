@@ -15,9 +15,6 @@ markdown-mode とか yaml-mode なんかはプログラム言語ではないけ�
 [emacs-lisp]({{< relref "emacs-lisp" >}})
 : Emacs Lisp を書くための設定
 
-[Ember.js]({{< relref "ember-js" >}})
-: Web フロントエンド MVC フレームワークである Ember.js 用の設定を書いている
-
 [es6]({{< relref "es6" >}})
 : ES2015 以降の JS に関する設定。es6 としているのは過去の経緯のため。
 

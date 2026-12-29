@@ -5644,7 +5644,6 @@ markdown-mode とか yaml-mode なんかはプログラム言語ではないけ�
 
 - [[id:d8faf854-ed24-464d-b670-b76346fed6b4][Docker]] :: Docker の管理や Dockerfile を書くための設定
 - [[id:0d552f94-9a0e-4120-a8b1-b24f6abf8e9b][emacs-lisp]] :: Emacs Lisp を書くための設定
-- [[id:e3a76e2e-d7dc-46e2-93c2-b71c40302264][Ember.js]] :: Web フロントエンド MVC フレームワークである Ember.js 用の設定を書いている
 - [[id:f921d94b-9be1-4065-a767-2cc3d2cf8c01][es6]] :: ES2015 以降の JS に関する設定。es6 としているのは過去の経緯のため。
 - [[id:c001bbc2-e937-4296-9791-cedb1b3b16fe][flycheck]] :: Flycheck の設定について書いている
 - [[id:440a4c36-ff17-463e-9693-585d333b8cc9][gnuplot-mode]] :: グラフ作成ソフト gnuplot を使うための設定
@@ -5884,73 +5883,6 @@ Eask 関係のパッケージは el-get には登録されていないので自�
 #+end_src
 
 けどうまく動いてないんだよなあ。まあどこかで調整する。
-** Ember.js
-:PROPERTIES:
-:EXPORT_FILE_NAME: ember-js
-:ID:       e3a76e2e-d7dc-46e2-93c2-b71c40302264
-:END:
-
-*** 概要
-
-Ember.js 用の Emacs の拡張としては
-~ember-mode~ と ~handlebars-mode~ が存在する
-
-*** ember-mode                                                       :unused:
-:PROPERTIES:
-:ID:       7e532810-f4de-41db-8fc8-36bfcdeef036
-:END:
-
-[[https://github.com/madnificent/ember-mode][ember-mode]] は
-Ember.js アプリケーションのファイルナビゲーションや生成を行ってくれるモード。
-実は麦汁さんは使えてない。
-
-インストールするだけではダメで、
-ember-mode を明示的に起動しないといけない。
-
-そのためには dir-locals を使うとか
-projectile なんかがやってるように
-フォルダ構成から判定させるみたいなことが必要そう。だるい。
-
-というわけで死蔵中。
-
-ついでにいうとキーバインドもだるい系なので
-使う時は Hydra を用意した方が良さそう
-
-インストールは GitHub からできるが
-el-get.lock を用いたバージョン更新確認スクリプトのため
-レシピを追加している
-
-#+begin_src emacs-lisp :tangle recipes/ember-mode.rcp
-(:name ember-mode
-       :website "https://github.com/madnificent/ember-mode"
-       :description "Ember-mode speeds up navigation in EmberJS projects."
-       :type github
-       :branch "master"
-       :pkgname "madnificent/ember-mode")
-#+end_src
-
-このレシピを用意した上で以下でインストール
-
-#+begin_src emacs-lisp :tangle inits/40-ember.el
-(el-get-bundle ember-mode)
-#+end_src
-
-*** handlebars-mode                                             :improvement:
-:PROPERTIES:
-:ID:       f8e85a67-83c4-4189-a3dd-92d48eb849fb
-:END:
-
-[[https://github.com/danielevans/handlebars-mode][handlebars-mode]] は Ember.js のテンプレートエンジンとして採用されている
-Handlebars を書くためのモード。
-
-syntax highlight と、いくつかの編集機能を備えている。
-が、今のところ麦汁さんは syntax highlight しか使えてない。
-
-編集コマンドは keymap-popup で使えるようにしてあげれば良さそう
-
-#+begin_src emacs-lisp :tangle inits/40-ember.el
-(el-get-bundle handlebars-mode)
-#+end_src
 ** es6
 :PROPERTIES:
 :EXPORT_FILE_NAME: es6
