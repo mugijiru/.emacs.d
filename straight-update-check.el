@@ -1,0 +1,116 @@
+(defvar my/straight-verbose nil
+  "If non-nil, print verbose messages during straight.el operations.")
+
+(defun my/straight-verbose-print (message)
+  (if my/straight-verbose
+      (princ message)))
+
+(defun my/straight-get-recipe (package)
+  "Get the recipe for PACKAGE from straight.el."
+  (let ((recipe (straight-recipes-retrieve package)))
+    (if recipe
+        (cdr recipe)
+      (my/straight-verbose-print (format "No recipe found for package: %s\n" package))
+      nil)))
+
+(defun my/straight-get-recipe-url (package)
+  "Get the URL for PACKAGE from its recipe."
+  (let* ((recipe (my/straight-get-recipe package))
+         (type (plist-get recipe :type))
+         (host (plist-get recipe :host))
+         (repo (plist-get recipe :repo)))
+    (cond
+     ((eq type 'git)
+      (cond
+       ((eq host 'github)
+        (format "https://github.com/%s.git" repo))
+       (t
+        (my/straight-verbose-print (format "Unsupported host: %s for package: %s\n" host package)))))
+     (t
+      (my/straight-verbose-print (format "Unsupported recipe type: %s for package: %s\n" type package))))))
+
+(defun my/straight-package-branch (package)
+  "Get the branch for PACKAGE from its recipe."
+  (let* ((recipe (my/straight-get-recipe package))
+         (branch (plist-get recipe :branch)))
+    (if branch
+        branch
+      (let ((url (my/straight-get-recipe-url package)))
+        (if url
+            (let* ((grep-regexp-prefix "refs/")
+                   (grep-options (list "-e" (concat grep-regexp-prefix "heads/main")))
+                   (command-list (append (list "git" "ls-remote" url "|" "grep") grep-options))
+                   (command (mapconcat #'shell-quote-argument command-list " "))
+                   (result (shell-command-to-string command)))
+              (if (> (string-width result) 0)
+                  "main"
+                "master")))))))
+
+(defun my/straight-get-package-latest-hash (package)
+  "Get the latest commit hash for PACKAGE from its repository."
+  (let ((url (my/straight-get-recipe-url package)))
+    (if url
+        (let* ((branch (my/straight-package-branch package))
+               (grep-regexp-prefix "refs/")
+               (grep-options (list "-e" (concat grep-regexp-prefix "heads/" branch)))
+               (command-list (append (list "git" "ls-remote" url "|" "grep") grep-options))
+               (command (mapconcat #'shell-quote-argument command-list " "))
+               (result (shell-command-to-string command)))
+          (if (and (> (string-width result) 0) (not (string-prefix-p "hostname contains invalid characters" result)))
+              (substring result 0 40)
+            nil)))))
+
+(defun my/straight-get-package-installed-hash (package)
+  "Get the installed commit hash for PACKAGE."
+  (let* ((lockfile (my/straight-read-lockfile))
+         (package-entry (assoc (symbol-name package) lockfile))
+         (hash (cdr package-entry)))
+    (if hash
+        hash
+      (my/straight-verbose-print (format "Package %s not found in lockfile.\n" package))
+      nil)))
+
+(defun my/straight-package-has-updates-p (package)
+  "Check if PACKAGE has updates available."
+  (let* ((installed-hash (my/straight-get-package-installed-hash package))
+         (latest-hash (my/straight-get-package-latest-hash package)))
+    (if (and installed-hash latest-hash)
+        (not (string-equal installed-hash latest-hash))
+      (my/straight-verbose-print (format "Could not determine update status for package: %s\n" package))
+      nil)))
+
+(defun my/straight-read-lockfile ()
+  "Read the straight.el lockfile and return a list of packages with their checksums."
+  (straight--lockfile-read (concat (straight--versions-file) "/default.el")))
+
+(defun my/straight-update-package (package)
+  "Update PACKAGE to the latest version."
+  (let ((latest-hash (my/straight-get-package-latest-hash package)))
+    (if latest-hash
+        (progn
+          (straight-pull-package package)
+          (straight-rebuild-package (symbol-name package))
+          (message "Updated package %s to hash %s" package latest-hash))
+      (message "Could not update package %s: no latest hash found." package))))
+
+(defun my/straight-update-list ()
+  "List all packages in the lockfile that have updates available."
+  (let ((lockfile (my/straight-read-lockfile))
+        (updates '()))
+    (dolist (entry lockfile)
+      (let* ((package (intern (car entry)))
+             (installed-hash (cdr entry))
+             (latest-hash (my/straight-get-package-latest-hash package)))
+        (my/straight-verbose-print (format "Checking package: %s, installed hash: %s, latest hash: %s\n" package installed-hash latest-hash))
+        (when (and installed-hash latest-hash
+                   (not (string-equal installed-hash latest-hash)))
+          (push package updates))))
+    updates))
+
+(defun my/straight-print-updates ()
+  "Print a list of packages that have updates available."
+  (let ((updates (my/straight-update-list)))
+    (if updates
+        (progn
+          (dolist (pkg updates)
+            (message "%s" pkg))))))
