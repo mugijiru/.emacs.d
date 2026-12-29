@@ -14,18 +14,11 @@ draft = false
 
 ## インストール/設定 {#インストール-設定}
 
-el-get のレシピは自前で用意している
+straight.el を使ってインストールしている
 
 ```emacs-lisp
-(:name zoom
-       :type github
-       :description "Fixed and automatic balanced window layout."
-       :pkgname "cyrus-and/zoom"
-       :minimum-emacs-version (24 4))
+(straight-use-package 'zoom)
 ```
-
-そして leaf を使って el-get で入れている
-GitHub から直接取得するように設定している。
 
 設定は最低限で
 
@@ -38,10 +31,6 @@ GitHub から直接取得するように設定している。
 という設定をしている。
 
 ```emacs-lisp
-(leaf zoom
-  :url "https://github.com/cyrus-and/zoom"
-  :el-get cyrus-and/zoom
-  :custom
-  (zoom-mode . nil)
-  (zoom-size . '(0.618 . 0.618)))
+(setopt 'zoom-mode t)
+(setopt 'zoom-size '(0.618 . 0.618))
 ```

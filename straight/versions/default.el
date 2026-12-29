@@ -7,5 +7,6 @@
  ("nongnu-elpa" . "ef1c3678c780ec10b97bdbd3c51a0b39c95888b3")
  ("scratch-log" . "1168f7f16d36ca0f4ddf2bb98881f8db62cc5dc0")
  ("straight.el" . "3f727df3870d99e2a383a50393a3b1f9a76e86bc")
- ("yascroll" . "b6d7c792a01411401a34ca61c82ebfb4d9fc1d04"))
+ ("yascroll" . "b6d7c792a01411401a34ca61c82ebfb4d9fc1d04")
+ ("zoom" . "5e524d98c7f2b4dd6ed41d95573b29b263632eb2"))
 :epsilon
