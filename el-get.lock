@@ -217,8 +217,6 @@
                       "ede7b2121f176ab543ce6b73fd96e3eafd6d1505")
         (dumb-jump :checksum
                    "899181fedb73c08e88fc95aee8804265e714c756")
-        (ember-mode :checksum
-                    "38145ad189000c58860594c05523e42bacb3d246")
         (emacs-hide-mode-line :checksum
                               "2325a2caf51b0978569add201b3e84815b5b7973")
         (highlight-indent-guides :checksum
@@ -279,8 +277,6 @@
                            "648cb5b57faec55711803cdc9434e55a733c3eba")
         (haml-mode :checksum
                    "3bb4a96535eb5c81dbe6a43bfa8d67a778d449c0")
-        (handlebars-mode :checksum
-                         "81f6b73fea8f397807781a1b51568397af21a6ef")
         (ht :checksum "1c49aad1c820c86f7ee35bf9fff8429502f60fef")
         (hydra :checksum "59a2a45a35027948476d1d7751b0f0215b1e61aa")
         (inf-ruby :checksum "274398a24288a7db430a656b580ffbf889ca02aa")
