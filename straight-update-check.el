@@ -106,3 +106,11 @@
                    (not (string-equal installed-hash latest-hash)))
           (push package updates))))
     updates))
+
+(defun my/straight-print-updates ()
+  "Print a list of packages that have updates available."
+  (let ((updates (my/straight-update-list)))
+    (if updates
+        (progn
+          (dolist (pkg updates)
+            (message "%s" pkg))))))
