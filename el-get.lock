@@ -223,8 +223,6 @@
                               "2325a2caf51b0978569add201b3e84815b5b7973")
         (highlight-indent-guides :checksum
                                  "08a0859d4af2d0ce95be2a1e9aa5d1fd5ac42792")
-        (scratch-log :checksum
-                     "1168f7f16d36ca0f4ddf2bb98881f8db62cc5dc0")
         (vue-mode :checksum "4853d97ea8d7b2fab7d331d3a8aad18d02b792ad")
         (mmm-mode :checksum "b1f5c7dbdc405e6e10d9ddd99a43a6b2ad61b176")
         (ssass-mode :checksum

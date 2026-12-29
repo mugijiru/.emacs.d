@@ -5,6 +5,7 @@
  ("gnu-elpa-mirror" . "1649f4e714ddee15e1fa6224ca7cb2b6ea5469d6")
  ("melpa" . "e60a9632cbe23e1f8d1f52599aaf7369ab115de0")
  ("nongnu-elpa" . "ef1c3678c780ec10b97bdbd3c51a0b39c95888b3")
+ ("scratch-log" . "1168f7f16d36ca0f4ddf2bb98881f8db62cc5dc0")
  ("straight.el" . "3f727df3870d99e2a383a50393a3b1f9a76e86bc")
  ("yascroll" . "b6d7c792a01411401a34ca61c82ebfb4d9fc1d04"))
 :epsilon
