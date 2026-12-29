@@ -28,3 +28,20 @@
         (my/straight-verbose-print (format "Unsupported host: %s for package: %s\n" host package)))))
      (t
       (my/straight-verbose-print (format "Unsupported recipe type: %s for package: %s\n" type package))))))
+
+(defun my/straight-package-branch (package)
+  "Get the branch for PACKAGE from its recipe."
+  (let* ((recipe (my/straight-get-recipe package))
+         (branch (plist-get recipe :branch)))
+    (if branch
+        branch
+      (let ((url (my/straight-get-recipe-url package)))
+        (if url
+            (let* ((grep-regexp-prefix "refs/")
+                   (grep-options (list "-e" (concat grep-regexp-prefix "heads/main")))
+                   (command-list (append (list "git" "ls-remote" url "|" "grep") grep-options))
+                   (command (mapconcat #'shell-quote-argument command-list " "))
+                   (result (shell-command-to-string command)))
+              (if (> (string-width result) 0)
+                  "main"
+                "master")))))))
