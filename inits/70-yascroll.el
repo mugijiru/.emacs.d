@@ -1,4 +1,4 @@
-(el-get-bundle yascroll)
+(straight-use-package 'yascroll)
 
 (setopt scroll-bar-mode nil)
 
