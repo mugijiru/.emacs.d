@@ -5100,8 +5100,8 @@ straight.el を使ってインストールしている
 という設定をしている。
 
 #+begin_src emacs-lisp :tangle inits/90-zoom.el
-(setopt 'zoom-mode t)
-(setopt 'zoom-size '(0.618 . 0.618))
+(setopt zoom-mode t)
+(setopt zoom-size '(0.618 . 0.618))
 #+end_src
 
 ** zoom-window
