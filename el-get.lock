@@ -239,7 +239,7 @@
         (calfw :checksum "24fa167af96a6e677aea7c6b9385f669b550ee2f")
         (closql :checksum "5e34a2300e149cefcba65cd683ca4294b57cdae6")
         (company-mode :checksum
-                      "a230bd64e2d78d98e5d0ddf9930cf8fbba39c8da")
+                      "0329db148ed3a6c80dee7b5f0c63adffaa72ed58")
         (counsel-projectile :checksum
                             "283352a5bd6d7df9f69974000323123845f894bb")
         (dash :checksum "d746dd9edcb67a108818beb0cdc78dc1cb466832")
