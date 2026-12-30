@@ -62,7 +62,7 @@
                      "284a5e6df7d700082f96eac83a6cab9c2677dfa3")
         (emacs-oauth2-auto :checksum
                            "1f046222a51a1650f48895437996c8f83940bc31")
-        (docker :checksum "5c2f3ab6c95a7570c34847868f44d85e1f595930")
+        (docker :checksum "6922c532463e3c6f74d141453c03daecbff9dceb")
         (emacs-aio :checksum
                    "a20c99aafef021b77b0a00735659142d4cf49682")
         (bundler :checksum "43efb6be4ed118b06d787ce7fbcffd68a31732a7")
