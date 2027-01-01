@@ -135,8 +135,6 @@
         (keypression :checksum
                      "1d64772099c604e56f3ffc2f6f8c789bd035a793")
         (noflet :checksum "7ae84dc3257637af7334101456dafe1759c6b68a")
-        (emacs-kibela :checksum
-                      "a2ccf65950075cb9943eb115ce8f0679505e3296")
         (which-key :checksum
                    "38d4308d1143b61e4004b6e7a940686784e51500")
         (company-quickhelp :checksum
