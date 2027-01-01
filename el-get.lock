@@ -3,7 +3,7 @@
         (websocket :checksum
                    "7fb3686dd02aed5bd52bc847ef26a4346f149456")
         (emacs-slack :checksum
-                     "c99e848c1ebd8bade86e6e87a43b6130e0a011a5")
+                     "791b37192608d001cc53a7de8d8aa03780c293d4")
         (gptel-forge-prs :checksum
                          "f2ad7157c52e12ff038e2a639a33c1c1b1b18829")
         (gptel-magit :checksum
