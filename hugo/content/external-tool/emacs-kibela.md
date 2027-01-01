@@ -11,10 +11,10 @@ draft = false
 
 ## インストール {#インストール}
 
-straight.el でインストールしている。
+straight.el にまずは自前レシピを登録している。
 
 ```emacs-lisp
-(straight-use-package
+(straight-register-package
  '(emacs-kibela
    :type git
    :host github
@@ -22,8 +22,17 @@ straight.el でインストールしている。
 ```
 
 本当は graphql, request, markdown-mode に依存しているので
-巻き込みで straight.el にインストールされるかと思ったけどされないのでちょっと不思議には思っている
-まあいっか。
+巻き込みで straight.el にインストールされるかと思ったけど
+何故かされないのでちょっと不思議には思っている。まあいっか。
+
+そして上で用意したレシピを使ってインストールしている。
+
+```emacs-lisp
+(straight-use-package 'emacs-kibela)
+```
+
+通常は `straight-use-package` で同時にレシピも登録するのだけど
+自動アップデートPRの仕組みを用意するためわざわざレシピを分離している。
 
 
 ## 設定 {#設定}

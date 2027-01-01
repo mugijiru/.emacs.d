@@ -1,8 +1,4 @@
-(straight-use-package
- '(emacs-kibela
-   :type git
-   :host github
-   :repo "mugijiru/emacs-kibela"))
+(straight-use-package 'emacs-kibela)
 
 (setopt kibela-auth-list `(("Work"
                             ,(plist-get (nth 0 (auth-source-search :host "emacs-kibela-work")) :team)
