@@ -71,17 +71,16 @@
 
 (defun my/straight-get-package-latest-hash (package)
   "Get the latest commit hash for PACKAGE from its repository."
-  (let ((url (my/straight-get-recipe-url package)))
-    (if url
-        (let* ((branch (my/straight-package-branch package))
-               (grep-regexp-prefix "refs/")
-               (grep-options (list "-e" (concat grep-regexp-prefix "heads/" branch)))
-               (command-list (append (list "git" "ls-remote" url "|" "grep") grep-options))
-               (command (mapconcat #'shell-quote-argument command-list " "))
-               (result (shell-command-to-string command)))
-          (if (and (> (string-width result) 0) (not (string-prefix-p "hostname contains invalid characters" result)))
-              (substring result 0 40)
-            nil)))))
+  (when-let* ((url (my/straight-get-recipe-clone-url package)))
+    (let* ((branch (my/straight-package-branch package))
+           (grep-regexp-prefix "refs/")
+           (grep-options (list "-e" (concat grep-regexp-prefix "heads/" branch)))
+           (command-list (append (list "git" "ls-remote" url "|" "grep") grep-options))
+           (command (mapconcat #'shell-quote-argument command-list " "))
+           (result (shell-command-to-string command)))
+      (if (and (> (string-width result) 0) (not (string-prefix-p "hostname contains invalid characters" result)))
+          (substring result 0 40)
+        nil))))
 
 (defun my/straight-get-package-installed-hash (package)
   "Get the installed commit hash for PACKAGE."
