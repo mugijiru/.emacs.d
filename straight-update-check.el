@@ -141,3 +141,11 @@
   (when-let* ((web-url (my/straight-get-recipe-web-url package)))
     (concat web-url "/compare/" old-hash "..." new-hash)))
 
+(defun my/straight-auto-update-by-github-actions (package)
+  "Automatically update PACKAGE and generate a comparison URL for GitHub Actions."
+  (when-let* ((update-info (my/straight-update-package package)))
+    (let* ((old-hash (plist-get update-info :old-hash))
+           (new-hash (plist-get update-info :new-hash))
+           (compare-url (my/straight-compare-url package old-hash new-hash)))
+      (when compare-url
+        (write-region compare-url nil "/tmp/compare-url.txt")))))
