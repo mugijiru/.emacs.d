@@ -84,13 +84,12 @@
 
 (defun my/straight-get-package-installed-hash (package)
   "Get the installed commit hash for PACKAGE."
-  (let* ((lockfile (my/straight-read-lockfile))
+  (if-let* ((lockfile (my/straight-read-lockfile))
          (package-entry (assoc (symbol-name package) lockfile))
          (hash (cdr package-entry)))
-    (if hash
-        hash
-      (my/straight-verbose-print (format "Package %s not found in lockfile.\n" package))
-      nil)))
+      hash
+    (my/straight-verbose-print (format "Package %s not found in lockfile.\n" package))
+    nil))
 
 (defun my/straight-package-has-updates-p (package)
   "Check if PACKAGE has updates available."
