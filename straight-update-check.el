@@ -4,6 +4,10 @@
   '(el-get melpa gnu-elpa-mirror emacsmirror-mirror nongnu-elpa straight.el)
   "List of packages to filter for updates.")
 
+(defconst my/straight-package-convert-alist
+  '((emacs-google-this . google-this))
+  "Alist for converting package names to their corresponding recipe names.")
+
 (defvar my/straight-verbose nil
   "If non-nil, print verbose messages during straight.el operations.")
 
