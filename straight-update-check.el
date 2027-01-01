@@ -20,8 +20,8 @@
       (my/straight-verbose-print (format "No recipe found for package: %s\n" package))
       nil)))
 
-(defun my/straight-get-recipe-url (package)
-  "Get the URL for PACKAGE from its recipe."
+(defun my/straight-get-recipe-web-url (package)
+  "Get the web URL for PACKAGE from its recipe."
   (let* ((recipe (my/straight-get-recipe package))
          (type (plist-get recipe :type))
          (host (plist-get recipe :host))
