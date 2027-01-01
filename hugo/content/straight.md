@@ -15,6 +15,8 @@ draft = false
 unless のコードがちょっとこわいから今度適当に手を入れるか。
 
 ```emacs-lisp
+;; -*- lexical-binding: t; -*-
+
 (defvar bootstrap-version)
 (let ((bootstrap-file
        (expand-file-name

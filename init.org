@@ -228,6 +228,8 @@ el-get と el-get-lock を使った関数を用意している
 unless のコードがちょっとこわいから今度適当に手を入れるか。
 
 #+begin_src emacs-lisp :tangle init-straight.el
+;; -*- lexical-binding: t; -*-
+
 (defvar bootstrap-version)
 (let ((bootstrap-file
        (expand-file-name
