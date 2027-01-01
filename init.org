@@ -8481,10 +8481,10 @@ vterm を使うように設定している
 :PROPERTIES:
 :ID:       c7e294c4-4830-416d-a512-e2fc29a1be77
 :END:
-straight.el でインストールしている。
+straight.el にまずは自前レシピを登録している。
 
-#+begin_src emacs-lisp :tangle inits/83-kibela.el
-(straight-use-package
+#+begin_src emacs-lisp :tangle init-straight.el
+(straight-register-package
  '(emacs-kibela
    :type git
    :host github
@@ -8492,8 +8492,18 @@ straight.el でインストールしている。
 #+end_src
 
 本当は graphql, request, markdown-mode に依存しているので
-巻き込みで straight.el にインストールされるかと思ったけどされないのでちょっと不思議には思っている
-まあいっか。
+巻き込みで straight.el にインストールされるかと思ったけど
+何故かされないのでちょっと不思議には思っている。まあいっか。
+
+そして上で用意したレシピを使ってインストールしている。
+
+#+begin_src emacs-lisp :tangle inits/83-kibela.el
+(straight-use-package 'emacs-kibela)
+#+end_src
+
+通常は ~straight-use-package~ で同時にレシピも登録するのだけど
+自動アップデートPRの仕組みを用意するためわざわざレシピを分離している。
+
 *** 設定
 :PROPERTIES:
 :ID:       0568ae70-a24d-4d79-aaf1-99db2620a801
