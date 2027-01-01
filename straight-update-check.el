@@ -37,6 +37,23 @@
       (my/straight-verbose-print (format "Unsupported recipe type: %s for package: %s\n" type package))
       (my/straight-verbose-print (format "Recipe: %s\n" recipe))))))
 
+(defun my/straight-get-recipe-clone-url (package)
+  "Get the clone URL for PACKAGE from its recipe."
+  (let* ((recipe (my/straight-get-recipe package))
+         (host (plist-get recipe :host))
+         (type (plist-get recipe :type)))
+    (cond
+     ((eq type 'git)
+      (cond
+       ((eq host 'github)
+        (if-let* ((clone-url (my/straight-get-recipe-web-url package)))
+            (concat clone-url ".git")))
+       (t
+        (my/straight-verbose-print (format "Unsupported host: %s for package: %s\n" host package)))))
+     (t
+      (my/straight-verbose-print (format "Unsupported recipe type: %s for package: %s\n" type package))
+      (my/straight-verbose-print (format "Recipe: %s\n" recipe))))))
+
 (defun my/straight-package-branch (package)
   "Get the branch for PACKAGE from its recipe."
   (let* ((recipe (my/straight-get-recipe package))
