@@ -119,6 +119,7 @@
   (let ((lockfile (my/straight-read-lockfile))
         (updates '()))
     (dolist (entry lockfile)
+      (my/straight-verbose-print (format "Checking package: %s\n" (car entry)))
       (let* ((package (intern (car entry)))
              (installed-hash (cdr entry))
              (latest-hash (my/straight-get-package-latest-hash package)))
