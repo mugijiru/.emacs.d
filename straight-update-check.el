@@ -121,11 +121,10 @@
 
 (defun my/straight-print-updates ()
   "Print a list of packages that have updates available."
-  (let ((updates (my/straight-update-list)))
-    (if updates
-        (progn
-          (dolist (pkg updates)
-            (message "%s" pkg))))))
+  (if-let* ((updates (my/straight-update-list)))
+    (dolist (pkg updates)
+      (princ (format "%s\n" pkg)))))
+
 (defun my/straight-update-package (package)
   "Update PACKAGE to the latest version."
   (when-let* ((obsolute-hash (my/straight-get-package-installed-hash package))
