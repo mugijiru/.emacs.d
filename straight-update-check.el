@@ -1,5 +1,9 @@
 ;; -*- lexical-binding: t; -*-
 
+(defconst my/straight-filter-package-list
+  '(melpa)
+  "List of packages to filter for updates.")
+
 (defvar my/straight-verbose nil
   "If non-nil, print verbose messages during straight.el operations.")
 
@@ -9,9 +13,10 @@
 
 (defun my/straight-get-recipe (package)
   "Get the recipe for PACKAGE from straight.el."
-  (let ((recipe (straight-recipes-retrieve package)))
-    (if recipe
-        (cdr recipe)
+  (if (memq package my/straight-filter-package-list)
+      (my/straight-verbose-print (format "Skipping package: %s\n" package))
+    (if-let* ((recipe (gethash (symbol-name package) straight--repo-cache)))
+        recipe
       (my/straight-verbose-print (format "No recipe found for package: %s\n" package))
       nil)))
 
