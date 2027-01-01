@@ -104,16 +104,6 @@
   "Read the straight.el lockfile and return a list of packages with their checksums."
   (straight--lockfile-read (concat (straight--versions-file) "/default.el")))
 
-(defun my/straight-update-package (package)
-  "Update PACKAGE to the latest version."
-  (let ((latest-hash (my/straight-get-package-latest-hash package)))
-    (if latest-hash
-        (progn
-          (straight-pull-package package)
-          (straight-rebuild-package (symbol-name package))
-          (message "Updated package %s to hash %s" package latest-hash))
-      (message "Could not update package %s: no latest hash found." package))))
-
 (defun my/straight-update-list ()
   "List all packages in the lockfile that have updates available."
   (let ((lockfile (my/straight-read-lockfile))
@@ -136,3 +126,14 @@
         (progn
           (dolist (pkg updates)
             (message "%s" pkg))))))
+(defun my/straight-update-package (package)
+  "Update PACKAGE to the latest version."
+  (when-let* ((obsolute-hash (my/straight-get-package-installed-hash package))
+              (latest-hash (my/straight-get-package-latest-hash package)))
+    (straight-pull-package package)
+    (straight-rebuild-package (symbol-name package))
+    (straight-freeze-versions)
+    (let ((installed-hash (my/straight-get-package-installed-hash package)))
+      (when (string-equal installed-hash latest-hash)
+        '(:old-hash obsolute-hash :new-hash latest-hash)))))
+
