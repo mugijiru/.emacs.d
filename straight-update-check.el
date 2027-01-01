@@ -1,7 +1,7 @@
 ;; -*- lexical-binding: t; -*-
 
 (defconst my/straight-filter-package-list
-  '(melpa)
+  '(el-get melpa gnu-elpa-mirror emacsmirror-mirror nongnu-elpa straight.el)
   "List of packages to filter for updates.")
 
 (defvar my/straight-verbose nil
