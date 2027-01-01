@@ -157,7 +157,8 @@
   "Update PACKAGE to the latest version."
   (when-let* ((obsolute-hash (my/straight-get-package-installed-hash package))
               (latest-hash (my/straight-get-package-latest-hash package)))
-    (straight-pull-package package)
+    (my/straight-register-installed-packages)
+    (straight-pull-package (symbol-name package) t)
     (straight-rebuild-package (symbol-name package))
     (straight-freeze-versions)
     (let ((installed-hash (my/straight-get-package-installed-hash package)))
