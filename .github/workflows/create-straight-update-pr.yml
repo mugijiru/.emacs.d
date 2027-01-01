@@ -1,0 +1,108 @@
+name: Update straight package
+
+on:
+  workflow_call:
+    inputs:
+      package:
+        required: true
+        type: string
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  update-package:
+    runs-on: ubuntu-latest
+    env:
+      PACKAGE: ${{ inputs.package }}
+
+    steps:
+    - uses: purcell/setup-emacs@master
+      with:
+        version: 31.1
+
+    - uses: actions/checkout@v7
+
+    - name: Ignore compiled files
+      run: |
+        echo "*.elc" >> ~/.gitignore
+    - name: Update package
+      run: |
+        emacs -Q --batch --eval "(setq user-emacs-directory \"$(pwd)/\")" \
+          -l ./init-straight.el \
+          --eval "(my/straight-update-package '$PACKAGE)"
+
+    - name: Detect versions file diff
+      run: |
+        git diff --exit-code --quiet straight/versions/default.el || git add straight/versions/default.el && echo 'found_update=1' >> $GITHUB_ENV
+
+    - if: env.found_update == 1
+      name: Get timestamp
+      run: |
+        echo "UPDATE_TIMESTAMP=$(date +%Y-%m-%d-%H%M%S)" >> $GITHUB_ENV
+
+    - if: env.found_update == 1
+      id: get-pr-body
+      name: Set commit message
+      run: |
+        body=$(cat /tmp/commit-message.txt)
+        body="${body//'%'/'%25'}"
+        body="${body//$'\n'/' '}"
+        body="${body//$'\r'/' '}"
+        echo "body=${body}" >> $GITHUB_OUTPUT
+
+    - if: env.found_update == 1
+      name: Remove old branches
+      run: |
+        git fetch --prune
+
+        branches=($(git branch -r --format='%(refname:short)' | sed 's|^origin/||' | grep "^update-${PACKAGE}" || true))
+        for branch in "${branches[@]}"; do
+          echo "Remove remote branch: ${branch}"
+          if git push origin --delete "${branch}"; then
+            continue
+          fi
+
+          # Another package-update job may have deleted the branch first.
+          # Continue only when the branch is verifiably gone; preserve real
+          # deletion failures.
+          if remote_ref=$(git ls-remote --heads origin "refs/heads/${branch}"); then
+            if [ -z "${remote_ref}" ]; then
+              echo "Remote branch already deleted: ${branch}"
+              continue
+            fi
+          fi
+
+          echo "Failed to remove remote branch: ${branch}" >&2
+          exit 1
+        done
+
+    - if: env.found_update == 1
+      name: Create PR
+      uses: peter-evans/create-pull-request@v5
+      env:
+        BRANCH_NAME: update-${{ env.PACKAGE }}-${{ env.UPDATE_TIMESTAMP }}
+        PR_TITLE: "Update ${{ env.PACKAGE }}"
+      with:
+        branch: ${{ env.BRANCH_NAME }}
+        commit-message: ${{ steps.get-pr-body.outputs.body }}
+        title: ${{ env.PR_TITLE }}
+        body: ${{ steps.get-pr-body.outputs.body }}
+        labels: |
+          dependencies
+
+    - if: always()
+      name: Notify slack build result
+      uses: lazy-actions/slatify@master
+      with:
+        type: ${{ job.status }}
+        job_name: '*straight.el update ${{ env.PACKAGE }}*'
+        mention: 'here'
+        username: 'GitHub Actions'
+        icon_emoji: 'emacs'
+        mention_if: 'failure'
+        channel: '#emacs-update'
+        url: ${{ secrets.SLACK_WEBHOOK }}
+        commit: true
+        token: ${{ secrets.GITHUB_TOKEN }}
