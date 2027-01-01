@@ -1,3 +1,5 @@
+;; -*- lexical-binding: t; -*-
+
 (defvar my/straight-verbose nil
   "If non-nil, print verbose messages during straight.el operations.")
 
