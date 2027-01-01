@@ -304,7 +304,7 @@
         (prescient.el :checksum
                       "03d0fa4bf1a98fc4c11775e25637ee6ae0c858bd")
         (projectile :checksum
-                    "00eec4c06afd6fef0eabc3c2b48d8fecb079f609")
+                    "65405e0fb043215e85aaa8b3a4ad5e3b19f0c310")
         (projectile-rails :checksum
                           "701784df7befe17b861f1b53fe9cbc59d0b94b9f")
         (rake :checksum "452ea0caca33376487103c64177c295ed2960cca")
