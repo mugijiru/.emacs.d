@@ -140,6 +140,13 @@
     (my/straight-verbose-print (format "Installed packages: %s\n" restricted-packages))
     restricted-packages))
 
+(defun my/straight-register-installed-packages ()
+  "Register installed packages in the lockfile."
+  (let ((installed-packages (my/straight-installed-list)))
+    (dolist (package installed-packages)
+      (my/straight-verbose-print (format "Registering package: %s\n" package))
+      (straight-use-package package nil nil))))
+
 (defun my/straight-print-updates ()
   "Print a list of packages that have updates available."
   (if-let* ((updates (my/straight-update-list)))
