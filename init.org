@@ -8481,25 +8481,19 @@ vterm を使うように設定している
 :PROPERTIES:
 :ID:       c7e294c4-4830-416d-a512-e2fc29a1be77
 :END:
-MELPA には登録してないし el-get にもレシピを登録していないので
-自前で el-get の recipe を用意している
-
-#+begin_src emacs-lisp :tangle recipes/emacs-kibela.rcp
-(:name emacs-kibela
-       :website "https://github.com/mugijiru/emacs-kibela"
-       :description "Kibela client."
-       :type github
-       :branch "main"
-       :pkgname "mugijiru/emacs-kibela"
-       :compile "\\.el$"
-       :depends (graphql request markdown-mode))
-#+end_src
-
-そして ~el-get-bundle~ でインストールしている
+straight.el でインストールしている。
 
 #+begin_src emacs-lisp :tangle inits/83-kibela.el
-(el-get-bundle emacs-kibela)
+(straight-use-package
+ '(emacs-kibela
+   :type git
+   :host github
+   :repo "mugijiru/emacs-kibela"))
 #+end_src
+
+本当は graphql, request, markdown-mode に依存しているので
+巻き込みで straight.el にインストールされるかと思ったけどされないのでちょっと不思議には思っている
+まあいっか。
 *** 設定
 :PROPERTIES:
 :ID:       0568ae70-a24d-4d79-aaf1-99db2620a801

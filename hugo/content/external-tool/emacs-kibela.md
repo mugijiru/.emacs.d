@@ -11,25 +11,19 @@ draft = false
 
 ## インストール {#インストール}
 
-MELPA には登録してないし el-get にもレシピを登録していないので
-自前で el-get の recipe を用意している
+straight.el でインストールしている。
 
 ```emacs-lisp
-(:name emacs-kibela
-       :website "https://github.com/mugijiru/emacs-kibela"
-       :description "Kibela client."
-       :type github
-       :branch "main"
-       :pkgname "mugijiru/emacs-kibela"
-       :compile "\\.el$"
-       :depends (graphql request markdown-mode))
+(straight-use-package
+ '(emacs-kibela
+   :type git
+   :host github
+   :repo "mugijiru/emacs-kibela"))
 ```
 
-そして `el-get-bundle` でインストールしている
-
-```emacs-lisp
-(el-get-bundle emacs-kibela)
-```
+本当は graphql, request, markdown-mode に依存しているので
+巻き込みで straight.el にインストールされるかと思ったけどされないのでちょっと不思議には思っている
+まあいっか。
 
 
 ## 設定 {#設定}
