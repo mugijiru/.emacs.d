@@ -123,6 +123,23 @@
           (push package updates))))
     updates))
 
+(defun my/straight-installed-list ()
+  "List installed packages in the lockfile"
+  (let* ((lockfile (my/straight-read-lockfile))
+         (packages (mapcar (lambda (entry)
+                             (intern (car entry)))
+                           lockfile))
+         (installed-packages (seq-filter (lambda (pkg)
+                                           (not (memq pkg my/straight-filter-package-list)))
+                                         packages))
+         (restricted-packages (mapcar (lambda (pkg)
+                                        (if-let* ((converted (assoc pkg my/straight-package-convert-alist)))
+                                            (cdr converted)
+                                          pkg))
+                                      installed-packages)))
+    (my/straight-verbose-print (format "Installed packages: %s\n" restricted-packages))
+    restricted-packages))
+
 (defun my/straight-print-updates ()
   "Print a list of packages that have updates available."
   (if-let* ((updates (my/straight-update-list)))
