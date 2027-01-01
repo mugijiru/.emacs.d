@@ -10,5 +10,5 @@ if [ ! -e "$file" ] || [ $((current - $(stat -c "%Y" "$file"))) -gt 3600 ]; then
     emacs --batch -Q --eval "(setq user-emacs-directory \"${script_dir}/\")" \
           -l "${script_dir}/init-straight.el" \
           -l "${script_dir}/straight-update-check.el" \
-          --eval "(my/straight-update-list)" > "$file"
+          --eval "(my/straight-print-updates)" > "$file"
 fi
