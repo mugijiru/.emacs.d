@@ -136,3 +136,8 @@
       (when (string-equal installed-hash latest-hash)
         '(:old-hash obsolute-hash :new-hash latest-hash)))))
 
+(defun my/straight-compare-url (packaage old-hash new-hash)
+  "Generate a comparison URL for PACKAGE between OLD-HASH and NEW-HASH."
+  (when-let* ((web-url (my/straight-get-recipe-web-url package)))
+    (concat web-url "/compare/" old-hash "..." new-hash)))
+
