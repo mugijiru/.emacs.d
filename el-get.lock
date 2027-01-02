@@ -287,7 +287,7 @@
         (lsp-ui :checksum "176eca71d1c5498ed6258b5b27d73293ff7cd7ed")
         (magit :checksum "746581def259baf8755522d11e5485363d5bb14f")
         (markdown-mode :checksum
-                       "d459eb72b066ecbf141d130cc0f8879ad875ecf8")
+                       "3721a84cf530caa9b6f27fce050ea1384027bac8")
         (memoize :checksum "51b075935ca7070f62fae1d69fe0ff7d8fa56fdd")
         (migemo :checksum "25afd8272b8807ff67d6e0932c3034f130bd3b84")
         (multiple-cursors :checksum
