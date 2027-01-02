@@ -32,7 +32,7 @@ jobs:
         emacs -Q --batch --eval "(setq user-emacs-directory \"$(pwd)/\")" \
           -l ./init-straight.el \
           -l ./straight-update-check.el \
-          --eval "(my/straight-update-package '$PACKAGE)"
+          --eval "(my/straight-auto-update-by-github-actions '$PACKAGE)"
 
     - name: Detect versions file diff
       run: |
