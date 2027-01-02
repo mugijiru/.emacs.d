@@ -64,7 +64,7 @@
                            "1f046222a51a1650f48895437996c8f83940bc31")
         (docker :checksum "d762032b668763d9ccd68d836cc6c0acac3305a8")
         (emacs-aio :checksum
-                   "a20c99aafef021b77b0a00735659142d4cf49682")
+                   "85a523ab3cf09eec91f5d4e3fae0fa2f8383807e")
         (bundler :checksum "43efb6be4ed118b06d787ce7fbcffd68a31732a7")
         (dmacro :checksum "c714fcdbac3ae57fcc8ff3db94b0e5aededc7468")
         (ruby-refactor :checksum
