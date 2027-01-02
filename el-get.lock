@@ -320,7 +320,7 @@
         (wakatime-mode :checksum
                        "14c6e5f9e45be9276c1deaaac8f375fb1472408f")
         (with-editor :checksum
-                     "c4629bb44e54eb24fa3cd8b99779d7cb8f14d868")
+                     "15b6fba48031d0515f3af1798bd9d0187d7ba8c8")
         (yaml-mode :checksum
                    "93dba98c050e9abfc623ec66aa499dbbb46b2fe1")
         (yasnippet :checksum
