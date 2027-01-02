@@ -1,8 +1,12 @@
 ;; -*- lexical-binding: t; -*-
 
 (defconst my/straight-filter-package-list
-  '(melpa)
+  '(el-get melpa gnu-elpa-mirror emacsmirror-mirror nongnu-elpa straight.el)
   "List of packages to filter for updates.")
+
+(defconst my/straight-package-convert-alist
+  '((emacs-google-this . google-this))
+  "Alist for converting package names to their corresponding recipe names.")
 
 (defvar my/straight-verbose nil
   "If non-nil, print verbose messages during straight.el operations.")
@@ -119,6 +123,30 @@
           (push package updates))))
     updates))
 
+(defun my/straight-installed-list ()
+  "List installed packages in the lockfile"
+  (let* ((lockfile (my/straight-read-lockfile))
+         (packages (mapcar (lambda (entry)
+                             (intern (car entry)))
+                           lockfile))
+         (installed-packages (seq-filter (lambda (pkg)
+                                           (not (memq pkg my/straight-filter-package-list)))
+                                         packages))
+         (restricted-packages (mapcar (lambda (pkg)
+                                        (if-let* ((converted (assoc pkg my/straight-package-convert-alist)))
+                                            (cdr converted)
+                                          pkg))
+                                      installed-packages)))
+    (my/straight-verbose-print (format "Installed packages: %s\n" restricted-packages))
+    restricted-packages))
+
+(defun my/straight-register-installed-packages ()
+  "Register installed packages in the lockfile."
+  (let ((installed-packages (my/straight-installed-list)))
+    (dolist (package installed-packages)
+      (my/straight-verbose-print (format "Registering package: %s\n" package))
+      (straight-use-package package nil nil))))
+
 (defun my/straight-print-updates ()
   "Print a list of packages that have updates available."
   (if-let* ((updates (my/straight-update-list)))
@@ -129,7 +157,8 @@
   "Update PACKAGE to the latest version."
   (when-let* ((obsolute-hash (my/straight-get-package-installed-hash package))
               (latest-hash (my/straight-get-package-latest-hash package)))
-    (straight-pull-package package)
+    (my/straight-register-installed-packages)
+    (straight-pull-package (symbol-name package) t)
     (straight-rebuild-package (symbol-name package))
     (straight-freeze-versions)
     (let ((installed-hash (my/straight-get-package-installed-hash package)))
