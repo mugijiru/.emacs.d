@@ -51,7 +51,7 @@
                    "d8f2188d993e64a9c7e0432445e63294a2f48788")
         (eask :checksum "c9dd19aed2276d80a7d6ff79cb5a7489b78a3cd5")
         (shell-maker :checksum
-                     "6745635b4f5e62c3fe07a0f09b8dd4d92b79839d")
+                     "09db521f783329acdbcc742f25bfcd09dad42a3d")
         (copilot-chat :checksum
                       "620a2a7f4284f534426a7f8b5185737ac99d1a1d")
         (chatgpt-shell :checksum
