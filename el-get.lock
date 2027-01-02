@@ -13,7 +13,7 @@
                       "b3c692cb80c577d0149f16ef8d59a668c425a1a5")
         (agent-shell :checksum
                      "75379c5f8f3a533bf0351260fc6c6411b12d5b36")
-        (acp :checksum "d88257acea098a4777366a42c177a27f0b2ca103")
+        (acp :checksum "12aed56003558b0741a76c0a6636db7de55ba360")
         (gptel :checksum "8be3336b62cbe741de2125c76c757b17c641a3c7")
         (web-server :checksum
                     "6357a1c2d1718778503f7ee0909585094117525b")
