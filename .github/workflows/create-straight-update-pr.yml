@@ -47,7 +47,7 @@ jobs:
       id: get-pr-body
       name: Set commit message
       run: |
-        body=$(cat /tmp/commit-message.txt)
+        body=$(cat /tmp/compare-url.txt)
         body="${body//'%'/'%25'}"
         body="${body//$'\n'/' '}"
         body="${body//$'\r'/' '}"
