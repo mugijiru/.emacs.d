@@ -285,7 +285,7 @@
         (jump :checksum "55caa66a7cc6e0b1a76143fd40eff38416928941")
         (lsp-mode :checksum "0670e5531bb8caaafd58dc2c2aa228ea36b5a78d")
         (lsp-ui :checksum "176eca71d1c5498ed6258b5b27d73293ff7cd7ed")
-        (magit :checksum "746581def259baf8755522d11e5485363d5bb14f")
+        (magit :checksum "5cf8e7bdf0cbaaf792fa20ad010c9b2fad7a11a3")
         (markdown-mode :checksum
                        "d459eb72b066ecbf141d130cc0f8879ad875ecf8")
         (memoize :checksum "51b075935ca7070f62fae1d69fe0ff7d8fa56fdd")
